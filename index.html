@@ -3,6 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hào Khí Đại Việt" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#141a10" />
+  <link rel="manifest" href="/manifest.json" />
   <title>Hào Khí Đại Việt — Thủ Thành Sử Thi</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -105,14 +111,15 @@
     </div>
 
     <div class="hud-card rounded-2xl px-1 py-0.5 flex items-center gap-0.5 pointer-events-auto shrink-0">
-      <button id="btn-heroes-modal" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="20 Danh Tướng">👑</button>
-      <button id="btn-tech-modal" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Kho Công Nghệ">⚒️</button>
-      <button id="btn-achieve-modal" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Thành Tích & Nhiệm Vụ">🏅</button>
-      <button id="btn-army-modal" class="w-7 h-7 rounded-lg hover:bg-emerald-900/50 text-xs flex items-center justify-center" title="10 Binh Chủng">🛡️</button>
-      <button id="btn-lore-modal" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Từ Điển Sử Việt">📖</button>
+      <button id="btn-heroes-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="20 Danh Tướng">👑</button>
+      <button id="btn-tech-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Kho Công Nghệ">⚒️</button>
+      <button id="btn-achieve-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Thành Tích & Nhiệm Vụ">🏅</button>
+      <button id="btn-army-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-emerald-900/50 text-xs flex items-center justify-center" title="10 Binh Chủng">🛡️</button>
+      <button id="btn-lore-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Từ Điển Sử Việt">📖</button>
       <button id="btn-hud-hide" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Thu gọn HUD">👁️</button>
-      <button id="btn-mute" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Âm thanh">🔊</button>
-      <button id="btn-help-modal" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Cài đặt">⚙️</button>
+      <button id="btn-mute" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Âm thanh">🔊</button>
+      <button id="btn-fullscreen" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Toàn màn hình">⛶</button>
+      <button id="btn-help-modal" class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Cài đặt">⚙️</button>
     </div>
   </header>
 
@@ -2126,6 +2133,22 @@
     bgFill.addColorStop(0, map.grass1); bgFill.addColorStop(1, map.grass2);
     ctx.fillStyle = bgFill; ctx.fillRect(0, 0, canvas.width, canvas.height);
 
+    // Full-screen edge-to-edge painterly backdrop (zero side/top/bottom bars)
+    const fullBgImg = ART.bgs[getStageBgKey(map)];
+    if (fullBgImg && fullBgImg.complete && fullBgImg.naturalWidth) {
+      const iw = fullBgImg.naturalWidth, ih = fullBgImg.naturalHeight;
+      const cov = Math.max(canvas.width / iw, canvas.height / ih);
+      const dw = iw * cov, dh = ih * cov;
+      ctx.save();
+      ctx.globalAlpha = 0.36;
+      ctx.drawImage(fullBgImg, (canvas.width - dw) * 0.5, (canvas.height - dh) * 0.5, dw, dh);
+      ctx.restore();
+      const vig = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.5, Math.min(canvas.width, canvas.height) * 0.25, canvas.width * 0.5, canvas.height * 0.5, Math.max(canvas.width, canvas.height) * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(10,12,8,0.42)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, canvas.width, canvas.height);
+    }
+
     const { s, ox, oy } = getCameraTransform();
     const shkX = state.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
     const shkY = state.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
@@ -2182,22 +2205,6 @@
   }
 
   function drawMapTerrain(map) {
-    const g = ctx.createLinearGradient(0, 0, 0, WORLD_H);
-    g.addColorStop(0, map.grass1); g.addColorStop(1, map.grass2);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-
-    // Painterly Scenic Backdrop Layer
-    const bgImg = ART.bgs[getStageBgKey(map)];
-    if (bgImg && bgImg.complete && bgImg.naturalWidth) {
-      ctx.save();
-      ctx.globalAlpha = 0.34;
-      ctx.drawImage(bgImg, 0, 0, WORLD_W, WORLD_H);
-      ctx.restore();
-      const vig = ctx.createRadialGradient(WORLD_W * 0.5, WORLD_H * 0.5, WORLD_W * 0.25, WORLD_W * 0.5, WORLD_H * 0.5, WORLD_W * 0.72);
-      vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(10,12,8,0.42)');
-      ctx.fillStyle = vig; ctx.fillRect(0, 0, WORLD_W, WORLD_H);
-    }
 
     // Grass tufts
     ctx.strokeStyle = 'rgba(20, 48, 16, 0.45)'; ctx.lineWidth = 2;
@@ -3176,16 +3183,50 @@
   let lastTs = 0;
   function loop(ts) { const dt = lastTs ? (ts - lastTs) / 1000 : 0; lastTs = ts; update(dt); render(); requestAnimationFrame(loop); }
 
-  window.addEventListener('resize', resizeCanvas);
-  window.addEventListener('orientationchange', () => { setTimeout(() => { resizeCanvas(); resetCameraDefault(); }, 120); });
-  if (window.visualViewport) window.visualViewport.addEventListener('resize', resizeCanvas);
+  let autoFullscreenPref = true;
+  function syncViewportSize() {
+    const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
+    if (vh > 100) document.body.style.height = vh + 'px';
+    resizeCanvas();
+  }
+  function enterFullscreenIfSupported() {
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (!req) return;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return;
+    try {
+      const p = req.call(el);
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    } catch (e) {}
+  }
+  function toggleFullscreen() {
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      autoFullscreenPref = false;
+      const ex = document.exitFullscreen || document.webkitExitFullscreen;
+      if (ex) try { ex.call(document); } catch (e) {}
+    } else {
+      autoFullscreenPref = true;
+      enterFullscreenIfSupported();
+    }
+  }
+  function handleRotateOrResize() {
+    syncViewportSize();
+    try { window.scrollTo(0, 1); } catch (e) {}
+    setTimeout(() => { syncViewportSize(); resetCameraDefault(); if (autoFullscreenPref && state.started) enterFullscreenIfSupported(); }, 150);
+    setTimeout(() => { syncViewportSize(); resetCameraDefault(); }, 420);
+  }
+  window.addEventListener('resize', syncViewportSize);
+  window.addEventListener('orientationchange', handleRotateOrResize);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportSize);
+  document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
 
   window.addEventListener('pointerdown', () => SFX.init(), { once: true });
   document.addEventListener('DOMContentLoaded', () => {
     resizeCanvas(); renderIntroMapsAndHeroes(); resetBattle(); state.paused = true; requestAnimationFrame(loop);
-    document.getElementById('btn-start-game').addEventListener('click', () => { try { SFX.init(); } catch (e) {}  document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); });
+    document.getElementById('btn-start-game').addEventListener('click', () => { try { SFX.init(); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); handleRotateOrResize(); });
     document.getElementById('btn-intro-pick-heroes').addEventListener('click', showHeroesModal);
     document.getElementById('btn-unlock-all').addEventListener('click', () => { saveData.freePlayUnlocked = !saveData.freePlayUnlocked; persistSave(); renderIntroMapsAndHeroes(); });
     document.getElementById('btn-next-wave').addEventListener('click', startNextWave);
