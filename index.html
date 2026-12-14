@@ -86,6 +86,15 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.65), inset 0 0 8px rgba(0,0,0,0.5);
       background: #14110e;
     }
+    .mythic-card {
+      background: linear-gradient(135deg, rgba(64, 34, 8, 0.96) 0%, rgba(28, 13, 10, 0.98) 52%, rgba(76, 18, 22, 0.95) 100%) !important;
+      border: 1.5px solid rgba(251, 191, 36, 0.85) !important;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(254, 240, 138, 0.25);
+    }
+    .mythic-portrait {
+      border: 2.5px solid #fde047 !important;
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.55), inset 0 0 10px rgba(251, 146, 60, 0.45);
+    }
     #canvas-wrap { position: fixed; inset: 0; width: 100%; height: 100%; }
     #hud-header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.25rem; pointer-events: none; }
     @media (min-width: 640px) {
@@ -333,8 +342,9 @@
     return 'delta';
   }
   function getHeroStars(h) {
-    if (['tran_hung_dao', 'ly_thuong_kiet', 'quang_trung', 'le_loi'].includes(h.id)) return '★★★★★';
-    if (['ngo_quyen', 'trung_trac', 'nguyen_trai', 'pham_ngu_lao', 'bui_thi_xuan'].includes(h.id)) return '★★★★';
+    if (h.isMythic || ['myth_giong', 'myth_son_tinh', 'lac_long_quan', 'au_co'].includes(h.id)) return '★★★★★★';
+    if (['tran_hung_dao', 'ly_thuong_kiet', 'quang_trung', 'le_loi', 'ba_trieu', 'an_duong_vuong', 'dinh_bo_linh', 'le_hoan'].includes(h.id)) return '★★★★★';
+    if (['ngo_quyen', 'trung_trac', 'nguyen_trai', 'pham_ngu_lao', 'bui_thi_xuan', 'cao_lo', 'ly_nam_de', 'trieu_quang_phuc', 'mai_hac_de', 'phung_hung', 'tran_binh_trong', 'nguyen_xi', 'dang_tien_dong'].includes(h.id)) return '★★★★';
     return '★★★';
   }
 
@@ -4260,9 +4270,9 @@
       }
     }
     ,{
-      id: 'myth_giong', name: 'Thánh Gióng', era: 'Truyền Thuyết Văn Lang', title: 'Phù Đổng Thiên Vương', unlockStage: 5, unlockType: 'kills', unlockReq: 400, gemCost: 140,
+      id: 'myth_giong', name: 'Thánh Gióng', era: 'Truyền Thuyết Văn Lang', title: 'Phù Đổng Thiên Vương', isMythic: true, unlockStage: 15, unlockType: 'kills', unlockReq: 3000, gemCost: 900,
       icon: '🔥', color: '#dc2626', cape: '#7f1d1d', accent: '#fde047', weapon: 'halberd', mount: 'horse',
-      maxHp: 820, atk: 68, speed: 215, range: 48, atkSpeed: 1.15, maxEnergy: 100,
+      maxHp: 1420, atk: 112, speed: 225, range: 54, atkSpeed: 1.35, maxEnergy: 100,
       bio: 'Tứ Bất Tử Việt Nam: vươn vai thành tráng sĩ, cưỡi ngựa sắt phun lửa, nhổ tre ngà đánh tan giặc Ân.',
       skill1: { name: 'Ngựa Sắt Phun Lửa', cost: 40, cd: 8, desc: 'Thổi lửa rồng gây 230 sát thương diện rộng & thiêu đốt.' },
       ultimate: { name: 'Tre Ngà Quét Giặc', cost: 85, cd: 16, desc: 'Quật ngã toàn bộ địch xung quanh, gây 360 sát thương + choáng 2.2s.' },
@@ -4273,9 +4283,9 @@
       }
     },
     {
-      id: 'myth_son_tinh', name: 'Sơn Tinh', era: 'Truyền Thuyết Tứ Bất Tử', title: 'Tản Viên Sơn Thánh', unlockStage: 6, unlockType: 'stars', unlockReq: 18, gemCost: 150,
+      id: 'myth_son_tinh', name: 'Sơn Tinh', era: 'Truyền Thuyết Tứ Bất Tử', title: 'Tản Viên Sơn Thánh', isMythic: true, unlockStage: 16, unlockType: 'stars', unlockReq: 45, gemCost: 1050,
       icon: '⛰️', color: '#15803d', cape: '#14532d', accent: '#bef264', weapon: 'halberd', mount: null,
-      maxHp: 880, atk: 62, speed: 185, range: 48, atkSpeed: 1.0, maxEnergy: 100,
+      maxHp: 1580, atk: 104, speed: 196, range: 54, atkSpeed: 1.25, maxEnergy: 100,
       bio: 'Đệ nhất Tứ Bất Tử ngự đỉnh Tản Viên, dời non lấp bể, bảo hộ dân lành trước thiên tai và giặc dữ.',
       skill1: { name: 'Thạch Trụ Trấn Sơn', cost: 40, cd: 9, desc: 'Giáng đá núi gây 220 sát thương & làm chậm địch.' },
       ultimate: { name: 'Dời Non Lấp Bể', cost: 85, cd: 18, desc: 'Chấn động đại địa gây 340 sát thương & choáng toàn vùng.' },
@@ -4286,9 +4296,9 @@
       }
     },
     {
-      id: 'lac_long_quan', name: 'Lạc Long Quân', era: 'Truyền Thuyết Hồng Bàng', title: 'Thủy Tổ Lạc Việt', unlockStage: 10, unlockType: 'stars', unlockReq: 36, gemCost: 220,
+      id: 'lac_long_quan', name: 'Lạc Long Quân', era: 'Truyền Thuyết Hồng Bàng', title: 'Thủy Tổ Lạc Việt', isMythic: true, unlockStage: 20, unlockType: 'stars', unlockReq: 65, gemCost: 1400,
       icon: '🐉', color: '#0e7490', cape: '#164e63', accent: '#67e8f9', weapon: 'sword', mount: null,
-      maxHp: 850, atk: 70, speed: 205, range: 52, atkSpeed: 1.2, maxEnergy: 100,
+      maxHp: 1480, atk: 122, speed: 218, range: 58, atkSpeed: 1.4, maxEnergy: 100,
       bio: 'Con rồng cháu tiên, diệt Ngư Tinh, Hồ Tinh, Mộc Tinh, khai mở nền văn minh Lạc Việt.',
       skill1: { name: 'Long Tộc Cuồng Ba', cost: 40, cd: 8, desc: 'Sóng rồng cuốn phăng địch gây 240 sát thương xuyên giáp.' },
       ultimate: { name: 'Thủy Tổ Thịnh Nộ', cost: 85, cd: 17, desc: 'Triệu hồi Long Hồn quét sạch chiến trường với 380 sát thương.' },
@@ -4299,9 +4309,9 @@
       }
     },
     {
-      id: 'au_co', name: 'Mẫu Âu Cơ', era: 'Truyền Thuyết Hồng Bàng', title: 'Quốc Mẫu Bách Việt', unlockStage: 8, unlockType: 'stars', unlockReq: 27, gemCost: 180,
+      id: 'au_co', name: 'Mẫu Âu Cơ', era: 'Truyền Thuyết Hồng Bàng', title: 'Quốc Mẫu Bách Việt', isMythic: true, unlockStage: 18, unlockType: 'stars', unlockReq: 55, gemCost: 1200,
       icon: '🪷', color: '#be185d', cape: '#831843', accent: '#fbcfe8', weapon: 'bow', mount: null,
-      maxHp: 640, atk: 58, speed: 205, range: 175, atkSpeed: 1.2, maxEnergy: 100,
+      maxHp: 1180, atk: 98, speed: 215, range: 195, atkSpeed: 1.35, maxEnergy: 100,
       bio: 'Tiên nữ dòng dõi Thần Nông, sinh bọc trăm trứng khởi nguồn đại gia đình các dân tộc Việt Nam.',
       skill1: { name: 'Liên Hoa Thánh Quang', cost: 35, cd: 8, desc: 'Bắn chùm tia sen gây 200 sát thương & hồi máu cho đồng minh.' },
       ultimate: { name: 'Phúc Âm Bách Việt', cost: 80, cd: 17, desc: 'Hồi 40% máu cho toàn quân & tăng 45% tốc đánh.' },
@@ -4312,7 +4322,7 @@
       }
     },
     {
-      id: 'an_duong_vuong', name: 'An Dương Vương', era: 'Âu Lạc (208 TCN)', title: 'Thục Phán Cổ Loa', unlockStage: 4, unlockType: 'stage', gemCost: 120,
+      id: 'an_duong_vuong', name: 'An Dương Vương', era: 'Âu Lạc (208 TCN)', title: 'Thục Phán Cổ Loa', unlockStage: 4, unlockType: 'stage', gemCost: 240,
       icon: '🏹', color: '#b45309', cape: '#78350f', accent: '#fde047', weapon: 'crossbow', mount: null,
       maxHp: 660, atk: 64, speed: 196, range: 185, atkSpeed: 1.25, maxEnergy: 100,
       bio: 'Vua nước Âu Lạc, dựng thành ốc Cổ Loa và chế ngự Nỏ Thần Liên Châu giữ vững bờ cõi.',
@@ -4325,7 +4335,7 @@
       }
     },
     {
-      id: 'cao_lo', name: 'Cao Lỗ', era: 'Âu Lạc (208 TCN)', title: 'Tướng Chế Nỏ Thần', unlockStage: 4, unlockType: 'kills', unlockReq: 250, gemCost: 110,
+      id: 'cao_lo', name: 'Cao Lỗ', era: 'Âu Lạc (208 TCN)', title: 'Tướng Chế Nỏ Thần', unlockStage: 4, unlockType: 'kills', unlockReq: 250, gemCost: 260,
       icon: '🎯', color: '#92400e', cape: '#451a03', accent: '#fcd34d', weapon: 'crossbow', mount: null,
       maxHp: 630, atk: 68, speed: 200, range: 205, atkSpeed: 1.3, maxEnergy: 100,
       bio: 'Danh tướng tài hoa bậc nhất Âu Lạc, người trực tiếp chế tạo Nỏ Thần Linh Quang Kim Quy.',
@@ -4338,7 +4348,7 @@
       }
     },
     {
-      id: 'ba_trieu', name: 'Bà Triệu', era: 'Khởi Nghĩa 248 SCN', title: 'Nhụy Kiều Tướng Quân', unlockStage: 4, unlockType: 'stage', gemCost: 130,
+      id: 'ba_trieu', name: 'Bà Triệu', era: 'Khởi Nghĩa 248 SCN', title: 'Nhụy Kiều Tướng Quân', unlockStage: 4, unlockType: 'stage', gemCost: 280,
       icon: '🐘', color: '#dc2626', cape: '#991b1b', accent: '#fde047', weapon: 'dualsword', mount: 'elephant',
       maxHp: 790, atk: 62, speed: 192, range: 46, atkSpeed: 1.15, maxEnergy: 100,
       bio: 'Nữ anh hùng cưỡi voi trắng một ngà, thề đạp luồng gió dữ, chém cá kình ở biển Đông.',
@@ -4351,7 +4361,7 @@
       }
     },
     {
-      id: 'ly_nam_de', name: 'Lý Nam Đế', era: 'Nhà Tiền Lý (544)', title: 'Hoàng Đế Vạn Xuân', unlockStage: 6, unlockType: 'stage', gemCost: 150,
+      id: 'ly_nam_de', name: 'Lý Nam Đế', era: 'Nhà Tiền Lý (544)', title: 'Hoàng Đế Vạn Xuân', unlockStage: 6, unlockType: 'stage', gemCost: 320,
       icon: '👑', color: '#b91c1c', cape: '#7f1d1d', accent: '#facc15', weapon: 'sword', mount: null,
       maxHp: 760, atk: 58, speed: 198, range: 46, atkSpeed: 1.15, maxEnergy: 100,
       bio: 'Lý Bí khởi nghĩa đánh đuổi thứ sử Tiêu Tư, lập nên nước Vạn Xuân độc lập năm 544.',
@@ -4364,7 +4374,7 @@
       }
     },
     {
-      id: 'trieu_quang_phuc', name: 'Triệu Việt Vương', era: 'Nhà Tiền Lý (548)', title: 'Dạ Trạch Vương', unlockStage: 6, unlockType: 'kills', unlockReq: 650, gemCost: 160,
+      id: 'trieu_quang_phuc', name: 'Triệu Việt Vương', era: 'Nhà Tiền Lý (548)', title: 'Dạ Trạch Vương', unlockStage: 6, unlockType: 'kills', unlockReq: 650, gemCost: 360,
       icon: '🌙', color: '#047857', cape: '#064e3b', accent: '#6ee7b7', weapon: 'dualsword', mount: null,
       maxHp: 690, atk: 66, speed: 224, range: 42, atkSpeed: 1.35, maxEnergy: 100,
       bio: 'Bậc thầy chiến tranh du kích đầm Dạ Trạch, đánh úp quân Lương ban đêm khiến Trần Bá Tiên khiếp sợ.',
@@ -4377,7 +4387,7 @@
       }
     },
     {
-      id: 'mai_hac_de', name: 'Mai Hắc Đế', era: 'Khởi Nghĩa Hoan Châu (713)', title: 'Hắc Đế Hoan Châu', unlockStage: 7, unlockType: 'stage', gemCost: 165,
+      id: 'mai_hac_de', name: 'Mai Hắc Đế', era: 'Khởi Nghĩa Hoan Châu (713)', title: 'Hắc Đế Hoan Châu', unlockStage: 7, unlockType: 'stage', gemCost: 380,
       icon: '🔱', color: '#374151', cape: '#111827', accent: '#f59e0b', weapon: 'halberd', mount: null,
       maxHp: 830, atk: 65, speed: 190, range: 46, atkSpeed: 1.05, maxEnergy: 100,
       bio: 'Mai Thúc Loan lãnh đạo nhân dân Hoan Châu khởi nghĩa chống nhà Đường, xưng đế dựng thành Vạn An.',
@@ -4390,7 +4400,7 @@
       }
     },
     {
-      id: 'phung_hung', name: 'Phùng Hưng', era: 'Khởi Nghĩa Đường Lâm (766)', title: 'Bố Cái Đại Vương', unlockStage: 8, unlockType: 'kills', unlockReq: 1000, gemCost: 175,
+      id: 'phung_hung', name: 'Phùng Hưng', era: 'Khởi Nghĩa Đường Lâm (766)', title: 'Bố Cái Đại Vương', unlockStage: 8, unlockType: 'kills', unlockReq: 1000, gemCost: 440,
       icon: '🐯', color: '#9a3412', cape: '#431407', accent: '#fdba74', weapon: 'halberd', mount: null,
       maxHp: 900, atk: 67, speed: 188, range: 46, atkSpeed: 1.05, maxEnergy: 100,
       bio: 'Hào kiệt đất Đường Lâm sức mạnh phi thường từng tay không đấm hổ, đánh chiếm phủ thành Tống Bình.',
@@ -4403,7 +4413,7 @@
       }
     },
     {
-      id: 'dinh_bo_linh', name: 'Đinh Bộ Lĩnh', era: 'Nhà Đinh (968)', title: 'Vạn Thắng Vương', unlockStage: 5, unlockType: 'stage', gemCost: 145,
+      id: 'dinh_bo_linh', name: 'Đinh Bộ Lĩnh', era: 'Nhà Đinh (968)', title: 'Vạn Thắng Vương', unlockStage: 5, unlockType: 'stage', gemCost: 300,
       icon: '🚩', color: '#ca8a04', cape: '#713f12', accent: '#fef08a', weapon: 'sword', mount: 'horse',
       maxHp: 780, atk: 60, speed: 212, range: 46, atkSpeed: 1.15, maxEnergy: 100,
       bio: 'Cậu bé cờ lau dẹp loạn 12 sứ quân, thống nhất giang sơn, đặt quốc hiệu Đại Cồ Việt.',
@@ -4416,7 +4426,7 @@
       }
     },
     {
-      id: 'le_hoan', name: 'Lê Đại Hành', era: 'Nhà Tiền Lê (981)', title: 'Hoàng Đế Phá Tống', unlockStage: 6, unlockType: 'stage', gemCost: 160,
+      id: 'le_hoan', name: 'Lê Đại Hành', era: 'Nhà Tiền Lê (981)', title: 'Hoàng Đế Phá Tống', unlockStage: 6, unlockType: 'stage', gemCost: 340,
       icon: '⚔️', color: '#991b1b', cape: '#450a0a', accent: '#fde047', weapon: 'spear', mount: null,
       maxHp: 810, atk: 63, speed: 202, range: 48, atkSpeed: 1.15, maxEnergy: 100,
       bio: 'Thập đạo tướng quân Lê Hoàn đại phá quân Tống trên sông Bạch Đằng & ải Chi Lăng năm 981.',
@@ -4429,7 +4439,7 @@
       }
     },
     {
-      id: 'tran_binh_trong', name: 'Trần Bình Trọng', era: 'Nhà Trần (1285)', title: 'Bảo Nghĩa Vương', unlockStage: 9, unlockType: 'kills', unlockReq: 1400, gemCost: 190,
+      id: 'tran_binh_trong', name: 'Trần Bình Trọng', era: 'Nhà Trần (1285)', title: 'Bảo Nghĩa Vương', unlockStage: 9, unlockType: 'kills', unlockReq: 1400, gemCost: 520,
       icon: '🩸', color: '#9f1239', cape: '#4c0519', accent: '#fda4af', weapon: 'sword', mount: null,
       maxHp: 860, atk: 68, speed: 204, range: 46, atkSpeed: 1.2, maxEnergy: 100,
       bio: 'Bất khuất trước giặc Nguyên: "Ta thà làm quỷ nước Nam, chứ không thèm làm vương đất Bắc!"',
@@ -4442,7 +4452,7 @@
       }
     },
     {
-      id: 'nguyen_xi', name: 'Nguyễn Xí', era: 'Hậu Lê (1427)', title: 'Khai Quốc Công Thần', unlockStage: 13, unlockType: 'stage', gemCost: 210,
+      id: 'nguyen_xi', name: 'Nguyễn Xí', era: 'Hậu Lê (1427)', title: 'Khai Quốc Công Thần', unlockStage: 13, unlockType: 'stage', gemCost: 620,
       icon: '🗡️', color: '#475569', cape: '#1e293b', accent: '#fde047', weapon: 'halberd', mount: 'horse',
       maxHp: 840, atk: 69, speed: 216, range: 48, atkSpeed: 1.2, maxEnergy: 100,
       bio: 'Danh tướng kiệt xuất nghĩa quân Lam Sơn, lập đại công vây thành Đông Quan và phục vụ ba triều vua Lê.',
@@ -4455,7 +4465,7 @@
       }
     },
     {
-      id: 'dang_tien_dong', name: 'Đặng Tiến Đông', era: 'Nhà Tây Sơn (1789)', title: 'Đô Đốc Long', unlockStage: 15, unlockType: 'endless', unlockReq: 10, gemCost: 230,
+      id: 'dang_tien_dong', name: 'Đặng Tiến Đông', era: 'Nhà Tây Sơn (1789)', title: 'Đô Đốc Long', unlockStage: 15, unlockType: 'endless', unlockReq: 10, gemCost: 720,
       icon: '⚡', color: '#b91c1c', cape: '#7f1d1d', accent: '#fb923c', weapon: 'dualsword', mount: 'horse',
       maxHp: 800, atk: 74, speed: 232, range: 46, atkSpeed: 1.35, maxEnergy: 100,
       bio: 'Vị tướng Tây Sơn chỉ huy cánh quân thần tốc hạ đồn Khương Thượng – Đống Đa Tết Kỷ Dậu 1789.',
@@ -5299,8 +5309,9 @@
     addFloatText(h.x, h.y - 54, `${sk.name}!`, '#fde047');
     triggerHeroDialogue('skill', h);
 
-    const rad = isUlt ? 205 : 140;
-    const baseDmg = (isUlt ? 280 : 185) + h.battleLevel * 25;
+    const mythMult = h.isMythic ? 1.55 : 1;
+    const rad = (isUlt ? 205 : 140) + (h.isMythic ? 45 : 0);
+    const baseDmg = Math.round(((isUlt ? 280 : 185) + h.battleLevel * 28) * mythMult);
     if (h.range > 100) {
       const target = state.enemies[0] || { x: h.x - 120, y: h.y };
       state.effects.push({ type: 'shockwave', x: target.x, y: target.y, r: 10, maxR: rad, color: h.accent, life: 0.6 });
@@ -6282,6 +6293,20 @@
     const spr = ART.units[sprKey];
     const isMounted = isElephant || sprKey === 'cavalry';
 
+    if (h.isMythic) {
+      const pulse = 0.7 + Math.sin(state.time * 4) * 0.3;
+      ctx.save();
+      ctx.fillStyle = `rgba(251, 191, 36, ${0.14 * pulse})`;
+      ctx.strokeStyle = h.accent || '#fde047'; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.ellipse(0, 6, 36, 15, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      for (let m = 0; m < 4; m++) {
+        const ang = state.time * 2.4 + m * (Math.PI / 2);
+        const mx = Math.cos(ang) * 32, my = 4 + Math.sin(ang) * 12;
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(mx, my, 2.8, 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.restore();
+    }
     if (sel) {
       ctx.fillStyle = 'rgba(253, 224, 71, 0.22)'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.ellipse(0, 6, isElephant ? 40 : 28, 13, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
@@ -6750,24 +6775,26 @@
   function showHeroesModal() {
     const unlockedCount = HEROES_LIST.filter(isHeroUnlocked).length;
     const cards = HEROES_LIST.map(h => {
-      const lvl = saveData.heroLevels[h.id] || 1, cost = lvl * 40, isActive = saveData.activeHeroes.includes(h.id);
+      const isMythic = !!h.isMythic;
+      const lvl = saveData.heroLevels[h.id] || 1, cost = lvl * (isMythic ? 70 : 40), isActive = saveData.activeHeroes.includes(h.id);
+      const starCost = isMythic ? 140 : 80;
       const uInfo = getHeroUnlockInfo(h), unlocked = uInfo.unlocked;
-      const gemUnlockCost = h.gemCost || (h.unlockStage * 22);
+      const gemUnlockCost = h.gemCost || (120 + (h.unlockStage || 1) * 42);
       const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
       return `
-        <div class="p-2.5 rounded-xl bg-stone-900/95 border ${isActive ? 'border-amber-400 ring-1 ring-amber-400/50' : (unlocked ? 'border-stone-700' : 'border-stone-800')} ${unlocked ? '' : 'opacity-80'} flex gap-2.5 items-start">
+        <div class="p-2.5 rounded-xl bg-stone-900/95 border ${isMythic ? 'mythic-card' : ''} ${isActive ? 'border-amber-400 ring-1 ring-amber-400/50' : (unlocked ? 'border-stone-700' : 'border-stone-800')} ${unlocked ? '' : 'opacity-85'} flex gap-2.5 items-start">
           <div class="shrink-0 text-center">
-            <img src="${pSrc}" alt="${h.name}" class="w-16 h-20 rounded-xl object-cover portrait-frame ${unlocked ? '' : 'grayscale-[55%]'}" />
-            <div class="text-[9px] text-amber-400 mt-0.5 tracking-tighter">${getHeroStars(h)}</div>
+            <img src="${pSrc}" alt="${h.name}" class="w-16 h-20 rounded-xl object-cover portrait-frame ${isMythic ? 'mythic-portrait' : ''} ${unlocked ? '' : 'grayscale-[45%]'}" />
+            <div class="text-[9px] ${isMythic ? 'text-yellow-300 font-bold' : 'text-amber-400'} mt-0.5 tracking-tighter">${getHeroStars(h)}</div>
           </div>
           <div class="flex-1 min-w-0 space-y-1">
-            <div class="flex justify-between items-center gap-1"><div class="font-display font-bold text-xs sm:text-sm text-amber-300 truncate">${h.icon} ${h.name}</div><span class="px-1.5 py-0.5 rounded ${unlocked ? 'bg-amber-950 text-amber-300' : 'bg-rose-950/90 text-rose-200 border border-rose-500/40'} text-[10px] font-bold shrink-0">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span></div>
+            <div class="flex justify-between items-center gap-1"><div class="font-display font-bold text-xs sm:text-sm ${isMythic ? 'text-yellow-300' : 'text-amber-300'} truncate">${h.icon} ${h.name} ${isMythic ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[9px] text-amber-200">THẦN TƯỚNG</span>' : ''}</div><span class="px-1.5 py-0.5 rounded ${unlocked ? 'bg-amber-950 text-amber-300' : 'bg-rose-950/90 text-rose-200 border border-rose-500/40'} text-[10px] font-bold shrink-0">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span></div>
             <div class="text-[10px] text-amber-200/80">${h.era} • ${h.title}</div>
             <div class="text-[10px] text-stone-400 line-clamp-2">${h.bio}</div>
             <div class="text-[10px] text-stone-300 truncate">⚡ ${h.skill1.name} • 🔥 ${h.ultimate.name}</div>
             ${unlocked ? `<div class="flex flex-wrap gap-1 pt-1">
               <button data-upg-hero="${h.id}" class="btn-gold px-2 py-1 rounded-lg text-[10px]" ${saveData.gems < cost ? 'disabled' : ''}>⬆️ Cấp (${cost}💎)</button>
-              <button data-star-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-950 border border-amber-400/60 text-amber-200">${(saveData.heroStars[h.id] || 3) >= 5 ? '5★ Tối Đa' : `⭐ Thăng Sao (80💎)`}</button>
+              <button data-star-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-950 border border-amber-400/60 text-amber-200">${(saveData.heroStars[h.id] || 3) >= 5 ? (isMythic ? '6★ Thần Thoại' : '5★ Tối Đa') : `⭐ Thăng Sao (${starCost}💎)`}</button>
               <button data-relic-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-stone-800 border border-stone-600 text-sky-200">🗡️ ${RELICS.find(r => r.id === saveData.heroRelics[h.id])?.name || 'Đeo Bảo Vật'}</button>
               <button data-pick-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${isActive ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200' : 'bg-stone-800 border-stone-600 text-stone-200'}">${isActive ? '✓ Xuất Trận' : 'Chọn Tướng'}</button>
             </div>` : `<div class="flex flex-wrap items-center justify-between gap-1.5 pt-1">
@@ -6788,12 +6815,14 @@
       persistSave(); updateHUD(); showToast(`🎉 Đã chiêu mộ ${h ? h.name : id}!`); showHeroesModal();
     }));
     document.querySelectorAll('[data-upg-hero]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.upgHero, cost = (saveData.heroLevels[id] || 1) * 40;
+      const id = btn.dataset.upgHero, h = HEROES_LIST.find(x => x.id === id);
+      const cost = (saveData.heroLevels[id] || 1) * (h && h.isMythic ? 70 : 40);
       if (saveData.gems >= cost) { saveData.gems -= cost; saveData.heroLevels[id] = (saveData.heroLevels[id] || 1) + 1; persistSave(); initHeroesOnField(); renderHeroHUD(); updateHUD(); showHeroesModal(); }
     }));
     document.querySelectorAll('[data-star-hero]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.starHero, st = saveData.heroStars[id] || 3;
-      if (st < 5 && saveData.gems >= 80) { saveData.gems -= 80; saveData.heroStars[id] = st + 1; persistSave(); initHeroesOnField(); renderHeroHUD(); updateHUD(); showHeroesModal(); }
+      const id = btn.dataset.starHero, h = HEROES_LIST.find(x => x.id === id), st = saveData.heroStars[id] || 3;
+      const starCost = (h && h.isMythic) ? 140 : 80;
+      if (st < 5 && saveData.gems >= starCost) { saveData.gems -= starCost; saveData.heroStars[id] = st + 1; persistSave(); initHeroesOnField(); renderHeroHUD(); updateHUD(); showToast('⭐ Thăng Sao Danh Tướng thành công!'); showHeroesModal(); }
     }));
     document.querySelectorAll('[data-relic-hero]').forEach(btn => btn.addEventListener('click', () => {
       const id = btn.dataset.relicHero, cur = saveData.heroRelics[id];
