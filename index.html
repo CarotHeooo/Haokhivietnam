@@ -443,308 +443,3553 @@
 
   const STAGES = [
     {
-      id: 'me_linh', num: 1, era: 'Hai Bà Trưng (40 SCN)', name: 'Mê Linh Khởi Nghĩa',
-      biome: 'swamp', weather: 'drizzle',
-      brief: 'Hai Bà Trưng phất cờ khởi nghĩa tại Mê Linh. Địa hình đồng lầy 2 nhánh đường hợp lưu đòi hỏi chặn cả hai ngả.',
-      mission: 'Giữ Máu thành >= 15',
-      grass1: '#497a3a', grass2: '#375e2b', roadOuter: '#614a2f', roadInner: '#8c6d49',
-      paths: [
-        [{ x: 45, y: 185 }, { x: 310, y: 185 }, { x: 520, y: 350 }, { x: 820, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 510 }, { x: 310, y: 510 }, { x: 520, y: 350 }, { x: 820, y: 350 }, { x: 1120, y: 350 }]
+      "id": "me_linh",
+      "num": 1,
+      "era": "Hai Bà Trưng (40 SCN)",
+      "name": "Mê Linh Khởi Nghĩa",
+      "biome": "swamp",
+      "weather": "drizzle",
+      "brief": "Hai Bà Trưng phất cờ khởi nghĩa tại Mê Linh. Địa hình đồng lầy 2 nhánh đường hợp lưu đòi hỏi chặn cả hai ngả.",
+      "mission": "Giữ Máu thành >= 15",
+      "grass1": "#497a3a",
+      "grass2": "#375e2b",
+      "roadOuter": "#614a2f",
+      "roadInner": "#8c6d49",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 185
+          },
+          {
+            "x": 310,
+            "y": 185
+          },
+          {
+            "x": 520,
+            "y": 350
+          },
+          {
+            "x": 820,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 510
+          },
+          {
+            "x": 310,
+            "y": 510
+          },
+          {
+            "x": 520,
+            "y": 350
+          },
+          {
+            "x": 820,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
       ],
-      pads: [{ id: 0, x: 190, y: 270 }, { id: 1, x: 190, y: 425 }, { id: 2, x: 420, y: 215 }, { id: 3, x: 420, y: 485 }, { id: 4, x: 640, y: 255 }, { id: 5, x: 640, y: 445 }, { id: 6, x: 890, y: 255 }, { id: 7, x: 890, y: 445 }],
-      heroPos: [{ x: 820, y: 310 }, { x: 930, y: 390 }],
-      features: { riverX: 0, stakes: false, swamps: [{ x: 340, y: 350, rx: 110, ry: 75 }, { x: 750, y: 170, rx: 95, ry: 55 }], village: false, rocks: [] }
-    },
-    {
-      id: 'cam_khe', num: 2, era: 'Hai Bà Trưng (43 SCN)', name: 'Cấm Khê Cố Thủ',
-      biome: 'mountain', weather: 'fog',
-      brief: 'Hẻm núi đá Cấm Khê quanh co 6 khúc, sương mù phủ kín khe núi — lợi thế cho Tháp Cung & Phục kích.',
-      mission: 'Xây tối đa 6 tháp mà vẫn thắng',
-      grass1: '#3c6137', grass2: '#294726', roadOuter: '#524538', roadInner: '#786653',
-      paths: [[{ x: 45, y: 140 }, { x: 240, y: 140 }, { x: 240, y: 540 }, { x: 520, y: 540 }, { x: 520, y: 200 }, { x: 810, y: 200 }, { x: 810, y: 480 }, { x: 1120, y: 480 }]],
-      pads: [{ id: 0, x: 140, y: 250 }, { id: 1, x: 345, y: 330 }, { id: 2, x: 380, y: 450 }, { id: 3, x: 415, y: 190 }, { id: 4, x: 655, y: 310 }, { id: 5, x: 685, y: 465 }, { id: 6, x: 945, y: 270 }, { id: 7, x: 965, y: 390 }],
-      heroPos: [{ x: 810, y: 340 }, { x: 920, y: 465 }],
-      features: { riverX: 0, rocks: [{ x: 120, y: 490 }, { x: 660, y: 110 }, { x: 980, y: 150 }], fog: true }
-    },
-    {
-      id: 'bach_dang_938', num: 3, era: 'Ngô Quyền (938)', name: 'Bạch Đằng Giang 938',
-      biome: 'river', weather: 'clear',
-      brief: 'Ngô Quyền đóng cọc gỗ bịt sắt dưới lòng sông Bạch Đằng. Khi thủy triều rút, bãi cọc tự động đâm tàu & quân Nam Hán!',
-      mission: 'Tiêu diệt 50+ địch trên sông',
-      grass1: '#447842', grass2: '#335e31', roadOuter: '#614d36', roadInner: '#8a6f51',
-      paths: [[{ x: 45, y: 220 }, { x: 260, y: 220 }, { x: 390, y: 375 }, { x: 550, y: 375 }, { x: 710, y: 265 }, { x: 890, y: 410 }, { x: 1120, y: 410 }]],
-      pads: [{ id: 0, x: 185, y: 315 }, { id: 1, x: 310, y: 150 }, { id: 2, x: 430, y: 475 }, { id: 3, x: 660, y: 175 }, { id: 4, x: 690, y: 445 }, { id: 5, x: 830, y: 270 }, { id: 6, x: 970, y: 310 }, { id: 7, x: 1010, y: 505 }],
-      heroPos: [{ x: 850, y: 370 }, { x: 940, y: 450 }],
-      features: { riverX: 550, stakes: true, boats: [{ x: 545, y: 135 }, { x: 560, y: 565 }] }
-    },
-    {
-      id: 'hoa_lu', num: 4, era: 'Đinh – Tiền Lê (981)', name: 'Hoa Lư Cố Đô',
-      biome: 'fortress', weather: 'clear',
-      brief: 'Kinh đô Hoa Lư dựa lưng vào núi đá vôi, hai tầng tường thành cổ chặn đứng quân Tống.',
-      mission: 'Giữ thành không mất quá 3 máu',
-      grass1: '#4c783b', grass2: '#3b612d', roadOuter: '#69533b', roadInner: '#947758',
-      paths: [[{ x: 45, y: 360 }, { x: 220, y: 360 }, { x: 330, y: 175 }, { x: 580, y: 175 }, { x: 640, y: 520 }, { x: 880, y: 520 }, { x: 960, y: 355 }, { x: 1120, y: 355 }]],
-      pads: [{ id: 0, x: 170, y: 255 }, { id: 1, x: 195, y: 465 }, { id: 2, x: 455, y: 265 }, { id: 3, x: 455, y: 95 }, { id: 4, x: 755, y: 425 }, { id: 5, x: 755, y: 600 }, { id: 6, x: 920, y: 245 }, { id: 7, x: 1025, y: 465 }],
-      heroPos: [{ x: 890, y: 360 }, { x: 970, y: 430 }],
-      features: { riverX: 0, rocks: [{ x: 120, y: 115 }, { x: 760, y: 145 }, { x: 390, y: 585 }], innerWallX: 790 }
-    },
-    {
-      id: 'song_cau', num: 5, era: 'Nhà Lý (1077)', name: 'Phòng Tuyến Như Nguyệt',
-      biome: 'river', weather: 'clear',
-      brief: 'Lý Thường Kiệt lập phòng tuyến sông Cầu, đọc bài thơ thần "Nam Quốc Sơn Hà" chấn động quân Tống.',
-      mission: 'Hoàn thành với ít nhất 2 sao',
-      grass1: '#4d823b', grass2: '#3f6e2f', roadOuter: '#6e5233', roadInner: '#9e7c56',
-      paths: [[{ x: 45, y: 240 }, { x: 255, y: 240 }, { x: 350, y: 395 }, { x: 525, y: 405 }, { x: 610, y: 345 }, { x: 755, y: 270 }, { x: 920, y: 395 }, { x: 1120, y: 395 }]],
-      pads: [{ id: 0, x: 195, y: 155 }, { id: 1, x: 215, y: 335 }, { id: 2, x: 425, y: 315 }, { id: 3, x: 445, y: 500 }, { id: 4, x: 745, y: 185 }, { id: 5, x: 765, y: 415 }, { id: 6, x: 920, y: 270 }, { id: 7, x: 1005, y: 490 }],
-      heroPos: [{ x: 870, y: 345 }, { x: 940, y: 435 }],
-      features: { riverX: 610, stakes: false, palisadeX: 670 }
-    },
-    {
-      id: 'binh_le_nguyen', num: 6, era: 'Nhà Trần (1258)', name: 'Bình Lệ Nguyên',
-      biome: 'plains', weather: 'wind',
-      brief: 'Đồng bằng rộng lớn, thiết kỵ Mông Cổ xung phong cực nhanh theo đường chéo xuyên thẳng vào trận địa.',
-      mission: 'Triệu hồi ít nhất 6 lính Giáo chặn Kỵ',
-      grass1: '#598238', grass2: '#46692a', roadOuter: '#785a38', roadInner: '#ab865c',
-      paths: [[{ x: 45, y: 140 }, { x: 420, y: 330 }, { x: 680, y: 210 }, { x: 910, y: 490 }, { x: 1120, y: 360 }]],
-      pads: [{ id: 0, x: 210, y: 310 }, { id: 1, x: 295, y: 150 }, { id: 2, x: 540, y: 360 }, { id: 3, x: 560, y: 170 }, { id: 4, x: 760, y: 320 }, { id: 5, x: 760, y: 495 }, { id: 6, x: 970, y: 290 }, { id: 7, x: 1015, y: 470 }],
-      heroPos: [{ x: 830, y: 360 }, { x: 930, y: 410 }],
-      features: { riverX: 0, windmills: true }
-    },
-    {
-      id: 'chuong_duong', num: 7, era: 'Nhà Trần (1285)', name: 'Bến Chương Dương',
-      biome: 'river', weather: 'clear',
-      brief: 'Chiến thuyền quân ta dọc bến sông Hồng, hai mũi tấn công từ bến trên và cầu dưới hướng về thành.',
-      mission: 'Dùng kỹ năng Tướng ít nhất 4 lần',
-      grass1: '#467a3f', grass2: '#356130', roadOuter: '#665037', roadInner: '#917353',
-      paths: [
-        [{ x: 45, y: 170 }, { x: 450, y: 170 }, { x: 640, y: 260 }, { x: 930, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 500 }, { x: 450, y: 500 }, { x: 640, y: 420 }, { x: 930, y: 350 }, { x: 1120, y: 350 }]
+      "pads": [
+        {
+          "id": 0,
+          "x": 190,
+          "y": 270
+        },
+        {
+          "id": 1,
+          "x": 190,
+          "y": 425
+        },
+        {
+          "id": 2,
+          "x": 640,
+          "y": 255
+        },
+        {
+          "id": 3,
+          "x": 640,
+          "y": 445
+        },
+        {
+          "id": 4,
+          "x": 890,
+          "y": 255
+        },
+        {
+          "id": 5,
+          "x": 890,
+          "y": 445
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 461
+        },
+        {
+          "id": 7,
+          "x": 405,
+          "y": 167
+        },
+        {
+          "id": 8,
+          "x": 360,
+          "y": 377
+        },
+        {
+          "id": 9,
+          "x": 720,
+          "y": 419
+        },
+        {
+          "id": 10,
+          "x": 810,
+          "y": 419
+        },
+        {
+          "id": 11,
+          "x": 990,
+          "y": 419
+        }
       ],
-      pads: [{ id: 0, x: 220, y: 265 }, { id: 1, x: 220, y: 415 }, { id: 2, x: 460, y: 270 }, { id: 3, x: 460, y: 405 }, { id: 4, x: 720, y: 175 }, { id: 5, x: 720, y: 515 }, { id: 6, x: 920, y: 250 }, { id: 7, x: 920, y: 450 }],
-      heroPos: [{ x: 840, y: 330 }, { x: 940, y: 380 }],
-      features: { riverX: 460, boats: [{ x: 450, y: 335 }, { x: 470, y: 595 }] }
-    },
-    {
-      id: 'ham_tu', num: 8, era: 'Nhà Trần (1285)', name: 'Hàm Tử Quan',
-      biome: 'swamp', weather: 'fog',
-      brief: 'Rừng lau sậy & sương mù dày đặc tại Hàm Tử Quan, quân địch dễ bị phục kích bất ngờ ở khúc cua chữ S.',
-      mission: 'Không để Tướng bị trọng thương',
-      grass1: '#3f6e42', grass2: '#2d5230', roadOuter: '#594b39', roadInner: '#826f57',
-      paths: [[{ x: 45, y: 520 }, { x: 280, y: 520 }, { x: 280, y: 210 }, { x: 620, y: 210 }, { x: 620, y: 485 }, { x: 940, y: 485 }, { x: 940, y: 310 }, { x: 1120, y: 310 }]],
-      pads: [{ id: 0, x: 165, y: 420 }, { id: 1, x: 385, y: 360 }, { id: 2, x: 450, y: 135 }, { id: 3, x: 515, y: 320 }, { id: 4, x: 730, y: 375 }, { id: 5, x: 785, y: 575 }, { id: 6, x: 845, y: 295 }, { id: 7, x: 1025, y: 410 }],
-      heroPos: [{ x: 850, y: 410 }, { x: 940, y: 340 }],
-      features: { riverX: 0, fog: true, swamps: [{ x: 450, y: 460, rx: 95, ry: 60 }] }
-    },
-    {
-      id: 'tay_ket', num: 9, era: 'Nhà Trần (1285)', name: 'Làng Cổ Tây Kết',
-      biome: 'village', weather: 'clear',
-      brief: 'Ngôi làng cổ bên hàng tre rợp bóng và những mái nhà gỗ, nơi quân dân Đại Việt hợp sức đánh tan giặc.',
-      mission: 'Nâng cấp ít nhất 2 tháp lên Cấp 3',
-      grass1: '#50853c', grass2: '#3f6b2e', roadOuter: '#6e5538', roadInner: '#9e7d58',
-      paths: [[{ x: 45, y: 310 }, { x: 290, y: 310 }, { x: 420, y: 165 }, { x: 650, y: 165 }, { x: 760, y: 390 }, { x: 930, y: 390 }, { x: 1120, y: 390 }]],
-      pads: [{ id: 0, x: 185, y: 215 }, { id: 1, x: 195, y: 415 }, { id: 2, x: 530, y: 255 }, { id: 3, x: 540, y: 95 }, { id: 4, x: 645, y: 430 }, { id: 5, x: 845, y: 290 }, { id: 6, x: 855, y: 490 }, { id: 7, x: 1010, y: 290 }],
-      heroPos: [{ x: 860, y: 365 }, { x: 950, y: 425 }],
-      features: { riverX: 0, village: [{ x: 355, y: 465 }, { x: 675, y: 555 }, { x: 265, y: 120 }] }
-    },
-    {
-      id: 'van_don', num: 10, era: 'Nhà Trần (1288)', name: 'Vân Đồn Đoạt Lương',
-      biome: 'coast', weather: 'wind',
-      brief: 'Vùng biển đảo Vân Đồn sóng vỗ bờ cát, chặn đứng đoàn Công Thành Xa chở lương thảo của Trương Văn Hổ.',
-      mission: 'Diệt toàn bộ Công Thành Xa trước khi chạm thành',
-      grass1: '#4c7d48', grass2: '#c2a66e', roadOuter: '#786244', roadInner: '#a88c66',
-      paths: [[{ x: 45, y: 255 }, { x: 320, y: 255 }, { x: 480, y: 440 }, { x: 740, y: 440 }, { x: 880, y: 265 }, { x: 1120, y: 265 }]],
-      pads: [{ id: 0, x: 205, y: 160 }, { id: 1, x: 225, y: 360 }, { id: 2, x: 445, y: 290 }, { id: 3, x: 605, y: 345 }, { id: 4, x: 615, y: 530 }, { id: 5, x: 810, y: 175 }, { id: 6, x: 855, y: 380 }, { id: 7, x: 1010, y: 365 }],
-      heroPos: [{ x: 870, y: 280 }, { x: 960, y: 330 }],
-      features: { riverX: 0, coastBottom: true, boats: [{ x: 320, y: 635 }, { x: 840, y: 635 }] }
-    },
-    {
-      id: 'bach_dang_1288', num: 11, era: 'Nhà Trần (1288)', name: 'Đại Thắng Bạch Đằng 1288',
-      biome: 'river', weather: 'drizzle',
-      brief: 'Trận thủy chiến lẫy lừng của Hưng Đạo Đại Vương! Hai tuyến đường vượt 2 cây cầu qua bãi cọc ngầm dày đặc.',
-      mission: 'Đánh bại Ô Mã Nhi & Thoát Hoan',
-      grass1: '#3f7344', grass2: '#2d5731', roadOuter: '#5c4832', roadInner: '#856a4c',
-      paths: [
-        [{ x: 45, y: 180 }, { x: 460, y: 180 }, { x: 620, y: 245 }, { x: 840, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 515 }, { x: 460, y: 515 }, { x: 620, y: 460 }, { x: 840, y: 350 }, { x: 1120, y: 350 }]
+      "heroPos": [
+        {
+          "x": 820,
+          "y": 310
+        },
+        {
+          "x": 930,
+          "y": 390
+        }
       ],
-      pads: [{ id: 0, x: 230, y: 270 }, { id: 1, x: 230, y: 420 }, { id: 2, x: 430, y: 345 }, { id: 3, x: 705, y: 165 }, { id: 4, x: 705, y: 535 }, { id: 5, x: 740, y: 350 }, { id: 6, x: 950, y: 255 }, { id: 7, x: 950, y: 450 }],
-      heroPos: [{ x: 850, y: 320 }, { x: 950, y: 380 }],
-      features: { riverX: 540, stakes: true, boats: [{ x: 535, y: 105 }, { x: 550, y: 350 }, { x: 535, y: 595 }] }
+      "features": {
+        "riverX": 0,
+        "stakes": false,
+        "swamps": [
+          {
+            "x": 340,
+            "y": 350,
+            "rx": 110,
+            "ry": 75
+          },
+          {
+            "x": 750,
+            "y": 170,
+            "rx": 95,
+            "ry": 55
+          }
+        ],
+        "village": false,
+        "rocks": []
+      }
     },
     {
-      id: 'chi_lang', num: 12, era: 'Hậu Lê (1427)', name: 'Ải Chi Lăng',
-      biome: 'mountain', weather: 'fog',
-      brief: 'Hẻm núi đá hiểm trở bậc nhất biên ải, lối đi hẹp kẹp giữa hai vách núi cao, lý tưởng để bố trí Tháp Bẫy & Pháo.',
-      mission: 'Giữ máu thành >= 16',
-      grass1: '#3b6636', grass2: '#284a24', roadOuter: '#544436', roadInner: '#7a6652',
-      paths: [[{ x: 45, y: 445 }, { x: 245, y: 445 }, { x: 330, y: 215 }, { x: 580, y: 215 }, { x: 660, y: 465 }, { x: 890, y: 465 }, { x: 980, y: 335 }, { x: 1120, y: 335 }]],
-      pads: [{ id: 0, x: 170, y: 340 }, { id: 1, x: 225, y: 540 }, { id: 2, x: 455, y: 315 }, { id: 3, x: 470, y: 130 }, { id: 4, x: 745, y: 365 }, { id: 5, x: 765, y: 555 }, { id: 6, x: 920, y: 230 }, { id: 7, x: 1030, y: 445 }],
-      heroPos: [{ x: 870, y: 430 }, { x: 950, y: 350 }],
-      features: { riverX: 0, canyon: true, fog: true }
-    },
-    {
-      id: 'tot_dong', num: 13, era: 'Hậu Lê (1426)', name: 'Tốt Động – Chúc Động',
-      biome: 'swamp', weather: 'drizzle',
-      brief: 'Đầm lầy bùn sâu & mưa gió mù mịt khiến toàn bộ quân địch đi qua vùng lầy bị giảm tốc độ 30%.',
-      mission: 'Xây ít nhất 1 Tháp Bẫy Cổ Loa',
-      grass1: '#3c6137', grass2: '#294225', roadOuter: '#4f402d', roadInner: '#735e43',
-      paths: [[{ x: 45, y: 180 }, { x: 290, y: 180 }, { x: 440, y: 490 }, { x: 690, y: 490 }, { x: 820, y: 230 }, { x: 1120, y: 360 }]],
-      pads: [{ id: 0, x: 180, y: 280 }, { id: 1, x: 365, y: 295 }, { id: 2, x: 310, y: 490 }, { id: 3, x: 565, y: 380 }, { id: 4, x: 565, y: 580 }, { id: 5, x: 750, y: 145 }, { id: 6, x: 870, y: 375 }, { id: 7, x: 990, y: 245 }],
-      heroPos: [{ x: 860, y: 330 }, { x: 950, y: 400 }],
-      features: { riverX: 0, swamps: [{ x: 440, y: 470, rx: 140, ry: 85 }, { x: 780, y: 250, rx: 110, ry: 75 }] }
-    },
-    {
-      id: 'dong_quan', num: 14, era: 'Hậu Lê (1427)', name: 'Vây Thành Đông Quan',
-      biome: 'fortress', weather: 'clear',
-      brief: 'Chiến lũy Đông Quan với hào nước sâu bao quanh, quân địch liều chết phá vây ra theo đường chữ U.',
-      mission: 'Giữ thành vững chắc qua 10 đợt',
-      grass1: '#4d7a39', grass2: '#3a5e2b', roadOuter: '#6b5136', roadInner: '#997752',
-      paths: [[{ x: 45, y: 340 }, { x: 250, y: 340 }, { x: 380, y: 185 }, { x: 620, y: 185 }, { x: 690, y: 445 }, { x: 830, y: 445 }, { x: 970, y: 365 }, { x: 1120, y: 365 }]],
-      pads: [{ id: 0, x: 185, y: 235 }, { id: 1, x: 220, y: 445 }, { id: 2, x: 495, y: 275 }, { id: 3, x: 500, y: 100 }, { id: 4, x: 575, y: 515 }, { id: 5, x: 735, y: 300 }, { id: 6, x: 935, y: 250 }, { id: 7, x: 990, y: 480 }],
-      heroPos: [{ x: 895, y: 365 }, { x: 985, y: 415 }],
-      features: { riverX: 830, innerWallX: 900 }
-    },
-    {
-      id: 'ngoc_hoi_dong_da', num: 15, era: 'Tây Sơn (1789)', name: 'Ngọc Hồi – Đống Đa',
-      biome: 'totalwar', weather: 'fire',
-      brief: 'Trận quyết chiến mùa xuân Kỷ Dậu! Địch tổng tiến công từ 3 mũi giao tranh khốc liệt trong ánh lửa hỏa công.',
-      mission: 'Chiến thắng trận quyết định',
-      grass1: '#4a6130', grass2: '#334520', roadOuter: '#5c422c', roadInner: '#8a6646',
-      paths: [
-        [{ x: 45, y: 145 }, { x: 420, y: 145 }, { x: 670, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 350 }, { x: 420, y: 350 }, { x: 670, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 545 }, { x: 420, y: 545 }, { x: 670, y: 350 }, { x: 1120, y: 350 }]
+      "id": "cam_khe",
+      "num": 2,
+      "era": "Hai Bà Trưng (43 SCN)",
+      "name": "Cấm Khê Cố Thủ",
+      "biome": "mountain",
+      "weather": "fog",
+      "brief": "Hẻm núi đá Cấm Khê quanh co 6 khúc, sương mù phủ kín khe núi — lợi thế cho Tháp Cung & Phục kích.",
+      "mission": "Xây tối đa 6 tháp mà vẫn thắng",
+      "grass1": "#3c6137",
+      "grass2": "#294726",
+      "roadOuter": "#524538",
+      "roadInner": "#786653",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 140
+          },
+          {
+            "x": 240,
+            "y": 140
+          },
+          {
+            "x": 240,
+            "y": 540
+          },
+          {
+            "x": 520,
+            "y": 540
+          },
+          {
+            "x": 520,
+            "y": 200
+          },
+          {
+            "x": 810,
+            "y": 200
+          },
+          {
+            "x": 810,
+            "y": 480
+          },
+          {
+            "x": 1120,
+            "y": 480
+          }
+        ]
       ],
-      pads: [{ id: 0, x: 245, y: 245 }, { id: 1, x: 245, y: 445 }, { id: 2, x: 510, y: 230 }, { id: 3, x: 510, y: 470 }, { id: 4, x: 755, y: 245 }, { id: 5, x: 755, y: 455 }, { id: 6, x: 950, y: 245 }, { id: 7, x: 950, y: 455 }],
-      heroPos: [{ x: 830, y: 310 }, { x: 920, y: 390 }],
-      features: { riverX: 0, embers: true }
-    },
-    {
-      id: 'rach_gam_pro', num: 16, era: 'Tây Sơn (1785)', name: 'Rạch Gầm – Xoài Mút',
-      biome: 'river', weather: 'wind',
-      brief: 'Thủy quân Tây Sơn phục kích hạm đội Xiêm trên sông Tiền, 2 nhánh đường thủy bộ kẹp giữa bãi cọc.',
-      mission: 'Hạ địch bằng Pháo & Cọc sông',
-      grass1: '#43783d', grass2: '#31592c', roadOuter: '#695036', roadInner: '#967450',
-      paths: [
-        [{ x: 45, y: 200 }, { x: 480, y: 200 }, { x: 690, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 500 }, { x: 480, y: 500 }, { x: 690, y: 350 }, { x: 1120, y: 350 }]
+      "pads": [
+        {
+          "id": 0,
+          "x": 140,
+          "y": 250
+        },
+        {
+          "id": 1,
+          "x": 345,
+          "y": 330
+        },
+        {
+          "id": 2,
+          "x": 380,
+          "y": 450
+        },
+        {
+          "id": 3,
+          "x": 415,
+          "y": 190
+        },
+        {
+          "id": 4,
+          "x": 655,
+          "y": 310
+        },
+        {
+          "id": 5,
+          "x": 685,
+          "y": 465
+        },
+        {
+          "id": 6,
+          "x": 945,
+          "y": 270
+        },
+        {
+          "id": 7,
+          "x": 965,
+          "y": 390
+        },
+        {
+          "id": 8,
+          "x": 315,
+          "y": 167
+        },
+        {
+          "id": 9,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 10,
+          "x": 540,
+          "y": 125
+        },
+        {
+          "id": 11,
+          "x": 630,
+          "y": 125
+        }
       ],
-      pads: [{ id: 0, x: 240, y: 295 }, { id: 1, x: 240, y: 405 }, { id: 2, x: 520, y: 125 }, { id: 3, x: 520, y: 575 }, { id: 4, x: 760, y: 255 }, { id: 5, x: 760, y: 445 }, { id: 6, x: 960, y: 255 }, { id: 7, x: 960, y: 445 }],
-      heroPos: [{ x: 850, y: 325 }, { x: 930, y: 380 }],
-      features: { riverX: 480, stakes: true, boats: [{ x: 475, y: 120 }, { x: 485, y: 350 }, { x: 475, y: 590 }] }
-    },
-    {
-      id: 'phu_xuan', num: 17, era: 'Tây Sơn (1786)', name: 'Hạ Thành Phú Xuân',
-      biome: 'fortress', weather: 'clear',
-      brief: 'Kinh thành Phú Xuân bên dòng sông Hương thơ mộng, đường tiến công vòng qua 2 lớp cầu đá.',
-      mission: 'Thắng với Tướng Quang Trung',
-      grass1: '#4e7d3c', grass2: '#3b612d', roadOuter: '#70583c', roadInner: '#a1825c',
-      paths: [[{ x: 45, y: 350 }, { x: 270, y: 350 }, { x: 390, y: 185 }, { x: 640, y: 185 }, { x: 740, y: 480 }, { x: 940, y: 480 }, { x: 1020, y: 350 }, { x: 1120, y: 350 }]],
-      pads: [{ id: 0, x: 180, y: 250 }, { id: 1, x: 180, y: 450 }, { id: 2, x: 495, y: 275 }, { id: 3, x: 505, y: 105 }, { id: 4, x: 615, y: 460 }, { id: 5, x: 845, y: 375 }, { id: 6, x: 865, y: 575 }, { id: 7, x: 975, y: 240 }],
-      heroPos: [{ x: 890, y: 345 }, { x: 965, y: 400 }],
-      features: { riverX: 590, boats: [{ x: 585, y: 585 }] }
-    },
-    {
-      id: 'quy_nhon', num: 18, era: 'Tây Sơn (1775)', name: 'Thành Hoàng Đế Quy Nhơn',
-      biome: 'village', weather: 'wind',
-      brief: 'Vùng đất võ Bình Định với thành đất đỏ bazan và hai cánh quân bọc sườn.',
-      mission: 'Triệu hồi ít nhất 4 Tượng Binh',
-      grass1: '#597a35', grass2: '#425c26', roadOuter: '#7c4829', roadInner: '#a8653c',
-      paths: [
-        [{ x: 45, y: 175 }, { x: 430, y: 295 }, { x: 780, y: 295 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 530 }, { x: 430, y: 410 }, { x: 780, y: 410 }, { x: 1120, y: 350 }]
+      "heroPos": [
+        {
+          "x": 810,
+          "y": 340
+        },
+        {
+          "x": 920,
+          "y": 465
+        }
       ],
-      pads: [{ id: 0, x: 220, y: 135 }, { id: 1, x: 220, y: 565 }, { id: 2, x: 355, y: 350 }, { id: 3, x: 595, y: 205 }, { id: 4, x: 595, y: 500 }, { id: 5, x: 880, y: 220 }, { id: 6, x: 880, y: 485 }, { id: 7, x: 990, y: 350 }],
-      heroPos: [{ x: 870, y: 330 }, { x: 950, y: 380 }],
-      features: { riverX: 0, village: [{ x: 520, y: 350 }, { x: 145, y: 350 }] }
+      "features": {
+        "riverX": 0,
+        "rocks": [
+          {
+            "x": 120,
+            "y": 490
+          },
+          {
+            "x": 660,
+            "y": 110
+          },
+          {
+            "x": 980,
+            "y": 150
+          }
+        ],
+        "fog": true
+      }
     },
     {
-      id: 'ha_hoi', num: 19, era: 'Tây Sơn (1789)', name: 'Đồn Hà Hồi',
-      biome: 'plains', weather: 'fog',
-      brief: 'Đánh úp đồn Hà Hồi trong đêm sương dày, tầm nhìn hẹp đòi hỏi Tháp Lửa soi đường.',
-      mission: 'Xây ít nhất 2 Tháp Lửa',
-      grass1: '#3b5732', grass2: '#293d22', roadOuter: '#544332', roadInner: '#7a634b',
-      paths: [[{ x: 45, y: 240 }, { x: 330, y: 240 }, { x: 470, y: 470 }, { x: 760, y: 470 }, { x: 910, y: 270 }, { x: 1120, y: 350 }]],
-      pads: [{ id: 0, x: 195, y: 145 }, { id: 1, x: 195, y: 345 }, { id: 2, x: 425, y: 325 }, { id: 3, x: 615, y: 375 }, { id: 4, x: 615, y: 565 }, { id: 5, x: 825, y: 185 }, { id: 6, x: 875, y: 390 }, { id: 7, x: 1005, y: 245 }],
-      heroPos: [{ x: 865, y: 330 }, { x: 945, y: 390 }],
-      features: { riverX: 0, fog: true }
-    },
-    {
-      id: 'dong_da_pro', num: 20, era: 'Tây Sơn (1789)', name: 'Khương Thượng – Đống Đa',
-      biome: 'totalwar', weather: 'fire',
-      brief: 'Hỏa công rực trời Đống Đa, 3 đường tiến công dồn dập vào đại bản doanh quân Thanh.',
-      mission: 'Dùng Hỏa Công & Tượng Binh phá vây',
-      grass1: '#4d5c2b', grass2: '#36401d', roadOuter: '#5e3d24', roadInner: '#8c5c38',
-      paths: [
-        [{ x: 45, y: 140 }, { x: 400, y: 180 }, { x: 720, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 350 }, { x: 400, y: 350 }, { x: 720, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 560 }, { x: 400, y: 520 }, { x: 720, y: 350 }, { x: 1120, y: 350 }]
+      "id": "bach_dang_938",
+      "num": 3,
+      "era": "Ngô Quyền (938)",
+      "name": "Bạch Đằng Giang 938",
+      "biome": "river",
+      "weather": "clear",
+      "brief": "Ngô Quyền đóng cọc gỗ bịt sắt dưới lòng sông Bạch Đằng. Khi thủy triều rút, bãi cọc tự động đâm tàu & quân Nam Hán!",
+      "mission": "Tiêu diệt 50+ địch trên sông",
+      "grass1": "#447842",
+      "grass2": "#335e31",
+      "roadOuter": "#614d36",
+      "roadInner": "#8a6f51",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 220
+          },
+          {
+            "x": 215,
+            "y": 220
+          },
+          {
+            "x": 215,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 155
+          },
+          {
+            "x": 475,
+            "y": 355
+          },
+          {
+            "x": 625,
+            "y": 355
+          },
+          {
+            "x": 740,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 410
+          },
+          {
+            "x": 1120,
+            "y": 410
+          }
+        ]
       ],
-      pads: [{ id: 0, x: 240, y: 255 }, { id: 1, x: 240, y: 445 }, { id: 2, x: 525, y: 225 }, { id: 3, x: 525, y: 475 }, { id: 4, x: 785, y: 245 }, { id: 5, x: 785, y: 455 }, { id: 6, x: 960, y: 245 }, { id: 7, x: 960, y: 455 }],
-      heroPos: [{ x: 850, y: 320 }, { x: 940, y: 385 }],
-      features: { riverX: 0, embers: true }
-    },
-    {
-      id: 'ai_nam_quan', num: 21, era: 'Biên Ải Phía Bắc', name: 'Ải Nam Quan',
-      biome: 'mountain', weather: 'fog',
-      brief: 'Cửa ải đá dựng đứng nơi địa đầu Tổ quốc, tận dụng Bãi Đá Lăn đè bẹp tiền quân địch.',
-      mission: 'Kích hoạt Bãi Đá Lăn trong trận',
-      grass1: '#3b6137', grass2: '#274224', roadOuter: '#524438', roadInner: '#786554',
-      paths: [[{ x: 45, y: 470 }, { x: 260, y: 470 }, { x: 390, y: 195 }, { x: 640, y: 195 }, { x: 770, y: 450 }, { x: 980, y: 350 }, { x: 1120, y: 350 }]],
-      pads: [{ id: 0, x: 175, y: 370 }, { id: 1, x: 220, y: 560 }, { id: 2, x: 485, y: 300 }, { id: 3, x: 515, y: 110 }, { id: 4, x: 720, y: 325 }, { id: 5, x: 830, y: 545 }, { id: 6, x: 940, y: 240 }, { id: 7, x: 1020, y: 450 }],
-      heroPos: [{ x: 880, y: 350 }, { x: 960, y: 400 }],
-      features: { riverX: 0, canyon: true, rocks: [{ x: 305, y: 330 }, { x: 695, y: 565 }] }
-    },
-    {
-      id: 'lang_son', num: 22, era: 'Biên Ải Phía Bắc', name: 'Thành Lạng Sơn',
-      biome: 'mountain', weather: 'drizzle',
-      brief: 'Phòng tuyến núi non trùng điệp Lạng Sơn, mưa phùn giá rét làm chậm bước tiến quân xâm lược.',
-      mission: 'Giữ thành không mất quá 4 máu',
-      grass1: '#3e663b', grass2: '#2a4728', roadOuter: '#59483a', roadInner: '#826b57',
-      paths: [[{ x: 45, y: 190 }, { x: 310, y: 190 }, { x: 310, y: 495 }, { x: 640, y: 495 }, { x: 640, y: 220 }, { x: 930, y: 220 }, { x: 930, y: 350 }, { x: 1120, y: 350 }]],
-      pads: [{ id: 0, x: 185, y: 285 }, { id: 1, x: 415, y: 345 }, { id: 2, x: 475, y: 575 }, { id: 3, x: 535, y: 345 }, { id: 4, x: 750, y: 325 }, { id: 5, x: 785, y: 135 }, { id: 6, x: 855, y: 430 }, { id: 7, x: 1015, y: 245 }],
-      heroPos: [{ x: 870, y: 330 }, { x: 950, y: 390 }],
-      features: { riverX: 0, canyon: true }
-    },
-    {
-      id: 'binh_le_nguyen', num: 23, era: 'Nhà Trần (1258)', name: 'Bình Lệ Nguyên',
-      biome: 'plains', weather: 'wind',
-      brief: 'Trận mở màn chống Nguyên Mông lần thứ nhất! Kỵ binh địch tràn xuống đồng bằng với tốc độ cực cao.',
-      mission: 'Nâng cấp Thành Chính lên Cấp 3+',
-      grass1: '#558038', grass2: '#40612a', roadOuter: '#705436', roadInner: '#9e7a52',
-      paths: [
-        [{ x: 45, y: 165 }, { x: 470, y: 315 }, { x: 860, y: 350 }, { x: 1120, y: 350 }],
-        [{ x: 45, y: 525 }, { x: 470, y: 385 }, { x: 860, y: 350 }, { x: 1120, y: 350 }]
+      "pads": [
+        {
+          "id": 0,
+          "x": 310,
+          "y": 150
+        },
+        {
+          "id": 1,
+          "x": 660,
+          "y": 175
+        },
+        {
+          "id": 2,
+          "x": 690,
+          "y": 445
+        },
+        {
+          "id": 3,
+          "x": 830,
+          "y": 270
+        },
+        {
+          "id": 4,
+          "x": 1010,
+          "y": 505
+        },
+        {
+          "id": 5,
+          "x": 135,
+          "y": 293
+        },
+        {
+          "id": 6,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 315,
+          "y": 335
+        },
+        {
+          "id": 8,
+          "x": 315,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 720,
+          "y": 335
+        },
+        {
+          "id": 10,
+          "x": 990,
+          "y": 167
+        },
+        {
+          "id": 11,
+          "x": 990,
+          "y": 251
+        }
       ],
-      pads: [{ id: 0, x: 245, y: 135 }, { id: 1, x: 245, y: 555 }, { id: 2, x: 350, y: 350 }, { id: 3, x: 615, y: 235 }, { id: 4, x: 615, y: 465 }, { id: 5, x: 810, y: 245 }, { id: 6, x: 810, y: 455 }, { id: 7, x: 970, y: 245 }],
-      heroPos: [{ x: 860, y: 320 }, { x: 940, y: 380 }],
-      features: { riverX: 0 }
-    },
-    {
-      id: 'bach_long_vi', num: 24, era: 'Hải Chiến Quần Đảo', name: 'Đảo Bạch Long Vĩ',
-      biome: 'coast', weather: 'wind',
-      brief: 'Tiền đồn hải đảo giữa biển Đông, ngăn chặn thủy quân địch đổ bộ lên bờ biển.',
-      mission: 'Đặt ít nhất 2 bãi Cọc Gỗ',
-      grass1: '#487a4a', grass2: '#bfa46b', roadOuter: '#755f42', roadInner: '#a38762',
-      paths: [[{ x: 45, y: 245 }, { x: 350, y: 245 }, { x: 520, y: 430 }, { x: 810, y: 430 }, { x: 940, y: 280 }, { x: 1120, y: 280 }]],
-      pads: [{ id: 0, x: 205, y: 145 }, { id: 1, x: 215, y: 350 }, { id: 2, x: 470, y: 280 }, { id: 3, x: 645, y: 335 }, { id: 4, x: 660, y: 525 }, { id: 5, x: 855, y: 185 }, { id: 6, x: 895, y: 385 }, { id: 7, x: 1020, y: 380 }],
-      heroPos: [{ x: 880, y: 280 }, { x: 960, y: 335 }],
-      features: { riverX: 0, coastBottom: true, boats: [{ x: 260, y: 635 }, { x: 580, y: 635 }, { x: 910, y: 635 }] }
-    },
-    {
-      id: 'nhat_le', num: 25, era: 'Đại Chiến Hải Cảng', name: 'Cửa Biển Nhật Lệ',
-      biome: 'coast', weather: 'drizzle',
-      brief: 'Trận hải chiến tổng lực cuối cùng bảo vệ cửa biển Nhật Lệ trước hạm đội xâm lược khổng lồ!',
-      mission: 'Hoàn thành 25 chiến dịch sử thi',
-      grass1: '#426e45', grass2: '#a88f59', roadOuter: '#695339', roadInner: '#947855',
-      paths: [
-        [{ x: 45, y: 155 }, { x: 450, y: 155 }, { x: 670, y: 325 }, { x: 1120, y: 325 }],
-        [{ x: 45, y: 475 }, { x: 450, y: 475 }, { x: 670, y: 325 }, { x: 1120, y: 325 }]
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 370
+        },
+        {
+          "x": 940,
+          "y": 450
+        }
       ],
-      pads: [{ id: 0, x: 235, y: 245 }, { id: 1, x: 235, y: 390 }, { id: 2, x: 480, y: 320 }, { id: 3, x: 550, y: 100 }, { id: 4, x: 755, y: 225 }, { id: 5, x: 755, y: 430 }, { id: 6, x: 950, y: 225 }, { id: 7, x: 950, y: 430 }],
-      heroPos: [{ x: 850, y: 300 }, { x: 940, y: 360 }],
-      features: { riverX: 500, stakes: true, coastBottom: true, boats: [{ x: 495, y: 635 }, { x: 820, y: 635 }] }
+      "features": {
+        "riverX": 550,
+        "stakes": true,
+        "boats": [
+          {
+            "x": 545,
+            "y": 135
+          },
+          {
+            "x": 560,
+            "y": 565
+          }
+        ]
+      }
+    },
+    {
+      "id": "hoa_lu",
+      "num": 4,
+      "era": "Đinh – Tiền Lê (981)",
+      "name": "Hoa Lư Cố Đô",
+      "biome": "fortress",
+      "weather": "clear",
+      "brief": "Kinh đô Hoa Lư dựa lưng vào núi đá vôi, hai tầng tường thành cổ chặn đứng quân Tống.",
+      "mission": "Giữ thành không mất quá 3 máu",
+      "grass1": "#4c783b",
+      "grass2": "#3b612d",
+      "roadOuter": "#69533b",
+      "roadInner": "#947758",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 360
+          },
+          {
+            "x": 190,
+            "y": 360
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 355
+          },
+          {
+            "x": 1120,
+            "y": 355
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 170,
+          "y": 255
+        },
+        {
+          "id": 1,
+          "x": 755,
+          "y": 425
+        },
+        {
+          "id": 2,
+          "x": 920,
+          "y": 245
+        },
+        {
+          "id": 3,
+          "x": 1025,
+          "y": 465
+        },
+        {
+          "id": 4,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 503
+        },
+        {
+          "id": 8,
+          "x": 270,
+          "y": 377
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 461
+        },
+        {
+          "id": 10,
+          "x": 990,
+          "y": 545
+        },
+        {
+          "id": 11,
+          "x": 855,
+          "y": 293
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 890,
+          "y": 360
+        },
+        {
+          "x": 970,
+          "y": 430
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "rocks": [
+          {
+            "x": 120,
+            "y": 115
+          },
+          {
+            "x": 760,
+            "y": 145
+          },
+          {
+            "x": 390,
+            "y": 585
+          }
+        ],
+        "innerWallX": 790
+      }
+    },
+    {
+      "id": "song_cau",
+      "num": 5,
+      "era": "Nhà Lý (1077)",
+      "name": "Phòng Tuyến Như Nguyệt",
+      "biome": "river",
+      "weather": "clear",
+      "brief": "Lý Thường Kiệt lập phòng tuyến sông Cầu, đọc bài thơ thần \"Nam Quốc Sơn Hà\" chấn động quân Tống.",
+      "mission": "Hoàn thành với ít nhất 2 sao",
+      "grass1": "#4d823b",
+      "grass2": "#3f6e2f",
+      "roadOuter": "#6e5233",
+      "roadInner": "#9e7c56",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 240
+          },
+          {
+            "x": 215,
+            "y": 240
+          },
+          {
+            "x": 215,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 155
+          },
+          {
+            "x": 535,
+            "y": 355
+          },
+          {
+            "x": 685,
+            "y": 355
+          },
+          {
+            "x": 740,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 395
+          },
+          {
+            "x": 1120,
+            "y": 395
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 195,
+          "y": 155
+        },
+        {
+          "id": 1,
+          "x": 445,
+          "y": 500
+        },
+        {
+          "id": 2,
+          "x": 765,
+          "y": 415
+        },
+        {
+          "id": 3,
+          "x": 1005,
+          "y": 490
+        },
+        {
+          "id": 4,
+          "x": 315,
+          "y": 167
+        },
+        {
+          "id": 5,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 6,
+          "x": 315,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 315,
+          "y": 419
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 675,
+          "y": 125
+        },
+        {
+          "id": 10,
+          "x": 765,
+          "y": 335
+        },
+        {
+          "id": 11,
+          "x": 495,
+          "y": 167
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 870,
+          "y": 345
+        },
+        {
+          "x": 940,
+          "y": 435
+        }
+      ],
+      "features": {
+        "riverX": 610,
+        "stakes": false,
+        "palisadeX": 670
+      }
+    },
+    {
+      "id": "binh_le_nguyen",
+      "num": 6,
+      "era": "Nhà Trần (1258)",
+      "name": "Bình Lệ Nguyên",
+      "biome": "plains",
+      "weather": "wind",
+      "brief": "Đồng bằng rộng lớn, thiết kỵ Mông Cổ xung phong cực nhanh theo đường chéo xuyên thẳng vào trận địa.",
+      "mission": "Triệu hồi ít nhất 6 lính Giáo chặn Kỵ",
+      "grass1": "#598238",
+      "grass2": "#46692a",
+      "roadOuter": "#785a38",
+      "roadInner": "#ab865c",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 140
+          },
+          {
+            "x": 190,
+            "y": 140
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 360
+          },
+          {
+            "x": 1120,
+            "y": 360
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 295,
+          "y": 150
+        },
+        {
+          "id": 1,
+          "x": 540,
+          "y": 360
+        },
+        {
+          "id": 2,
+          "x": 760,
+          "y": 320
+        },
+        {
+          "id": 3,
+          "x": 760,
+          "y": 495
+        },
+        {
+          "id": 4,
+          "x": 970,
+          "y": 290
+        },
+        {
+          "id": 5,
+          "x": 1015,
+          "y": 470
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 461
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 545
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 251
+        },
+        {
+          "id": 10,
+          "x": 270,
+          "y": 335
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 419
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 830,
+          "y": 360
+        },
+        {
+          "x": 930,
+          "y": 410
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "windmills": true
+      }
+    },
+    {
+      "id": "chuong_duong",
+      "num": 7,
+      "era": "Nhà Trần (1285)",
+      "name": "Bến Chương Dương",
+      "biome": "river",
+      "weather": "clear",
+      "brief": "Chiến thuyền quân ta dọc bến sông Hồng, hai mũi tấn công từ bến trên và cầu dưới hướng về thành.",
+      "mission": "Dùng kỹ năng Tướng ít nhất 4 lần",
+      "grass1": "#467a3f",
+      "grass2": "#356130",
+      "roadOuter": "#665037",
+      "roadInner": "#917353",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 170
+          },
+          {
+            "x": 450,
+            "y": 170
+          },
+          {
+            "x": 640,
+            "y": 260
+          },
+          {
+            "x": 930,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 500
+          },
+          {
+            "x": 450,
+            "y": 500
+          },
+          {
+            "x": 640,
+            "y": 420
+          },
+          {
+            "x": 930,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 220,
+          "y": 265
+        },
+        {
+          "id": 1,
+          "x": 220,
+          "y": 415
+        },
+        {
+          "id": 2,
+          "x": 720,
+          "y": 175
+        },
+        {
+          "id": 3,
+          "x": 720,
+          "y": 515
+        },
+        {
+          "id": 4,
+          "x": 920,
+          "y": 250
+        },
+        {
+          "id": 5,
+          "x": 920,
+          "y": 450
+        },
+        {
+          "id": 6,
+          "x": 630,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 540,
+          "y": 293
+        },
+        {
+          "id": 8,
+          "x": 630,
+          "y": 503
+        },
+        {
+          "id": 9,
+          "x": 540,
+          "y": 545
+        },
+        {
+          "id": 10,
+          "x": 540,
+          "y": 377
+        },
+        {
+          "id": 11,
+          "x": 990,
+          "y": 419
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 840,
+          "y": 330
+        },
+        {
+          "x": 940,
+          "y": 380
+        }
+      ],
+      "features": {
+        "riverX": 460,
+        "boats": [
+          {
+            "x": 450,
+            "y": 335
+          },
+          {
+            "x": 470,
+            "y": 595
+          }
+        ]
+      }
+    },
+    {
+      "id": "ham_tu",
+      "num": 8,
+      "era": "Nhà Trần (1285)",
+      "name": "Hàm Tử Quan",
+      "biome": "swamp",
+      "weather": "fog",
+      "brief": "Rừng lau sậy & sương mù dày đặc tại Hàm Tử Quan, quân địch dễ bị phục kích bất ngờ ở khúc cua chữ S.",
+      "mission": "Không để Tướng bị trọng thương",
+      "grass1": "#3f6e42",
+      "grass2": "#2d5230",
+      "roadOuter": "#594b39",
+      "roadInner": "#826f57",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 520
+          },
+          {
+            "x": 190,
+            "y": 520
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 310
+          },
+          {
+            "x": 1120,
+            "y": 310
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 165,
+          "y": 420
+        },
+        {
+          "id": 1,
+          "x": 515,
+          "y": 320
+        },
+        {
+          "id": 2,
+          "x": 730,
+          "y": 375
+        },
+        {
+          "id": 3,
+          "x": 845,
+          "y": 295
+        },
+        {
+          "id": 4,
+          "x": 1025,
+          "y": 410
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 503
+        },
+        {
+          "id": 7,
+          "x": 990,
+          "y": 503
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 209
+        },
+        {
+          "id": 9,
+          "x": 585,
+          "y": 209
+        },
+        {
+          "id": 10,
+          "x": 360,
+          "y": 125
+        },
+        {
+          "id": 11,
+          "x": 360,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 410
+        },
+        {
+          "x": 940,
+          "y": 340
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "fog": true,
+        "swamps": [
+          {
+            "x": 450,
+            "y": 460,
+            "rx": 95,
+            "ry": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "tay_ket",
+      "num": 9,
+      "era": "Nhà Trần (1285)",
+      "name": "Làng Cổ Tây Kết",
+      "biome": "village",
+      "weather": "clear",
+      "brief": "Ngôi làng cổ bên hàng tre rợp bóng và những mái nhà gỗ, nơi quân dân Đại Việt hợp sức đánh tan giặc.",
+      "mission": "Nâng cấp ít nhất 2 tháp lên Cấp 3",
+      "grass1": "#50853c",
+      "grass2": "#3f6b2e",
+      "roadOuter": "#6e5538",
+      "roadInner": "#9e7d58",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 310
+          },
+          {
+            "x": 190,
+            "y": 310
+          },
+          {
+            "x": 190,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 390
+          },
+          {
+            "x": 1120,
+            "y": 390
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 195,
+          "y": 415
+        },
+        {
+          "id": 1,
+          "x": 530,
+          "y": 255
+        },
+        {
+          "id": 2,
+          "x": 845,
+          "y": 290
+        },
+        {
+          "id": 3,
+          "x": 855,
+          "y": 490
+        },
+        {
+          "id": 4,
+          "x": 1010,
+          "y": 290
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 167
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 8,
+          "x": 945,
+          "y": 461
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 251
+        },
+        {
+          "id": 10,
+          "x": 990,
+          "y": 167
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 335
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 860,
+          "y": 365
+        },
+        {
+          "x": 950,
+          "y": 425
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "village": [
+          {
+            "x": 355,
+            "y": 465
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 265,
+            "y": 120
+          }
+        ]
+      }
+    },
+    {
+      "id": "van_don",
+      "num": 10,
+      "era": "Nhà Trần (1288)",
+      "name": "Vân Đồn Đoạt Lương",
+      "biome": "coast",
+      "weather": "wind",
+      "brief": "Vùng biển đảo Vân Đồn sóng vỗ bờ cát, chặn đứng đoàn Công Thành Xa chở lương thảo của Trương Văn Hổ.",
+      "mission": "Diệt toàn bộ Công Thành Xa trước khi chạm thành",
+      "grass1": "#4c7d48",
+      "grass2": "#c2a66e",
+      "roadOuter": "#786244",
+      "roadInner": "#a88c66",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 255
+          },
+          {
+            "x": 190,
+            "y": 255
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 265
+          },
+          {
+            "x": 1120,
+            "y": 265
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 205,
+          "y": 160
+        },
+        {
+          "id": 1,
+          "x": 605,
+          "y": 345
+        },
+        {
+          "id": 2,
+          "x": 615,
+          "y": 530
+        },
+        {
+          "id": 3,
+          "x": 810,
+          "y": 175
+        },
+        {
+          "id": 4,
+          "x": 855,
+          "y": 380
+        },
+        {
+          "id": 5,
+          "x": 1010,
+          "y": 365
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 495,
+          "y": 503
+        },
+        {
+          "id": 10,
+          "x": 270,
+          "y": 293
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 377
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 870,
+          "y": 280
+        },
+        {
+          "x": 960,
+          "y": 330
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "coastBottom": true,
+        "boats": [
+          {
+            "x": 320,
+            "y": 635
+          },
+          {
+            "x": 840,
+            "y": 635
+          }
+        ]
+      }
+    },
+    {
+      "id": "bach_dang_1288",
+      "num": 11,
+      "era": "Nhà Trần (1288)",
+      "name": "Đại Thắng Bạch Đằng 1288",
+      "biome": "river",
+      "weather": "drizzle",
+      "brief": "Trận thủy chiến lẫy lừng của Hưng Đạo Đại Vương! Hai tuyến đường vượt 2 cây cầu qua bãi cọc ngầm dày đặc.",
+      "mission": "Đánh bại Ô Mã Nhi & Thoát Hoan",
+      "grass1": "#3f7344",
+      "grass2": "#2d5731",
+      "roadOuter": "#5c4832",
+      "roadInner": "#856a4c",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 180
+          },
+          {
+            "x": 460,
+            "y": 180
+          },
+          {
+            "x": 620,
+            "y": 245
+          },
+          {
+            "x": 840,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 515
+          },
+          {
+            "x": 460,
+            "y": 515
+          },
+          {
+            "x": 620,
+            "y": 460
+          },
+          {
+            "x": 840,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 230,
+          "y": 270
+        },
+        {
+          "id": 1,
+          "x": 230,
+          "y": 420
+        },
+        {
+          "id": 2,
+          "x": 430,
+          "y": 345
+        },
+        {
+          "id": 3,
+          "x": 705,
+          "y": 165
+        },
+        {
+          "id": 4,
+          "x": 705,
+          "y": 535
+        },
+        {
+          "id": 5,
+          "x": 950,
+          "y": 255
+        },
+        {
+          "id": 6,
+          "x": 950,
+          "y": 450
+        },
+        {
+          "id": 7,
+          "x": 810,
+          "y": 251
+        },
+        {
+          "id": 8,
+          "x": 630,
+          "y": 335
+        },
+        {
+          "id": 9,
+          "x": 135,
+          "y": 251
+        },
+        {
+          "id": 10,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 405,
+          "y": 251
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 320
+        },
+        {
+          "x": 950,
+          "y": 380
+        }
+      ],
+      "features": {
+        "riverX": 540,
+        "stakes": true,
+        "boats": [
+          {
+            "x": 535,
+            "y": 105
+          },
+          {
+            "x": 550,
+            "y": 350
+          },
+          {
+            "x": 535,
+            "y": 595
+          }
+        ]
+      }
+    },
+    {
+      "id": "chi_lang",
+      "num": 12,
+      "era": "Hậu Lê (1427)",
+      "name": "Ải Chi Lăng",
+      "biome": "mountain",
+      "weather": "fog",
+      "brief": "Hẻm núi đá hiểm trở bậc nhất biên ải, lối đi hẹp kẹp giữa hai vách núi cao, lý tưởng để bố trí Tháp Bẫy & Pháo.",
+      "mission": "Giữ máu thành >= 16",
+      "grass1": "#3b6636",
+      "grass2": "#284a24",
+      "roadOuter": "#544436",
+      "roadInner": "#7a6652",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 445
+          },
+          {
+            "x": 190,
+            "y": 445
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 335
+          },
+          {
+            "x": 1120,
+            "y": 335
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 170,
+          "y": 340
+        },
+        {
+          "id": 1,
+          "x": 745,
+          "y": 365
+        },
+        {
+          "id": 2,
+          "x": 920,
+          "y": 230
+        },
+        {
+          "id": 3,
+          "x": 1030,
+          "y": 445
+        },
+        {
+          "id": 4,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 503
+        },
+        {
+          "id": 8,
+          "x": 855,
+          "y": 293
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 461
+        },
+        {
+          "id": 10,
+          "x": 990,
+          "y": 545
+        },
+        {
+          "id": 11,
+          "x": 585,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 870,
+          "y": 430
+        },
+        {
+          "x": 950,
+          "y": 350
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "canyon": true,
+        "fog": true
+      }
+    },
+    {
+      "id": "tot_dong",
+      "num": 13,
+      "era": "Hậu Lê (1426)",
+      "name": "Tốt Động – Chúc Động",
+      "biome": "swamp",
+      "weather": "drizzle",
+      "brief": "Đầm lầy bùn sâu & mưa gió mù mịt khiến toàn bộ quân địch đi qua vùng lầy bị giảm tốc độ 30%.",
+      "mission": "Xây ít nhất 1 Tháp Bẫy Cổ Loa",
+      "grass1": "#3c6137",
+      "grass2": "#294225",
+      "roadOuter": "#4f402d",
+      "roadInner": "#735e43",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 180
+          },
+          {
+            "x": 190,
+            "y": 180
+          },
+          {
+            "x": 190,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 360
+          },
+          {
+            "x": 1120,
+            "y": 360
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 280
+        },
+        {
+          "id": 1,
+          "x": 365,
+          "y": 295
+        },
+        {
+          "id": 2,
+          "x": 310,
+          "y": 490
+        },
+        {
+          "id": 3,
+          "x": 565,
+          "y": 380
+        },
+        {
+          "id": 4,
+          "x": 990,
+          "y": 245
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 167
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 990,
+          "y": 167
+        },
+        {
+          "id": 10,
+          "x": 855,
+          "y": 419
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 860,
+          "y": 330
+        },
+        {
+          "x": 950,
+          "y": 400
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "swamps": [
+          {
+            "x": 440,
+            "y": 470,
+            "rx": 140,
+            "ry": 85
+          },
+          {
+            "x": 780,
+            "y": 250,
+            "rx": 110,
+            "ry": 75
+          }
+        ]
+      }
+    },
+    {
+      "id": "dong_quan",
+      "num": 14,
+      "era": "Hậu Lê (1427)",
+      "name": "Vây Thành Đông Quan",
+      "biome": "fortress",
+      "weather": "clear",
+      "brief": "Chiến lũy Đông Quan với hào nước sâu bao quanh, quân địch liều chết phá vây ra theo đường chữ U.",
+      "mission": "Giữ thành vững chắc qua 10 đợt",
+      "grass1": "#4d7a39",
+      "grass2": "#3a5e2b",
+      "roadOuter": "#6b5136",
+      "roadInner": "#997752",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 340
+          },
+          {
+            "x": 215,
+            "y": 340
+          },
+          {
+            "x": 215,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 520
+          },
+          {
+            "x": 390,
+            "y": 155
+          },
+          {
+            "x": 755,
+            "y": 355
+          },
+          {
+            "x": 905,
+            "y": 355
+          },
+          {
+            "x": 740,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 365
+          },
+          {
+            "x": 1120,
+            "y": 365
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 185,
+          "y": 235
+        },
+        {
+          "id": 1,
+          "x": 495,
+          "y": 275
+        },
+        {
+          "id": 2,
+          "x": 575,
+          "y": 515
+        },
+        {
+          "id": 3,
+          "x": 990,
+          "y": 480
+        },
+        {
+          "id": 4,
+          "x": 315,
+          "y": 167
+        },
+        {
+          "id": 5,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 6,
+          "x": 315,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 315,
+          "y": 419
+        },
+        {
+          "id": 8,
+          "x": 720,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 675,
+          "y": 125
+        },
+        {
+          "id": 10,
+          "x": 720,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 495,
+          "y": 125
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 895,
+          "y": 365
+        },
+        {
+          "x": 985,
+          "y": 415
+        }
+      ],
+      "features": {
+        "riverX": 830,
+        "innerWallX": 900
+      }
+    },
+    {
+      "id": "ngoc_hoi_dong_da",
+      "num": 15,
+      "era": "Tây Sơn (1789)",
+      "name": "Ngọc Hồi – Đống Đa",
+      "biome": "totalwar",
+      "weather": "fire",
+      "brief": "Trận quyết chiến mùa xuân Kỷ Dậu! Địch tổng tiến công từ 3 mũi giao tranh khốc liệt trong ánh lửa hỏa công.",
+      "mission": "Chiến thắng trận quyết định",
+      "grass1": "#4a6130",
+      "grass2": "#334520",
+      "roadOuter": "#5c422c",
+      "roadInner": "#8a6646",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 670,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 350
+          },
+          {
+            "x": 420,
+            "y": 350
+          },
+          {
+            "x": 670,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 545
+          },
+          {
+            "x": 420,
+            "y": 545
+          },
+          {
+            "x": 670,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 245,
+          "y": 245
+        },
+        {
+          "id": 1,
+          "x": 245,
+          "y": 445
+        },
+        {
+          "id": 2,
+          "x": 755,
+          "y": 245
+        },
+        {
+          "id": 3,
+          "x": 755,
+          "y": 455
+        },
+        {
+          "id": 4,
+          "x": 950,
+          "y": 245
+        },
+        {
+          "id": 5,
+          "x": 950,
+          "y": 455
+        },
+        {
+          "id": 6,
+          "x": 540,
+          "y": 545
+        },
+        {
+          "id": 7,
+          "x": 405,
+          "y": 461
+        },
+        {
+          "id": 8,
+          "x": 135,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 855,
+          "y": 419
+        },
+        {
+          "id": 10,
+          "x": 675,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 135,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 830,
+          "y": 310
+        },
+        {
+          "x": 920,
+          "y": 390
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "embers": true
+      }
+    },
+    {
+      "id": "rach_gam_pro",
+      "num": 16,
+      "era": "Tây Sơn (1785)",
+      "name": "Rạch Gầm – Xoài Mút",
+      "biome": "river",
+      "weather": "wind",
+      "brief": "Thủy quân Tây Sơn phục kích hạm đội Xiêm trên sông Tiền, 2 nhánh đường thủy bộ kẹp giữa bãi cọc.",
+      "mission": "Hạ địch bằng Pháo & Cọc sông",
+      "grass1": "#43783d",
+      "grass2": "#31592c",
+      "roadOuter": "#695036",
+      "roadInner": "#967450",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 200
+          },
+          {
+            "x": 480,
+            "y": 200
+          },
+          {
+            "x": 690,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 500
+          },
+          {
+            "x": 480,
+            "y": 500
+          },
+          {
+            "x": 690,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 240,
+          "y": 295
+        },
+        {
+          "id": 1,
+          "x": 240,
+          "y": 405
+        },
+        {
+          "id": 2,
+          "x": 760,
+          "y": 255
+        },
+        {
+          "id": 3,
+          "x": 760,
+          "y": 445
+        },
+        {
+          "id": 4,
+          "x": 960,
+          "y": 255
+        },
+        {
+          "id": 5,
+          "x": 960,
+          "y": 445
+        },
+        {
+          "id": 6,
+          "x": 135,
+          "y": 125
+        },
+        {
+          "id": 7,
+          "x": 225,
+          "y": 125
+        },
+        {
+          "id": 8,
+          "x": 315,
+          "y": 125
+        },
+        {
+          "id": 9,
+          "x": 405,
+          "y": 125
+        },
+        {
+          "id": 10,
+          "x": 675,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 855,
+          "y": 419
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 325
+        },
+        {
+          "x": 930,
+          "y": 380
+        }
+      ],
+      "features": {
+        "riverX": 480,
+        "stakes": true,
+        "boats": [
+          {
+            "x": 475,
+            "y": 120
+          },
+          {
+            "x": 485,
+            "y": 350
+          },
+          {
+            "x": 475,
+            "y": 590
+          }
+        ]
+      }
+    },
+    {
+      "id": "phu_xuan",
+      "num": 17,
+      "era": "Tây Sơn (1786)",
+      "name": "Hạ Thành Phú Xuân",
+      "biome": "fortress",
+      "weather": "clear",
+      "brief": "Kinh thành Phú Xuân bên dòng sông Hương thơ mộng, đường tiến công vòng qua 2 lớp cầu đá.",
+      "mission": "Thắng với Tướng Quang Trung",
+      "grass1": "#4e7d3c",
+      "grass2": "#3b612d",
+      "roadOuter": "#70583c",
+      "roadInner": "#a1825c",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 350
+          },
+          {
+            "x": 215,
+            "y": 350
+          },
+          {
+            "x": 215,
+            "y": 170
+          },
+          {
+            "x": 390,
+            "y": 170
+          },
+          {
+            "x": 390,
+            "y": 535
+          },
+          {
+            "x": 515,
+            "y": 355
+          },
+          {
+            "x": 665,
+            "y": 355
+          },
+          {
+            "x": 740,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 165
+          },
+          {
+            "x": 920,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 180,
+          "y": 450
+        },
+        {
+          "id": 1,
+          "x": 495,
+          "y": 275
+        },
+        {
+          "id": 2,
+          "x": 845,
+          "y": 375
+        },
+        {
+          "id": 3,
+          "x": 865,
+          "y": 575
+        },
+        {
+          "id": 4,
+          "x": 975,
+          "y": 240
+        },
+        {
+          "id": 5,
+          "x": 315,
+          "y": 251
+        },
+        {
+          "id": 6,
+          "x": 315,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 315,
+          "y": 419
+        },
+        {
+          "id": 8,
+          "x": 315,
+          "y": 503
+        },
+        {
+          "id": 9,
+          "x": 450,
+          "y": 125
+        },
+        {
+          "id": 10,
+          "x": 675,
+          "y": 125
+        },
+        {
+          "id": 11,
+          "x": 765,
+          "y": 293
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 890,
+          "y": 345
+        },
+        {
+          "x": 965,
+          "y": 400
+        }
+      ],
+      "features": {
+        "riverX": 590,
+        "boats": [
+          {
+            "x": 585,
+            "y": 585
+          }
+        ]
+      }
+    },
+    {
+      "id": "quy_nhon",
+      "num": 18,
+      "era": "Tây Sơn (1775)",
+      "name": "Thành Hoàng Đế Quy Nhơn",
+      "biome": "village",
+      "weather": "wind",
+      "brief": "Vùng đất võ Bình Định với thành đất đỏ bazan và hai cánh quân bọc sườn.",
+      "mission": "Triệu hồi ít nhất 4 Tượng Binh",
+      "grass1": "#597a35",
+      "grass2": "#425c26",
+      "roadOuter": "#7c4829",
+      "roadInner": "#a8653c",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 175
+          },
+          {
+            "x": 430,
+            "y": 295
+          },
+          {
+            "x": 780,
+            "y": 295
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 530
+          },
+          {
+            "x": 430,
+            "y": 410
+          },
+          {
+            "x": 780,
+            "y": 410
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 220,
+          "y": 135
+        },
+        {
+          "id": 1,
+          "x": 220,
+          "y": 565
+        },
+        {
+          "id": 2,
+          "x": 355,
+          "y": 350
+        },
+        {
+          "id": 3,
+          "x": 595,
+          "y": 205
+        },
+        {
+          "id": 4,
+          "x": 595,
+          "y": 500
+        },
+        {
+          "id": 5,
+          "x": 880,
+          "y": 220
+        },
+        {
+          "id": 6,
+          "x": 880,
+          "y": 485
+        },
+        {
+          "id": 7,
+          "x": 135,
+          "y": 125
+        },
+        {
+          "id": 8,
+          "x": 405,
+          "y": 209
+        },
+        {
+          "id": 9,
+          "x": 180,
+          "y": 293
+        },
+        {
+          "id": 10,
+          "x": 990,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 377
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 870,
+          "y": 330
+        },
+        {
+          "x": 950,
+          "y": 380
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "village": [
+          {
+            "x": 520,
+            "y": 350
+          },
+          {
+            "x": 145,
+            "y": 350
+          }
+        ]
+      }
+    },
+    {
+      "id": "ha_hoi",
+      "num": 19,
+      "era": "Tây Sơn (1789)",
+      "name": "Đồn Hà Hồi",
+      "biome": "plains",
+      "weather": "fog",
+      "brief": "Đánh úp đồn Hà Hồi trong đêm sương dày, tầm nhìn hẹp đòi hỏi Tháp Lửa soi đường.",
+      "mission": "Xây ít nhất 2 Tháp Lửa",
+      "grass1": "#3b5732",
+      "grass2": "#293d22",
+      "roadOuter": "#544332",
+      "roadInner": "#7a634b",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 240
+          },
+          {
+            "x": 190,
+            "y": 240
+          },
+          {
+            "x": 190,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 195,
+          "y": 345
+        },
+        {
+          "id": 1,
+          "x": 615,
+          "y": 375
+        },
+        {
+          "id": 2,
+          "x": 875,
+          "y": 390
+        },
+        {
+          "id": 3,
+          "x": 1005,
+          "y": 245
+        },
+        {
+          "id": 4,
+          "x": 495,
+          "y": 167
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 8,
+          "x": 990,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 990,
+          "y": 167
+        },
+        {
+          "id": 10,
+          "x": 270,
+          "y": 251
+        },
+        {
+          "id": 11,
+          "x": 765,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 865,
+          "y": 330
+        },
+        {
+          "x": 945,
+          "y": 390
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "fog": true
+      }
+    },
+    {
+      "id": "dong_da_pro",
+      "num": 20,
+      "era": "Tây Sơn (1789)",
+      "name": "Khương Thượng – Đống Đa",
+      "biome": "totalwar",
+      "weather": "fire",
+      "brief": "Hỏa công rực trời Đống Đa, 3 đường tiến công dồn dập vào đại bản doanh quân Thanh.",
+      "mission": "Dùng Hỏa Công & Tượng Binh phá vây",
+      "grass1": "#4d5c2b",
+      "grass2": "#36401d",
+      "roadOuter": "#5e3d24",
+      "roadInner": "#8c5c38",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 140
+          },
+          {
+            "x": 400,
+            "y": 180
+          },
+          {
+            "x": 720,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 350
+          },
+          {
+            "x": 400,
+            "y": 350
+          },
+          {
+            "x": 720,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 560
+          },
+          {
+            "x": 400,
+            "y": 520
+          },
+          {
+            "x": 720,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 240,
+          "y": 255
+        },
+        {
+          "id": 1,
+          "x": 240,
+          "y": 445
+        },
+        {
+          "id": 2,
+          "x": 785,
+          "y": 245
+        },
+        {
+          "id": 3,
+          "x": 785,
+          "y": 455
+        },
+        {
+          "id": 4,
+          "x": 960,
+          "y": 245
+        },
+        {
+          "id": 5,
+          "x": 960,
+          "y": 455
+        },
+        {
+          "id": 6,
+          "x": 360,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 450,
+          "y": 125
+        },
+        {
+          "id": 8,
+          "x": 585,
+          "y": 503
+        },
+        {
+          "id": 9,
+          "x": 675,
+          "y": 461
+        },
+        {
+          "id": 10,
+          "x": 540,
+          "y": 167
+        },
+        {
+          "id": 11,
+          "x": 135,
+          "y": 419
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 385
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "embers": true
+      }
+    },
+    {
+      "id": "ai_nam_quan",
+      "num": 21,
+      "era": "Biên Ải Phía Bắc",
+      "name": "Ải Nam Quan",
+      "biome": "mountain",
+      "weather": "fog",
+      "brief": "Cửa ải đá dựng đứng nơi địa đầu Tổ quốc, tận dụng Bãi Đá Lăn đè bẹp tiền quân địch.",
+      "mission": "Kích hoạt Bãi Đá Lăn trong trận",
+      "grass1": "#3b6137",
+      "grass2": "#274224",
+      "roadOuter": "#524438",
+      "roadInner": "#786554",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 470
+          },
+          {
+            "x": 190,
+            "y": 470
+          },
+          {
+            "x": 190,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 145
+          },
+          {
+            "x": 910,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 220,
+          "y": 560
+        },
+        {
+          "id": 1,
+          "x": 485,
+          "y": 300
+        },
+        {
+          "id": 2,
+          "x": 830,
+          "y": 545
+        },
+        {
+          "id": 3,
+          "x": 1020,
+          "y": 450
+        },
+        {
+          "id": 4,
+          "x": 135,
+          "y": 545
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 167
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 377
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 461
+        },
+        {
+          "id": 8,
+          "x": 900,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 251
+        },
+        {
+          "id": 10,
+          "x": 270,
+          "y": 335
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 419
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 880,
+          "y": 350
+        },
+        {
+          "x": 960,
+          "y": 400
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "canyon": true,
+        "rocks": [
+          {
+            "x": 305,
+            "y": 330
+          },
+          {
+            "x": 695,
+            "y": 565
+          }
+        ]
+      }
+    },
+    {
+      "id": "lang_son",
+      "num": 22,
+      "era": "Biên Ải Phía Bắc",
+      "name": "Thành Lạng Sơn",
+      "biome": "mountain",
+      "weather": "drizzle",
+      "brief": "Phòng tuyến núi non trùng điệp Lạng Sơn, mưa phùn giá rét làm chậm bước tiến quân xâm lược.",
+      "mission": "Giữ thành không mất quá 4 máu",
+      "grass1": "#3e663b",
+      "grass2": "#2a4728",
+      "roadOuter": "#59483a",
+      "roadInner": "#826b57",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 190
+          },
+          {
+            "x": 190,
+            "y": 190
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 475,
+          "y": 575
+        },
+        {
+          "id": 1,
+          "x": 535,
+          "y": 345
+        },
+        {
+          "id": 2,
+          "x": 750,
+          "y": 325
+        },
+        {
+          "id": 3,
+          "x": 785,
+          "y": 135
+        },
+        {
+          "id": 4,
+          "x": 855,
+          "y": 430
+        },
+        {
+          "id": 5,
+          "x": 1015,
+          "y": 245
+        },
+        {
+          "id": 6,
+          "x": 225,
+          "y": 125
+        },
+        {
+          "id": 7,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 8,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 990,
+          "y": 419
+        },
+        {
+          "id": 10,
+          "x": 855,
+          "y": 293
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 209
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 870,
+          "y": 330
+        },
+        {
+          "x": 950,
+          "y": 390
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "canyon": true
+      }
+    },
+    {
+      "id": "binh_le_nguyen",
+      "num": 23,
+      "era": "Nhà Trần (1258)",
+      "name": "Bình Lệ Nguyên",
+      "biome": "plains",
+      "weather": "wind",
+      "brief": "Trận mở màn chống Nguyên Mông lần thứ nhất! Kỵ binh địch tràn xuống đồng bằng với tốc độ cực cao.",
+      "mission": "Nâng cấp Thành Chính lên Cấp 3+",
+      "grass1": "#558038",
+      "grass2": "#40612a",
+      "roadOuter": "#705436",
+      "roadInner": "#9e7a52",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 165
+          },
+          {
+            "x": 470,
+            "y": 315
+          },
+          {
+            "x": 860,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 525
+          },
+          {
+            "x": 470,
+            "y": 385
+          },
+          {
+            "x": 860,
+            "y": 350
+          },
+          {
+            "x": 1120,
+            "y": 350
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 245,
+          "y": 135
+        },
+        {
+          "id": 1,
+          "x": 245,
+          "y": 555
+        },
+        {
+          "id": 2,
+          "x": 350,
+          "y": 350
+        },
+        {
+          "id": 3,
+          "x": 615,
+          "y": 235
+        },
+        {
+          "id": 4,
+          "x": 615,
+          "y": 465
+        },
+        {
+          "id": 5,
+          "x": 810,
+          "y": 245
+        },
+        {
+          "id": 6,
+          "x": 810,
+          "y": 455
+        },
+        {
+          "id": 7,
+          "x": 970,
+          "y": 245
+        },
+        {
+          "id": 8,
+          "x": 135,
+          "y": 419
+        },
+        {
+          "id": 9,
+          "x": 180,
+          "y": 293
+        },
+        {
+          "id": 10,
+          "x": 360,
+          "y": 503
+        },
+        {
+          "id": 11,
+          "x": 270,
+          "y": 377
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 860,
+          "y": 320
+        },
+        {
+          "x": 940,
+          "y": 380
+        }
+      ],
+      "features": {
+        "riverX": 0
+      }
+    },
+    {
+      "id": "bach_long_vi",
+      "num": 24,
+      "era": "Hải Chiến Quần Đảo",
+      "name": "Đảo Bạch Long Vĩ",
+      "biome": "coast",
+      "weather": "wind",
+      "brief": "Tiền đồn hải đảo giữa biển Đông, ngăn chặn thủy quân địch đổ bộ lên bờ biển.",
+      "mission": "Đặt ít nhất 2 bãi Cọc Gỗ",
+      "grass1": "#487a4a",
+      "grass2": "#bfa46b",
+      "roadOuter": "#755f42",
+      "roadInner": "#a38762",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 245
+          },
+          {
+            "x": 190,
+            "y": 245
+          },
+          {
+            "x": 190,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 555
+          },
+          {
+            "x": 420,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 145
+          },
+          {
+            "x": 675,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 555
+          },
+          {
+            "x": 910,
+            "y": 280
+          },
+          {
+            "x": 1120,
+            "y": 280
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 205,
+          "y": 145
+        },
+        {
+          "id": 1,
+          "x": 855,
+          "y": 185
+        },
+        {
+          "id": 2,
+          "x": 1020,
+          "y": 380
+        },
+        {
+          "id": 3,
+          "x": 495,
+          "y": 251
+        },
+        {
+          "id": 4,
+          "x": 495,
+          "y": 335
+        },
+        {
+          "id": 5,
+          "x": 495,
+          "y": 419
+        },
+        {
+          "id": 6,
+          "x": 495,
+          "y": 503
+        },
+        {
+          "id": 7,
+          "x": 945,
+          "y": 209
+        },
+        {
+          "id": 8,
+          "x": 270,
+          "y": 251
+        },
+        {
+          "id": 9,
+          "x": 270,
+          "y": 335
+        },
+        {
+          "id": 10,
+          "x": 270,
+          "y": 419
+        },
+        {
+          "id": 11,
+          "x": 990,
+          "y": 461
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 880,
+          "y": 280
+        },
+        {
+          "x": 960,
+          "y": 335
+        }
+      ],
+      "features": {
+        "riverX": 0,
+        "coastBottom": true,
+        "boats": [
+          {
+            "x": 260,
+            "y": 635
+          },
+          {
+            "x": 580,
+            "y": 635
+          },
+          {
+            "x": 910,
+            "y": 635
+          }
+        ]
+      }
+    },
+    {
+      "id": "nhat_le",
+      "num": 25,
+      "era": "Đại Chiến Hải Cảng",
+      "name": "Cửa Biển Nhật Lệ",
+      "biome": "coast",
+      "weather": "drizzle",
+      "brief": "Trận hải chiến tổng lực cuối cùng bảo vệ cửa biển Nhật Lệ trước hạm đội xâm lược khổng lồ!",
+      "mission": "Hoàn thành 25 chiến dịch sử thi",
+      "grass1": "#426e45",
+      "grass2": "#a88f59",
+      "roadOuter": "#695339",
+      "roadInner": "#947855",
+      "paths": [
+        [
+          {
+            "x": 45,
+            "y": 155
+          },
+          {
+            "x": 450,
+            "y": 155
+          },
+          {
+            "x": 670,
+            "y": 325
+          },
+          {
+            "x": 1120,
+            "y": 325
+          }
+        ],
+        [
+          {
+            "x": 45,
+            "y": 475
+          },
+          {
+            "x": 450,
+            "y": 475
+          },
+          {
+            "x": 670,
+            "y": 325
+          },
+          {
+            "x": 1120,
+            "y": 325
+          }
+        ]
+      ],
+      "pads": [
+        {
+          "id": 0,
+          "x": 235,
+          "y": 245
+        },
+        {
+          "id": 1,
+          "x": 235,
+          "y": 390
+        },
+        {
+          "id": 2,
+          "x": 755,
+          "y": 225
+        },
+        {
+          "id": 3,
+          "x": 755,
+          "y": 430
+        },
+        {
+          "id": 4,
+          "x": 950,
+          "y": 225
+        },
+        {
+          "id": 5,
+          "x": 950,
+          "y": 430
+        },
+        {
+          "id": 6,
+          "x": 855,
+          "y": 251
+        },
+        {
+          "id": 7,
+          "x": 585,
+          "y": 167
+        },
+        {
+          "id": 8,
+          "x": 135,
+          "y": 545
+        },
+        {
+          "id": 9,
+          "x": 225,
+          "y": 545
+        },
+        {
+          "id": 10,
+          "x": 315,
+          "y": 545
+        },
+        {
+          "id": 11,
+          "x": 405,
+          "y": 545
+        }
+      ],
+      "heroPos": [
+        {
+          "x": 850,
+          "y": 300
+        },
+        {
+          "x": 940,
+          "y": 360
+        }
+      ],
+      "features": {
+        "riverX": 500,
+        "stakes": true,
+        "coastBottom": true,
+        "boats": [
+          {
+            "x": 495,
+            "y": 635
+          },
+          {
+            "x": 820,
+            "y": 635
+          }
+        ]
+      }
     }
   ];
 
@@ -1318,6 +4563,11 @@
       shaman: { name: 'Pháp Sư Địch', hp: 220, atk: 14, speed: 46, range: 115, armor: 0.08, rewardGold: 30, color: '#6b21a8', type: 'shaman', size: 14, healAura: 22 },
       ram: { name: 'Công Thành Xa', hp: 920, atk: 45, speed: 28, range: 32, armor: 0.45, rewardGold: 75, color: '#78350f', type: 'ram', size: 20, wallDmg: 3 },
       miniboss: { name: 'Phó Tướng Địch', hp: 1850, atk: 48, speed: 42, range: 38, armor: 0.32, rewardGold: 160, color: '#991b1b', type: 'miniboss', size: 22, isBoss: true, wallDmg: 5 },
+      fire_lancer: { name: 'Hỏa Thương Binh', hp: 195, atk: 24, speed: 70, range: 68, armor: 0.10, rewardGold: 22, color: '#ea580c', type: 'fire_lancer', size: 14 },
+      shield_bearer: { name: 'Thuẫn Binh Thiết Giáp', hp: 520, atk: 24, speed: 36, range: 28, armor: 0.44, rewardGold: 34, color: '#64748b', type: 'shield_bearer', size: 16 },
+      drum_major: { name: 'Cổ Động Sĩ', hp: 250, atk: 14, speed: 50, range: 90, armor: 0.12, rewardGold: 32, color: '#dc2626', type: 'drum_major', size: 14, speedAura: 1.25 },
+      catapult: { name: 'Hỏa Pháo Xa', hp: 780, atk: 38, speed: 26, range: 170, armor: 0.38, rewardGold: 68, color: '#7c2d12', type: 'catapult', size: 20, wallDmg: 3 },
+      war_elephant_en: { name: 'Chiến Tượng Địch', hp: 1180, atk: 54, speed: 34, range: 36, armor: 0.34, rewardGold: 85, color: '#881337', type: 'war_elephant_en', size: 22, wallDmg: 4 },
       boss: { name: 'Đại Tướng Chủ Soái', hp: 4200, atk: 75, speed: 36, range: 46, armor: 0.38, rewardGold: 400, color: '#7f1d1d', type: 'boss', size: 27, isBoss: true, wallDmg: 10 }
     },
     TECHS: [
@@ -1329,56 +4579,56 @@
   };
 
   const STAGE_DOCTRINES = {
-    1:  { title: 'Đồng Lầy Chia Ngả', hint: 'Bộ binh & cung thủ thăm dò xen kẽ 2 ngả', laneMode: 'alternating', gapScale: 1.08, mods: { speedMult: 0.96, hpMult: 0.98 },
-          waves: [[['infantry',7]], [['infantry',6],['archer',4]], [['infantry',7],['archer',5]], [['infantry',6],['cavalry',3],['archer',4]], [['infantry',5],['heavy',2],['miniboss',1]], [['infantry',6],['archer',6],['assassin',3]], [['heavy',4],['cavalry',4],['archer',5]], [['heavy',5],['shaman',2],['assassin',4]], [['ram',2],['infantry',8],['cavalry',5]], [['ram',2],['heavy',5],['shaman',2],['boss',1]]] },
-    2:  { title: 'Phục Kích Khe Sâu', hint: 'Thích khách & cung thủ tập kích dồn dập trong sương', laneMode: 'burst', gapScale: 1.02, mods: { speedMult: 1.03, atkMult: 1.04 },
-          waves: [[['archer',4],['infantry',4]], [['assassin',4],['archer',5]], [['archer',6],['assassin',5]], [['cavalry',4],['assassin',5],['archer',4]], [['assassin',6],['shaman',2],['miniboss',1]], [['heavy',4],['assassin',7],['archer',6]], [['cavalry',5],['assassin',6],['shaman',2]], [['ram',1],['assassin',8],['archer',7]], [['heavy',5],['assassin',8],['shaman',3]], [['ram',2],['assassin',8],['shaman',3],['boss',1]]] },
-    3:  { title: 'Thủy Triều Đổ Bộ', hint: 'Thuyền công thành & giáp sĩ tiến công theo đợt sóng', laneMode: 'burst', gapScale: 1.00, mods: { hpMult: 1.04, armorBonus: 0.02 },
-          waves: [[['infantry',8]], [['infantry',6],['heavy',2]], [['heavy',3],['archer',5],['infantry',4]], [['ram',1],['infantry',6],['archer',5]], [['heavy',4],['shaman',2],['miniboss',1]], [['ram',2],['heavy',4],['cavalry',4]], [['infantry',8],['shaman',3],['heavy',4]], [['ram',2],['heavy',6],['archer',6]], [['ram',3],['heavy',6],['shaman',3]], [['ram',3],['heavy',7],['shaman',3],['boss',1]]] },
-    4:  { title: 'Công Thành Đá Vôi', hint: 'Công thành xa & giáp sĩ bọc thép có pháp sư hồi máu', laneMode: 'steady', gapScale: 0.98, mods: { hpMult: 1.06, armorBonus: 0.03, speedMult: 0.96 },
-          waves: [[['infantry',6],['heavy',2]], [['heavy',3],['archer',4]], [['heavy',4],['shaman',2],['infantry',4]], [['ram',2],['heavy',4]], [['heavy',5],['shaman',2],['miniboss',1]], [['ram',2],['heavy',5],['shaman',3]], [['ram',3],['archer',6],['heavy',4]], [['heavy',7],['shaman',3],['ram',2]], [['ram',4],['heavy',6],['shaman',3]], [['ram',4],['heavy',7],['shaman',4],['boss',1]]] },
-    5:  { title: 'Vượt Sông Ban Đêm', hint: 'Thích khách & kỵ binh vượt sông bất ngờ theo nhịp gắt', laneMode: 'burst', gapScale: 0.96, mods: { speedMult: 1.05, atkMult: 1.05 },
-          waves: [[['infantry',5],['assassin',3]], [['assassin',5],['archer',4]], [['cavalry',5],['archer',4]], [['assassin',6],['cavalry',4],['shaman',1]], [['cavalry',5],['assassin',5],['miniboss',1]], [['heavy',4],['assassin',7],['shaman',2]], [['cavalry',7],['archer',6],['ram',1]], [['assassin',8],['cavalry',6],['shaman',3]], [['ram',2],['cavalry',8],['assassin',7]], [['ram',2],['cavalry',7],['assassin',7],['boss',1]]] },
-    6:  { title: 'Kỵ Binh Thảo Nguyên', hint: 'Thiết kỵ tốc độ cao đánh gọng kìm hai cánh liên tục', laneMode: 'pincer', gapScale: 0.93, mods: { speedMult: 1.12, hpMult: 0.98 },
-          waves: [[['cavalry',4],['infantry',4]], [['cavalry',6],['archer',3]], [['cavalry',7],['assassin',3]], [['cavalry',8],['archer',5]], [['cavalry',7],['shaman',2],['miniboss',1]], [['cavalry',9],['assassin',5]], [['cavalry',10],['heavy',4]], [['cavalry',10],['shaman',3],['assassin',5]], [['cavalry',12],['ram',2],['heavy',5]], [['cavalry',12],['shaman',3],['ram',2],['boss',1]]] },
-    7:  { title: 'Bến Sông Hỗn Chiến', hint: 'Bộ binh & cung thủ đông đảo dồn áp lực cánh trên trước', laneMode: 'top_heavy', gapScale: 0.92, mods: { atkMult: 1.06 },
-          waves: [[['infantry',9]], [['infantry',7],['archer',6]], [['archer',7],['cavalry',4],['infantry',5]], [['heavy',4],['archer',7],['shaman',2]], [['infantry',8],['archer',6],['miniboss',1]], [['heavy',5],['shaman',3],['archer',7]], [['ram',2],['infantry',9],['cavalry',5]], [['archer',9],['heavy',6],['shaman',3]], [['ram',3],['archer',8],['cavalry',7]], [['ram',3],['archer',8],['shaman',4],['boss',1]]] },
-    8:  { title: 'Phục Kích Đầm Sâu', hint: 'Bộ ba thích khách, pháp sư & giáp sĩ tàng hình áp sát', laneMode: 'alternating', gapScale: 0.91, mods: { speedMult: 1.04, hpMult: 1.05 },
-          waves: [[['infantry',5],['assassin',4]], [['assassin',5],['shaman',2],['archer',3]], [['heavy',3],['assassin',5],['shaman',2]], [['assassin',7],['cavalry',4],['shaman',2]], [['heavy',4],['assassin',5],['miniboss',1]], [['shaman',4],['assassin',7],['heavy',4]], [['ram',2],['assassin',7],['shaman',3]], [['heavy',6],['assassin',8],['shaman',3]], [['ram',3],['assassin',8],['heavy',6]], [['ram',2],['assassin',8],['shaman',4],['boss',1]]] },
-    9:  { title: 'Hỏa Tốc Đột Kích', hint: 'Quân tiên phong cơ động đột kích từng chập cực nhanh', laneMode: 'burst', gapScale: 0.89, mods: { speedMult: 1.14, atkMult: 1.06 },
-          waves: [[['cavalry',5],['infantry',4]], [['assassin',6],['cavalry',4]], [['cavalry',7],['archer',5]], [['assassin',7],['cavalry',6]], [['cavalry',7],['assassin',5],['miniboss',1]], [['cavalry',8],['shaman',3],['assassin',6]], [['ram',2],['cavalry',9],['archer',6]], [['cavalry',10],['assassin',8],['shaman',3]], [['ram',2],['cavalry',11],['assassin',8]], [['ram',2],['cavalry',10],['assassin',8],['boss',1]]] },
-    10: { title: 'Hộ Tống Lương Thảo', hint: 'Đoàn công thành & giáp sĩ đi thành hàng dài có pháp sư bảo kê', laneMode: 'steady', gapScale: 0.88, mods: { hpMult: 1.08, armorBonus: 0.04 },
-          waves: [[['heavy',3],['infantry',6]], [['heavy',4],['shaman',2],['archer',4]], [['ram',1],['heavy',4],['shaman',2]], [['ram',2],['heavy',5],['archer',5]], [['heavy',5],['shaman',3],['miniboss',1]], [['ram',2],['heavy',6],['shaman',3]], [['ram',3],['heavy',6],['cavalry',5]], [['ram',3],['heavy',7],['shaman',4]], [['ram',4],['heavy',7],['shaman',4]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
-    11: { title: 'Đại Thủy Chiến', hint: 'Hạm đội công thành & 2 đợt Phó Tướng ép sân cánh dưới', laneMode: 'bottom_heavy', gapScale: 0.86, mods: { hpMult: 1.08, atkMult: 1.06 },
-          waves: [[['infantry',7],['heavy',3]], [['cavalry',5],['archer',6]], [['ram',2],['heavy',4],['archer',5]], [['assassin',6],['heavy',5],['shaman',2]], [['ram',2],['heavy',5],['miniboss',1]], [['cavalry',8],['shaman',3],['assassin',6]], [['ram',3],['heavy',6],['archer',7]], [['ram',2],['shaman',4],['miniboss',1],['cavalry',6]], [['ram',4],['heavy',7],['shaman',4]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
-    12: { title: 'Hẻm Núi Tử Thần', hint: 'Kỵ binh tiên phong mở đường cho giáp sĩ & Phó Tướng', laneMode: 'rush', gapScale: 0.85, mods: { speedMult: 1.07, armorBonus: 0.03 },
-          waves: [[['cavalry',5],['archer',4]], [['heavy',4],['cavalry',5]], [['cavalry',7],['assassin',5]], [['heavy',5],['miniboss',1],['shaman',2]], [['cavalry',8],['heavy',5],['archer',6]], [['ram',2],['cavalry',8],['shaman',3]], [['heavy',7],['miniboss',1],['assassin',6]], [['ram',3],['cavalry',9],['shaman',3]], [['ram',3],['heavy',8],['cavalry',8]], [['ram',3],['heavy',8],['miniboss',1],['boss',1]]] },
-    13: { title: 'Bùn Lầy Vây Hãm', hint: 'Biển bộ binh & giáp sĩ máu dày tiến chậm nhưng cực lì đòn', laneMode: 'steady', gapScale: 0.84, mods: { hpMult: 1.12, speedMult: 0.94, armorBonus: 0.04 },
-          waves: [[['infantry',11]], [['infantry',9],['heavy',4]], [['heavy',6],['shaman',3],['infantry',6]], [['infantry',12],['heavy',5],['shaman',3]], [['heavy',6],['shaman',3],['miniboss',1]], [['ram',2],['heavy',7],['infantry',10]], [['heavy',8],['shaman',4],['archer',7]], [['ram',3],['heavy',8],['shaman',4]], [['ram',4],['heavy',9],['infantry',10]], [['ram',4],['heavy',10],['shaman',4],['boss',1]]] },
-    14: { title: 'Phản Công Tổng Lực', hint: 'Cung thủ yểm trợ công thành xa & pháp sư đẩy cánh trên', laneMode: 'top_heavy', gapScale: 0.83, mods: { atkMult: 1.10, armorBonus: 0.04 },
-          waves: [[['archer',6],['infantry',6]], [['archer',7],['heavy',4]], [['ram',2],['archer',7],['shaman',2]], [['cavalry',6],['archer',8],['shaman',3]], [['ram',2],['archer',7],['miniboss',1]], [['heavy',6],['archer',9],['shaman',3]], [['ram',3],['archer',9],['cavalry',6]], [['ram',3],['heavy',7],['shaman',4]], [['ram',4],['archer',10],['heavy',7]], [['ram',4],['archer',10],['shaman',4],['boss',1]]] },
-    15: { title: 'Bát Kỳ Xung Phong', hint: 'Quân tinh nhuệ tấn công tổng lực cả 3 ngả với 2 lần Phó Tướng', laneMode: 'pincer', gapScale: 0.81, mods: { speedMult: 1.06, atkMult: 1.08, hpMult: 1.06 },
-          waves: [[['infantry',7],['cavalry',4]], [['cavalry',6],['archer',6]], [['heavy',5],['assassin',6],['shaman',2]], [['ram',2],['cavalry',7],['archer',6]], [['heavy',6],['cavalry',6],['miniboss',1]], [['ram',2],['assassin',8],['shaman',3]], [['cavalry',9],['heavy',7],['archer',7]], [['ram',3],['shaman',4],['assassin',8]], [['ram',3],['heavy',8],['miniboss',1],['cavalry',8]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
-    16: { title: 'Thủy Binh Xiêm La', hint: 'Quân đổ bộ đường sông đánh úp chớp nhoáng với thích khách', laneMode: 'burst', gapScale: 0.80, mods: { speedMult: 1.12, atkMult: 1.08 },
-          waves: [[['infantry',8],['assassin',4]], [['cavalry',6],['assassin',5]], [['archer',7],['assassin',7]], [['cavalry',8],['shaman',3],['assassin',6]], [['cavalry',7],['assassin',7],['miniboss',1]], [['ram',2],['cavalry',8],['assassin',8]], [['heavy',6],['cavalry',9],['shaman',3]], [['assassin',10],['cavalry',9],['shaman',4]], [['ram',3],['cavalry',10],['assassin',9]], [['ram',3],['cavalry',10],['assassin',9],['boss',1]]] },
-    17: { title: 'Pháo Đài Cố Thủ', hint: 'Đội hình phá thành nặng ký: nhiều Công Thành Xa & Giáp Sĩ', laneMode: 'steady', gapScale: 0.79, mods: { hpMult: 1.10, armorBonus: 0.05 },
-          waves: [[['heavy',4],['archer',5]], [['ram',1],['heavy',5],['archer',5]], [['ram',2],['heavy',5],['shaman',3]], [['heavy',7],['archer',7],['shaman',3]], [['ram',2],['heavy',6],['miniboss',1]], [['ram',3],['heavy',7],['shaman',3]], [['ram',3],['heavy',8],['cavalry',6]], [['ram',4],['heavy',8],['shaman',4]], [['ram',5],['heavy',8],['shaman',4]], [['ram',5],['heavy',9],['shaman',4],['boss',1]]] },
-    18: { title: 'Vây Quét Liên Hoàn', hint: 'Pháp sư hồi máu liên tục đi kèm thích khách & kỵ binh 2 cánh', laneMode: 'pincer', gapScale: 0.78, mods: { speedMult: 1.08, hpMult: 1.08 },
-          waves: [[['cavalry',5],['shaman',2],['infantry',5]], [['assassin',6],['shaman',3],['archer',5]], [['cavalry',7],['shaman',3],['heavy',4]], [['assassin',8],['shaman',3],['cavalry',6]], [['heavy',5],['shaman',4],['miniboss',1]], [['cavalry',9],['assassin',7],['shaman',4]], [['ram',2],['shaman',4],['heavy',7]], [['cavalry',10],['assassin',9],['shaman',4]], [['ram',3],['cavalry',10],['shaman',5]], [['ram',3],['cavalry',9],['shaman',5],['boss',1]]] },
-    19: { title: 'Đột Kích Đêm Khuya', hint: 'Đợt tập kích đêm dày đặc Thích Khách tàng hình & Cung Thủ', laneMode: 'burst', gapScale: 0.76, mods: { speedMult: 1.11, atkMult: 1.12 },
-          waves: [[['assassin',6],['archer',5]], [['assassin',7],['cavalry',5]], [['archer',8],['assassin',8]], [['assassin',9],['shaman',3],['archer',7]], [['assassin',9],['cavalry',6],['miniboss',1]], [['heavy',5],['assassin',10],['shaman',3]], [['cavalry',9],['assassin',10],['archer',8]], [['ram',2],['assassin',11],['shaman',4]], [['ram',3],['assassin',12],['cavalry',9]], [['ram',3],['assassin',12],['shaman',4],['boss',1]]] },
-    20: { title: 'Biển Lửa Tam Đạo', hint: 'Tổng tiến công 3 ngả không ngừng nghỉ, Phó Tướng ra trận từ đợt 4', laneMode: 'alternating', gapScale: 0.75, mods: { speedMult: 1.08, hpMult: 1.10, atkMult: 1.10 },
-          waves: [[['cavalry',6],['infantry',8]], [['heavy',5],['archer',7],['cavalry',5]], [['ram',2],['cavalry',7],['assassin',7]], [['heavy',6],['shaman',3],['miniboss',1]], [['ram',2],['cavalry',9],['shaman',4]], [['assassin',10],['heavy',7],['cavalry',8]], [['ram',3],['miniboss',1],['cavalry',9],['shaman',4]], [['ram',3],['heavy',9],['assassin',9]], [['ram',4],['miniboss',1],['cavalry',11],['shaman',4]], [['ram',4],['heavy',9],['shaman',5],['boss',1]]] },
-    21: { title: 'Thiết Giáp Biên Ải', hint: 'Quân thiết giáp giáp dày bất thường, cần xuyên giáp & hỏa lực mạnh', laneMode: 'steady', gapScale: 0.74, mods: { hpMult: 1.14, armorBonus: 0.07, speedMult: 0.97 },
-          waves: [[['heavy',6],['archer',5]], [['ram',2],['heavy',6]], [['heavy',7],['shaman',3],['archer',6]], [['ram',2],['heavy',8],['shaman',3]], [['heavy',7],['ram',2],['miniboss',1]], [['ram',3],['heavy',9],['shaman',4]], [['ram',4],['heavy',9],['cavalry',6]], [['ram',4],['heavy',10],['miniboss',1]], [['ram',5],['heavy',10],['shaman',5]], [['ram',5],['heavy',11],['shaman',5],['boss',1]]] },
-    22: { title: 'Bão Tuyết Mưa Phùn', hint: 'Đội hình bền bỉ máu cực cao kết hợp nhiều Pháp Sư hồi phục', laneMode: 'steady', gapScale: 0.73, mods: { hpMult: 1.16, atkMult: 1.10 },
-          waves: [[['heavy',5],['shaman',2],['infantry',7]], [['cavalry',7],['shaman',3],['archer',6]], [['heavy',7],['shaman',4],['assassin',6]], [['ram',2],['heavy',7],['shaman',4]], [['heavy',7],['shaman',4],['miniboss',1]], [['ram',3],['cavalry',9],['shaman',5]], [['heavy',9],['shaman',5],['miniboss',1]], [['ram',4],['heavy',9],['shaman',5]], [['ram',4],['cavalry',11],['shaman',5]], [['ram',4],['heavy',10],['shaman',6],['boss',1]]] },
-    23: { title: 'Thiết Kỵ Nguyên Mông', hint: 'Cơn lốc thiết kỵ tốc độ cực đại xé toạc cả 2 cánh', laneMode: 'pincer', gapScale: 0.71, mods: { speedMult: 1.18, atkMult: 1.12 },
-          waves: [[['cavalry',7],['assassin',4]], [['cavalry',9],['archer',6]], [['cavalry',10],['assassin',7]], [['cavalry',10],['miniboss',1],['shaman',3]], [['cavalry',12],['assassin',8]], [['ram',2],['cavalry',12],['shaman',4]], [['cavalry',13],['miniboss',1],['assassin',9]], [['ram',3],['cavalry',14],['shaman',4]], [['ram',3],['cavalry',15],['miniboss',1]], [['ram',3],['cavalry',16],['shaman',5],['boss',1]]] },
-    24: { title: 'Hải Đảo Đổ Bộ', hint: 'Hỏa lực tầm xa & công thành dữ dội từ bờ biển', laneMode: 'rush', gapScale: 0.70, mods: { atkMult: 1.15, hpMult: 1.12 },
-          waves: [[['archer',8],['heavy',5]], [['ram',2],['archer',8],['cavalry',6]], [['assassin',9],['shaman',4],['heavy',6]], [['ram',3],['archer',9],['miniboss',1]], [['cavalry',10],['shaman',4],['heavy',7]], [['ram',3],['assassin',10],['archer',10]], [['ram',4],['miniboss',1],['heavy',8],['shaman',4]], [['ram',4],['cavalry',11],['archer',11]], [['ram',5],['miniboss',1],['heavy',9],['shaman',5]], [['ram',5],['heavy',10],['shaman',5],['boss',1]]] },
-    25: { title: 'Tổng Tiến Công Cuối Cùng', hint: 'Đại quân tinh nhuệ nhất: 3 đợt Phó Tướng, Đại Tướng xuất hiện từ đợt 9 & 10!', laneMode: 'pincer', gapScale: 0.68, mods: { speedMult: 1.12, hpMult: 1.18, atkMult: 1.16, armorBonus: 0.05 },
-          waves: [[['heavy',6],['cavalry',7],['archer',6]], [['ram',2],['cavalry',9],['assassin',8]], [['heavy',7],['shaman',4],['miniboss',1]], [['ram',3],['cavalry',10],['assassin',9]], [['ram',3],['heavy',8],['shaman',5],['miniboss',1]], [['ram',3],['cavalry',12],['assassin',10],['shaman',4]], [['ram',4],['heavy',9],['miniboss',1],['cavalry',10]], [['ram',4],['heavy',10],['shaman',5],['miniboss',1]], [['ram',4],['cavalry',12],['shaman',5],['boss',1]], [['ram',5],['heavy',10],['shaman',6],['boss',2]]] }
+    1:  { title: 'Đồng Lầy Chia Ngả', hint: 'Bộ binh & cung thủ thăm dò xen kẽ 2 ngả', laneMode: 'alternating', gapScale: 1.04, mods: { speedMult: 0.96, hpMult: 0.98 },
+          waves: [[['infantry',9]], [['infantry',8],['archer',5]], [['infantry',8],['archer',6],['fire_lancer',2]], [['infantry',7],['cavalry',4],['archer',5]], [['infantry',6],['shield_bearer',3],['miniboss',1]], [['infantry',8],['archer',7],['assassin',4]], [['heavy',5],['cavalry',5],['drum_major',2]], [['shield_bearer',5],['shaman',2],['assassin',5]], [['ram',2],['infantry',10],['cavalry',6]], [['ram',2],['heavy',6],['shaman',2],['boss',1]]] },
+    2:  { title: 'Phục Kích Khe Sâu', hint: 'Thích khách, hỏa thương & cung thủ tập kích trong sương', laneMode: 'burst', gapScale: 0.98, mods: { speedMult: 1.03, atkMult: 1.04 },
+          waves: [[['archer',5],['infantry',5]], [['assassin',5],['archer',6]], [['archer',7],['fire_lancer',4],['assassin',4]], [['cavalry',5],['assassin',6],['archer',5]], [['assassin',7],['shaman',2],['miniboss',1]], [['shield_bearer',4],['assassin',8],['archer',7]], [['cavalry',6],['fire_lancer',5],['drum_major',2]], [['catapult',2],['assassin',9],['archer',8]], [['heavy',6],['assassin',9],['shaman',3]], [['ram',2],['assassin',9],['shaman',3],['boss',1]]] },
+    3:  { title: 'Thủy Triều Đổ Bộ', hint: 'Thuyền công thành, thuẫn binh & hỏa pháo tiến công theo đợt sóng', laneMode: 'burst', gapScale: 0.96, mods: { hpMult: 1.04, armorBonus: 0.02 },
+          waves: [[['infantry',10]], [['infantry',8],['shield_bearer',3]], [['heavy',4],['archer',6],['fire_lancer',4]], [['ram',2],['infantry',7],['archer',6]], [['shield_bearer',5],['drum_major',2],['miniboss',1]], [['ram',2],['heavy',5],['cavalry',5]], [['catapult',2],['shaman',3],['shield_bearer',5]], [['ram',2],['heavy',7],['archer',7]], [['ram',3],['war_elephant_en',1],['shaman',3]], [['ram',3],['heavy',8],['shaman',3],['boss',1]]] },
+    4:  { title: 'Công Thành Đá Vôi', hint: 'Công thành xa, hỏa pháo & thuẫn binh có pháp sư hồi máu', laneMode: 'steady', gapScale: 0.95, mods: { hpMult: 1.06, armorBonus: 0.03, speedMult: 0.96 },
+          waves: [[['infantry',7],['shield_bearer',3]], [['heavy',4],['archer',5]], [['shield_bearer',5],['shaman',2],['fire_lancer',4]], [['ram',2],['catapult',1],['heavy',5]], [['heavy',6],['shaman',2],['miniboss',1]], [['ram',2],['shield_bearer',6],['shaman',3]], [['catapult',2],['archer',7],['heavy',5]], [['heavy',8],['shaman',3],['ram',2]], [['ram',4],['war_elephant_en',2],['shaman',3]], [['ram',4],['catapult',2],['shaman',4],['boss',1]]] },
+    5:  { title: 'Vượt Sông Ban Đêm', hint: 'Thích khách, cổ động sĩ & kỵ binh vượt sông bất ngờ', laneMode: 'burst', gapScale: 0.93, mods: { speedMult: 1.05, atkMult: 1.05 },
+          waves: [[['infantry',6],['assassin',4]], [['assassin',6],['archer',5]], [['cavalry',6],['fire_lancer',4],['archer',4]], [['assassin',7],['cavalry',5],['drum_major',2]], [['cavalry',6],['assassin',6],['miniboss',1]], [['shield_bearer',5],['assassin',8],['shaman',2]], [['cavalry',8],['archer',7],['catapult',1]], [['assassin',9],['cavalry',7],['drum_major',3]], [['ram',2],['cavalry',9],['assassin',8]], [['ram',2],['cavalry',8],['assassin',8],['boss',1]]] },
+    6:  { title: 'Kỵ Binh Thảo Nguyên', hint: 'Thiết kỵ & hỏa thương tốc độ cao đánh gọng kìm liên tục', laneMode: 'pincer', gapScale: 0.91, mods: { speedMult: 1.12, hpMult: 0.98 },
+          waves: [[['cavalry',5],['infantry',5]], [['cavalry',7],['fire_lancer',4]], [['cavalry',8],['assassin',4],['drum_major',1]], [['cavalry',9],['archer',6]], [['cavalry',8],['drum_major',2],['miniboss',1]], [['cavalry',10],['fire_lancer',6]], [['cavalry',11],['shield_bearer',5]], [['cavalry',11],['drum_major',3],['assassin',6]], [['cavalry',13],['ram',2],['heavy',6]], [['cavalry',13],['drum_major',3],['ram',2],['boss',1]]] },
+    7:  { title: 'Bến Sông Hỗn Chiến', hint: 'Bộ binh, cung thủ & chiến tượng dồn áp lực cánh trên trước', laneMode: 'top_heavy', gapScale: 0.90, mods: { atkMult: 1.06 },
+          waves: [[['infantry',11]], [['infantry',8],['archer',7]], [['archer',8],['cavalry',5],['fire_lancer',4]], [['shield_bearer',5],['archer',8],['shaman',2]], [['infantry',9],['archer',7],['miniboss',1]], [['heavy',6],['shaman',3],['archer',8]], [['war_elephant_en',2],['infantry',10],['cavalry',6]], [['catapult',2],['heavy',7],['shaman',3]], [['ram',3],['archer',9],['cavalry',8]], [['ram',3],['archer',9],['shaman',4],['boss',1]]] },
+    8:  { title: 'Phục Kích Đầm Sâu', hint: 'Thích khách tàng hình đi kèm pháp sư hồi máu & cổ động sĩ', laneMode: 'alternating', gapScale: 0.89, mods: { speedMult: 1.04, hpMult: 1.05 },
+          waves: [[['infantry',6],['assassin',5]], [['assassin',6],['shaman',2],['archer',4]], [['shield_bearer',4],['assassin',6],['drum_major',2]], [['assassin',8],['cavalry',5],['shaman',2]], [['heavy',5],['assassin',6],['miniboss',1]], [['shaman',4],['assassin',8],['fire_lancer',5]], [['catapult',2],['assassin',8],['shaman',3]], [['heavy',7],['assassin',9],['drum_major',3]], [['ram',3],['assassin',9],['heavy',7]], [['ram',2],['assassin',9],['shaman',4],['boss',1]]] },
+    9:  { title: 'Hỏa Tốc Đột Kích', hint: 'Hỏa thương binh, kỵ binh & trống trận đẩy tốc độ cực nhanh', laneMode: 'burst', gapScale: 0.87, mods: { speedMult: 1.14, atkMult: 1.06 },
+          waves: [[['cavalry',6],['fire_lancer',4]], [['assassin',7],['cavalry',5]], [['cavalry',8],['fire_lancer',6]], [['assassin',8],['cavalry',7],['drum_major',2]], [['cavalry',8],['fire_lancer',6],['miniboss',1]], [['cavalry',9],['drum_major',3],['assassin',7]], [['ram',2],['cavalry',10],['fire_lancer',7]], [['cavalry',11],['assassin',9],['drum_major',3]], [['ram',2],['cavalry',12],['assassin',9]], [['ram',2],['cavalry',11],['fire_lancer',8],['boss',1]]] },
+    10: { title: 'Hộ Tống Lương Thảo', hint: 'Đoàn công thành, thuẫn binh & hỏa pháo xa có pháp sư bảo kê', laneMode: 'steady', gapScale: 0.86, mods: { hpMult: 1.08, armorBonus: 0.04 },
+          waves: [[['shield_bearer',4],['infantry',7]], [['heavy',5],['shaman',2],['archer',5]], [['ram',2],['shield_bearer',5],['shaman',2]], [['catapult',2],['heavy',6],['archer',6]], [['heavy',6],['shaman',3],['miniboss',1]], [['ram',2],['shield_bearer',7],['shaman',3]], [['ram',3],['war_elephant_en',2],['cavalry',6]], [['catapult',3],['heavy',8],['shaman',4]], [['ram',4],['shield_bearer',8],['shaman',4]], [['ram',4],['catapult',2],['shaman',4],['boss',1]]] },
+    11: { title: 'Đại Thủy Chiến', hint: 'Hạm đội công thành, chiến tượng & 2 đợt Phó Tướng ép cánh dưới', laneMode: 'bottom_heavy', gapScale: 0.84, mods: { hpMult: 1.08, atkMult: 1.06 },
+          waves: [[['infantry',8],['shield_bearer',4]], [['cavalry',6],['archer',7]], [['ram',2],['heavy',5],['fire_lancer',5]], [['assassin',7],['shield_bearer',6],['shaman',2]], [['war_elephant_en',2],['heavy',6],['miniboss',1]], [['cavalry',9],['drum_major',3],['assassin',7]], [['ram',3],['catapult',2],['archer',8]], [['ram',2],['shaman',4],['miniboss',1],['cavalry',7]], [['ram',4],['war_elephant_en',2],['shaman',4]], [['ram',4],['heavy',9],['shaman',4],['boss',1]]] },
+    12: { title: 'Hẻm Núi Tử Thần', hint: 'Kỵ binh & hỏa thương mở đường cho giáp sĩ và Phó Tướng', laneMode: 'rush', gapScale: 0.83, mods: { speedMult: 1.07, armorBonus: 0.03 },
+          waves: [[['cavalry',6],['archer',5]], [['shield_bearer',5],['cavalry',6]], [['cavalry',8],['fire_lancer',6]], [['heavy',6],['miniboss',1],['drum_major',2]], [['cavalry',9],['heavy',6],['archer',7]], [['ram',2],['cavalry',9],['shaman',3]], [['war_elephant_en',2],['miniboss',1],['assassin',7]], [['catapult',3],['cavalry',10],['shaman',3]], [['ram',3],['heavy',9],['cavalry',9]], [['ram',3],['heavy',9],['miniboss',1],['boss',1]]] },
+    13: { title: 'Bùn Lầy Vây Hãm', hint: 'Biển thuẫn binh, chiến tượng & giáp sĩ máu dày cực lì đòn', laneMode: 'steady', gapScale: 0.82, mods: { hpMult: 1.12, speedMult: 0.94, armorBonus: 0.04 },
+          waves: [[['infantry',13]], [['infantry',10],['shield_bearer',5]], [['heavy',7],['shaman',3],['infantry',7]], [['war_elephant_en',2],['shield_bearer',6],['shaman',3]], [['heavy',7],['shaman',3],['miniboss',1]], [['ram',2],['heavy',8],['infantry',12]], [['shield_bearer',9],['shaman',4],['archer',8]], [['catapult',3],['heavy',9],['shaman',4]], [['ram',4],['war_elephant_en',3],['infantry',11]], [['ram',4],['heavy',11],['shaman',4],['boss',1]]] },
+    14: { title: 'Phản Công Tổng Lực', hint: 'Hỏa pháo xa & cung thủ yểm trợ công thành đẩy cánh trên', laneMode: 'top_heavy', gapScale: 0.81, mods: { atkMult: 1.10, armorBonus: 0.04 },
+          waves: [[['archer',7],['infantry',7]], [['archer',8],['shield_bearer',5]], [['catapult',2],['archer',8],['shaman',2]], [['cavalry',7],['archer',9],['drum_major',3]], [['ram',2],['archer',8],['miniboss',1]], [['heavy',7],['catapult',2],['shaman',3]], [['ram',3],['archer',10],['fire_lancer',7]], [['catapult',3],['heavy',8],['shaman',4]], [['ram',4],['archer',11],['heavy',8]], [['ram',4],['catapult',3],['shaman',4],['boss',1]]] },
+    15: { title: 'Bát Kỳ Xung Phong', hint: 'Quân tinh nhuệ tiến công cả 3 ngả với chiến tượng & 2 Phó Tướng', laneMode: 'pincer', gapScale: 0.79, mods: { speedMult: 1.06, atkMult: 1.08, hpMult: 1.06 },
+          waves: [[['infantry',8],['cavalry',5]], [['cavalry',7],['fire_lancer',6]], [['shield_bearer',6],['assassin',7],['drum_major',2]], [['ram',2],['cavalry',8],['archer',7]], [['war_elephant_en',2],['cavalry',7],['miniboss',1]], [['catapult',2],['assassin',9],['shaman',3]], [['cavalry',10],['heavy',8],['fire_lancer',7]], [['ram',3],['shaman',4],['assassin',9]], [['ram',3],['war_elephant_en',2],['miniboss',1],['cavalry',9]], [['ram',4],['heavy',9],['shaman',4],['boss',1]]] },
+    16: { title: 'Thủy Binh Xiêm La', hint: 'Đổ bộ đường sông chớp nhoáng với hỏa thương & thích khách', laneMode: 'burst', gapScale: 0.78, mods: { speedMult: 1.12, atkMult: 1.08 },
+          waves: [[['infantry',9],['assassin',5]], [['cavalry',7],['fire_lancer',6]], [['archer',8],['assassin',8]], [['cavalry',9],['drum_major',3],['assassin',7]], [['cavalry',8],['fire_lancer',8],['miniboss',1]], [['ram',2],['cavalry',9],['assassin',9]], [['heavy',7],['cavalry',10],['shaman',3]], [['assassin',11],['cavalry',10],['drum_major',4]], [['ram',3],['cavalry',11],['fire_lancer',9]], [['ram',3],['cavalry',11],['assassin',10],['boss',1]]] },
+    17: { title: 'Pháo Đài Cố Thủ', hint: 'Đội hình phá thành hạng nặng: Hỏa Pháo Xa, Công Thành Xa & Chiến Tượng', laneMode: 'steady', gapScale: 0.77, mods: { hpMult: 1.10, armorBonus: 0.05 },
+          waves: [[['shield_bearer',5],['archer',6]], [['ram',2],['heavy',6],['archer',6]], [['catapult',2],['shield_bearer',6],['shaman',3]], [['heavy',8],['archer',8],['shaman',3]], [['war_elephant_en',2],['heavy',7],['miniboss',1]], [['ram',3],['catapult',2],['shaman',3]], [['ram',3],['heavy',9],['cavalry',7]], [['catapult',4],['shield_bearer',9],['shaman',4]], [['ram',5],['war_elephant_en',3],['shaman',4]], [['ram',5],['catapult',3],['shaman',4],['boss',1]]] },
+    18: { title: 'Vây Quét Liên Hoàn', hint: 'Pháp sư & Cổ động sĩ buff liên tục cho kỵ binh 2 cánh', laneMode: 'pincer', gapScale: 0.76, mods: { speedMult: 1.08, hpMult: 1.08 },
+          waves: [[['cavalry',6],['shaman',2],['infantry',6]], [['assassin',7],['drum_major',3],['archer',6]], [['cavalry',8],['shaman',3],['shield_bearer',5]], [['assassin',9],['shaman',3],['cavalry',7]], [['heavy',6],['drum_major',4],['miniboss',1]], [['cavalry',10],['fire_lancer',8],['shaman',4]], [['catapult',2],['shaman',4],['heavy',8]], [['cavalry',11],['assassin',10],['drum_major',4]], [['ram',3],['cavalry',11],['shaman',5]], [['ram',3],['cavalry',10],['shaman',5],['boss',1]]] },
+    19: { title: 'Đột Kích Đêm Khuya', hint: 'Tập kích đêm dày đặc Thích Khách tàng hình & Hỏa Thương Binh', laneMode: 'burst', gapScale: 0.74, mods: { speedMult: 1.11, atkMult: 1.12 },
+          waves: [[['assassin',7],['archer',6]], [['assassin',8],['fire_lancer',6]], [['archer',9],['assassin',9]], [['assassin',10],['drum_major',3],['archer',8]], [['assassin',10],['cavalry',7],['miniboss',1]], [['shield_bearer',6],['assassin',11],['shaman',3]], [['cavalry',10],['assassin',11],['fire_lancer',8]], [['catapult',2],['assassin',12],['shaman',4]], [['ram',3],['assassin',13],['cavalry',10]], [['ram',3],['assassin',13],['shaman',4],['boss',1]]] },
+    20: { title: 'Biển Lửa Tam Đạo', hint: 'Tổng tiến công 3 ngả với Chiến Tượng & Phó Tướng ra trận từ đợt 4', laneMode: 'alternating', gapScale: 0.73, mods: { speedMult: 1.08, hpMult: 1.10, atkMult: 1.10 },
+          waves: [[['cavalry',7],['fire_lancer',8]], [['heavy',6],['archer',8],['cavalry',6]], [['ram',2],['cavalry',8],['assassin',8]], [['war_elephant_en',2],['shaman',3],['miniboss',1]], [['catapult',2],['cavalry',10],['drum_major',4]], [['assassin',11],['shield_bearer',8],['cavalry',9]], [['ram',3],['miniboss',1],['fire_lancer',10],['shaman',4]], [['catapult',3],['heavy',10],['assassin',10]], [['ram',4],['miniboss',1],['war_elephant_en',3],['shaman',4]], [['ram',4],['heavy',10],['shaman',5],['boss',1]]] },
+    21: { title: 'Thiết Giáp Biên Ải', hint: 'Thuẫn binh & Giáp sĩ thiết giáp dày đặc kèm Chiến Tượng húc thành', laneMode: 'steady', gapScale: 0.72, mods: { hpMult: 1.14, armorBonus: 0.07, speedMult: 0.97 },
+          waves: [[['shield_bearer',7],['archer',6]], [['ram',2],['heavy',7]], [['shield_bearer',8],['shaman',3],['archer',7]], [['war_elephant_en',2],['heavy',9],['shaman',3]], [['heavy',8],['ram',2],['miniboss',1]], [['catapult',3],['shield_bearer',10],['shaman',4]], [['ram',4],['heavy',10],['cavalry',7]], [['war_elephant_en',3],['heavy',11],['miniboss',1]], [['ram',5],['shield_bearer',11],['shaman',5]], [['ram',5],['heavy',12],['shaman',5],['boss',1]]] },
+    22: { title: 'Bão Tuyết Mưa Phùn', hint: 'Đội hình siêu bền máu cao kết hợp nhiều Pháp Sư & Cổ Động Sĩ', laneMode: 'steady', gapScale: 0.71, mods: { hpMult: 1.16, atkMult: 1.10 },
+          waves: [[['shield_bearer',6],['shaman',2],['infantry',8]], [['cavalry',8],['drum_major',3],['archer',7]], [['heavy',8],['shaman',4],['fire_lancer',7]], [['ram',2],['heavy',8],['shaman',4]], [['war_elephant_en',2],['shaman',4],['miniboss',1]], [['catapult',3],['cavalry',10],['shaman',5]], [['heavy',10],['shaman',5],['miniboss',1]], [['ram',4],['shield_bearer',10],['drum_major',4]], [['ram',4],['war_elephant_en',3],['shaman',5]], [['ram',4],['heavy',11],['shaman',6],['boss',1]]] },
+    23: { title: 'Thiết Kỵ Nguyên Mông', hint: 'Cơn lốc thiết kỵ & hỏa thương tốc độ cực đại xé toạc 2 cánh', laneMode: 'pincer', gapScale: 0.69, mods: { speedMult: 1.18, atkMult: 1.12 },
+          waves: [[['cavalry',8],['fire_lancer',5]], [['cavalry',10],['archer',7]], [['cavalry',11],['assassin',8]], [['cavalry',11],['miniboss',1],['drum_major',3]], [['cavalry',13],['fire_lancer',9]], [['ram',2],['cavalry',13],['shaman',4]], [['cavalry',14],['miniboss',1],['assassin',10]], [['catapult',3],['cavalry',15],['drum_major',4]], [['ram',3],['cavalry',16],['miniboss',1]], [['ram',3],['cavalry',17],['shaman',5],['boss',1]]] },
+    24: { title: 'Hải Đảo Đổ Bộ', hint: 'Hỏa pháo xa & cung thủ bắn rát kết hợp Chiến Tượng đổ bộ', laneMode: 'rush', gapScale: 0.68, mods: { atkMult: 1.15, hpMult: 1.12 },
+          waves: [[['archer',9],['shield_bearer',6]], [['catapult',2],['archer',9],['cavalry',7]], [['assassin',10],['shaman',4],['heavy',7]], [['ram',3],['archer',10],['miniboss',1]], [['war_elephant_en',2],['drum_major',4],['heavy',8]], [['catapult',3],['assassin',11],['archer',11]], [['ram',4],['miniboss',1],['heavy',9],['shaman',4]], [['catapult',4],['cavalry',12],['archer',12]], [['ram',5],['miniboss',1],['war_elephant_en',3],['shaman',5]], [['ram',5],['catapult',3],['shaman',5],['boss',1]]] },
+    25: { title: 'Tổng Tiến Công Cuối Cùng', hint: 'Toàn bộ 14 binh chủng tinh nhuệ: Chiến Tượng, Hỏa Pháo, 3 Phó Tướng & 2 Chủ Soái!', laneMode: 'pincer', gapScale: 0.66, mods: { speedMult: 1.12, hpMult: 1.18, atkMult: 1.16, armorBonus: 0.05 },
+          waves: [[['shield_bearer',7],['cavalry',8],['fire_lancer',7]], [['catapult',2],['cavalry',10],['assassin',9]], [['heavy',8],['shaman',4],['miniboss',1]], [['ram',3],['war_elephant_en',2],['assassin',10]], [['ram',3],['heavy',9],['drum_major',4],['miniboss',1]], [['catapult',3],['cavalry',13],['assassin',11],['shaman',4]], [['war_elephant_en',3],['heavy',10],['miniboss',1],['cavalry',11]], [['ram',4],['heavy',11],['shaman',5],['miniboss',1]], [['ram',4],['catapult',3],['shaman',5],['boss',1]], [['ram',5],['war_elephant_en',3],['shaman',6],['boss',2]]] }
   };
 
   function getStageDoctrine(num = currentMap().num) {
@@ -1386,14 +4636,15 @@
   }
 
   function getBaseGap(type) {
-    if (type === 'boss') return 1.85;
-    if (type === 'miniboss') return 1.45;
-    if (type === 'ram') return 1.45;
-    if (type === 'heavy') return 0.85;
-    if (type === 'shaman') return 0.85;
-    if (type === 'cavalry') return 0.68;
-    if (type === 'assassin') return 0.62;
-    return 0.82;
+    if (type === 'boss') return 1.80;
+    if (type === 'miniboss') return 1.40;
+    if (type === 'war_elephant_en') return 1.35;
+    if (type === 'ram' || type === 'catapult') return 1.35;
+    if (type === 'heavy' || type === 'shield_bearer') return 0.80;
+    if (type === 'shaman' || type === 'drum_major') return 0.82;
+    if (type === 'cavalry' || type === 'fire_lancer') return 0.65;
+    if (type === 'assassin') return 0.60;
+    return 0.78;
   }
 
   function getWavePlan(wave) {
@@ -1648,7 +4899,7 @@
     dps: { towers: 0, heroes: 0, troops: 0, citadel: 0 },
     comboCd: 0, oilCd: 0, barrageCd: 0, tutStep: 0,
     gameOver: false, victory: false,
-    hp: 20, maxHp: 20, gold: 450,
+    hp: 20, maxHp: 20, gold: 485,
     wave: 0, maxWaves: 10, waveActive: false, nextWaveTimer: 0,
     spawnQueue: [], spawnTimer: 0, waveScale: 1,
     towers: [], troops: [], enemies: [], projectiles: [], effects: [], particles: [], floatTexts: [], speeches: [],
@@ -1826,7 +5077,7 @@
     state.hp = state.maxHp;
     state.mode = document.getElementById('mode-select')?.value || 'campaign';
     state.maxWaves = state.mode === 'endless' ? 999 : 10;
-    state.gold = 450 + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0);
+    state.gold = 485 + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0);
     state.reviveUsed = false;
     state.comboCd = 0; state.oilCd = 0; state.barrageCd = 0;
     state.dropTroopType = null; state.placeStakesMode = false; state.moveTowerId = null;
@@ -2491,12 +5742,21 @@
       if (e.shieldTimer > 0) e.shieldTimer -= dt;
       if (e.burnTimer > 0) { e.burnTimer -= dt; e.hp -= 18 * dt; if (e.hp <= 0) { damageEnemy(e, 1, true); continue; } }
 
+      if (e.drumBoostTimer > 0) e.drumBoostTimer -= dt;
       if (e.healAura) {
         e.healTimer -= dt;
         if (e.healTimer <= 0) {
           e.healTimer = 2.0;
           state.enemies.forEach(ally => { if (ally.hp > 0 && dist(ally, e) <= 115) ally.hp = Math.min(ally.maxHp, ally.hp + e.healAura); });
           state.effects.push({ type: 'ring', x: e.x, y: e.y, r: 6, maxR: 85, color: '#c084fc', life: 0.4 });
+        }
+      }
+      if (e.speedAura) {
+        e.healTimer -= dt;
+        if (e.healTimer <= 0) {
+          e.healTimer = 1.6;
+          state.enemies.forEach(ally => { if (ally.hp > 0 && dist(ally, e) <= 135) ally.drumBoostTimer = 1.8; });
+          state.effects.push({ type: 'ring', x: e.x, y: e.y, r: 6, maxR: 95, color: '#ef4444', life: 0.4 });
         }
       }
       if (e.isBoss) {
@@ -2548,7 +5808,7 @@
           if (map.features.swamps) {
             for (const sw of map.features.swamps) { if (Math.hypot((e.x - sw.x) / sw.rx, (e.y - sw.y) / sw.ry) <= 1) { swampSlow = 0.3; break; } }
           }
-          const spd = e.speed * (1 - Math.max(e.slowFactor || 0, swampSlow));
+          const spd = e.speed * (e.drumBoostTimer > 0 ? 1.25 : 1) * (1 - Math.max(e.slowFactor || 0, swampSlow));
           e.animState = 'walk'; e.x += (dx / d) * spd * dt; e.y += (dy / d) * spd * dt;
           if (Math.random() < 0.08) spawnParticles(e.x, e.y + 4, 'rgba(180,150,110,0.45)', 1, 18);
         }
@@ -3052,6 +6312,7 @@
   function getUnitSpriteKey(u, isAlly) {
     const kind = u.key || u.id || u.type || 'infantry';
     if (!isAlly) {
+      if (kind === 'war_elephant_en') return 'elephant';
       if (u.isBoss || kind === 'cavalry') return 'enemy_boss';
       return 'enemy_inf';
     }
@@ -3077,12 +6338,18 @@
 
     ctx.fillStyle = 'rgba(0,0,0,0.42)'; ctx.beginPath(); ctx.ellipse(0, 5, isMounted ? sz * 1.45 : sz * 1.05, sz * 0.45, 0, 0, Math.PI * 2); ctx.fill();
 
-    if (!isAlly && kind === 'ram') {
-      ctx.fillStyle = '#5c3a1d'; ctx.strokeStyle = '#1c1008'; ctx.lineWidth = 2.2;
-      ctx.fillRect(-22, -24 + bob * 0.5, 44, 19); ctx.strokeRect(-22, -24 + bob * 0.5, 44, 19);
-      ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(22, -19); ctx.lineTo(34, -14); ctx.lineTo(22, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
+    if (!isAlly && (kind === 'ram' || kind === 'catapult')) {
+      ctx.fillStyle = kind === 'catapult' ? '#6b3e1b' : '#5c3a1d'; ctx.strokeStyle = '#1c1008'; ctx.lineWidth = 2.2;
+      ctx.fillRect(-22, -22 + bob * 0.5, 44, 17); ctx.strokeRect(-22, -22 + bob * 0.5, 44, 17);
+      if (kind === 'catapult') {
+        ctx.strokeStyle = '#92400e'; ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(4, -20); ctx.lineTo(-16, -38 + bob * 0.4); ctx.stroke();
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(-17, -40 + bob * 0.4, 6, 0, Math.PI * 2); ctx.fill();
+      } else {
+        ctx.fillStyle = '#94a3b8'; ctx.beginPath(); ctx.moveTo(22, -19); ctx.lineTo(34, -14); ctx.lineTo(22, -9); ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
       ctx.fillStyle = '#291a0d'; ctx.beginPath(); ctx.arc(-12, 0, 6, 0, Math.PI * 2); ctx.arc(12, 0, 6, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      drawHpBar(0, -32, 40, u.hp / u.maxHp, '#ef4444'); ctx.restore(); return;
+      drawHpBar(0, kind === 'catapult' ? -48 : -32, 40, u.hp / u.maxHp, '#ef4444'); ctx.restore(); return;
     }
 
     const spr = ART.units[getUnitSpriteKey(u, isAlly)];
@@ -3105,6 +6372,15 @@
     } else if (!isAlly && kind === 'shaman') {
       ctx.strokeStyle = 'rgba(192,132,252,0.85)'; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(0, -drawSz * 0.5, 16, 0, Math.PI * 2); ctx.stroke();
+    } else if (!isAlly && kind === 'drum_major') {
+      ctx.strokeStyle = 'rgba(239,68,68,0.85)'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, -drawSz * 0.5, 16, 0, Math.PI * 2); ctx.stroke();
+    } else if (!isAlly && kind === 'fire_lancer') {
+      ctx.fillStyle = 'rgba(249,115,22,0.28)';
+      ctx.beginPath(); ctx.arc(0, -drawSz * 0.5, 15, 0, Math.PI * 2); ctx.fill();
+    } else if (!isAlly && kind === 'shield_bearer') {
+      ctx.strokeStyle = 'rgba(148,163,184,0.85)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, -drawSz * 0.45, 17, 0, Math.PI * 2); ctx.stroke();
     }
 
     if (u.isCaptain) { ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('👑', 0, -drawSz - 8); }
