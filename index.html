@@ -1150,7 +1150,150 @@
   }
   loadSlot(activeSlot);
 
-  function persistSave() { try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {} }
+  function persistSave() {
+    try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {}
+    if (window.CloudSync && CloudSync.isConfigured()) CloudSync.scheduleAutoSync();
+  }
+
+  // ===== SUPABASE CLOUD SYNC & LEADERBOARD =====
+  const CloudSync = (() => {
+    const CFG_KEY = 'hao_khi_supabase_cfg';
+    const CODE_KEY = 'hao_khi_player_code';
+    const NAME_KEY = 'hao_khi_player_name';
+    let cfg = { url: '', key: '' };
+    let autoTimer = null;
+
+    function loadLocalCfg() {
+      try {
+        const raw = localStorage.getItem(CFG_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.url && p.key) cfg = { url: String(p.url).replace(/\/+$/, ''), key: String(p.key).trim() };
+        }
+      } catch (e) {}
+    }
+    loadLocalCfg();
+
+    // Auto-fetch Vercel /api/config if hosted over http/https and not yet configured locally
+    if (typeof location !== 'undefined' && location.protocol.startsWith('http')) {
+      fetch('/api/config', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(d => {
+        if (d && d.url && d.key) {
+          cfg = { url: String(d.url).replace(/\/+$/, ''), key: String(d.key).trim() };
+        }
+      }).catch(() => {});
+    }
+
+    function getPlayerCode() {
+      let c = '';
+      try { c = localStorage.getItem(CODE_KEY) || ''; } catch (e) {}
+      if (!c) {
+        c = 'DV-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        try { localStorage.setItem(CODE_KEY, c); } catch (e) {}
+      }
+      return c;
+    }
+    function setPlayerCode(c) {
+      const clean = String(c || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+      if (!clean) return getPlayerCode();
+      try { localStorage.setItem(CODE_KEY, clean); } catch (e) {}
+      return clean;
+    }
+    function getPlayerName() {
+      try { return localStorage.getItem(NAME_KEY) || 'Đại Tướng'; } catch (e) { return 'Đại Tướng'; }
+    }
+    function setPlayerName(n) {
+      const clean = String(n || '').trim().slice(0, 24) || 'Đại Tướng';
+      try { localStorage.setItem(NAME_KEY, clean); } catch (e) {}
+      return clean;
+    }
+    function saveCfg(url, key) {
+      cfg = { url: String(url || '').trim().replace(/\/+$/, ''), key: String(key || '').trim() };
+      try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    }
+    function isConfigured() { return Boolean(cfg.url && cfg.key); }
+    function headers(extra = {}) {
+      return { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key, 'Content-Type': 'application/json', ...extra };
+    }
+    function calcStars() {
+      return Object.values(saveData.mapStars || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+    }
+    async function pushSave(silent = false) {
+      if (!isConfigured()) { if (!silent) showToast('⚠️ Chưa kết nối Supabase!'); return false; }
+      try {
+        const payload = {
+          player_code: getPlayerCode(),
+          player_name: getPlayerName(),
+          save_data: saveData,
+          best_wave: Math.max(Number(saveData.bestEndlessWave || 0), Number(state.wave || 0)),
+          total_stars: calcStars(),
+          updated_at: new Date().toISOString()
+        };
+        const res = await fetch(`${cfg.url}/rest/v1/player_saves?on_conflict=player_code`, {
+          method: 'POST',
+          headers: headers({ 'Prefer': 'resolution=merge-duplicates,return=minimal' }),
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        if (!silent) showToast('☁️ Đã lưu tiến trình lên Supabase!');
+        return true;
+      } catch (e) {
+        if (!silent) showToast('❌ Lỗi lưu Cloud: ' + e.message);
+        return false;
+      }
+    }
+    async function pullSave(codeOverride) {
+      if (!isConfigured()) { showToast('⚠️ Chưa kết nối Supabase!'); return false; }
+      const code = codeOverride ? setPlayerCode(codeOverride) : getPlayerCode();
+      try {
+        const res = await fetch(`${cfg.url}/rest/v1/player_saves?player_code=eq.${encodeURIComponent(code)}&select=player_name,save_data`, {
+          headers: headers()
+        });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const rows = await res.json();
+        if (!rows || !rows.length || !rows[0].save_data) {
+          showToast('ℹ️ Chưa có dữ liệu mây cho mã ' + code);
+          return false;
+        }
+        const p = rows[0].save_data;
+        if (rows[0].player_name) setPlayerName(rows[0].player_name);
+        saveData = {
+          ...defaultSave(), ...p,
+          heroLevels: { ...defaultSave().heroLevels, ...(p.heroLevels || {}) },
+          heroStars: { ...defaultSave().heroStars, ...(p.heroStars || {}) },
+          heroRelics: { ...(p.heroRelics || {}) },
+          techs: { ...defaultSave().techs, ...(p.techs || {}) },
+          dailyClaims: { ...(p.dailyClaims || {}) },
+          mapStars: { ...(p.mapStars || {}) }
+        };
+        try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {}
+        updateHUD();
+        renderIntroMapsAndHeroes();
+        showToast('⬇️ Đã tải tiến trình từ Supabase!');
+        return true;
+      } catch (e) {
+        showToast('❌ Lỗi tải Cloud: ' + e.message);
+        return false;
+      }
+    }
+    async function fetchLeaderboard() {
+      if (!isConfigured()) return [];
+      const res = await fetch(`${cfg.url}/rest/v1/player_saves?select=player_name,total_stars,best_wave,updated_at&order=total_stars.desc,best_wave.desc&limit=15`, {
+        headers: headers()
+      });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return await res.json();
+    }
+    function scheduleAutoSync() {
+      if (autoTimer) clearTimeout(autoTimer);
+      autoTimer = setTimeout(() => { pushSave(true); }, 3500);
+    }
+    return {
+      get cfg() { return cfg; },
+      saveCfg, isConfigured, getPlayerCode, setPlayerCode, getPlayerName, setPlayerName,
+      pushSave, pullSave, fetchLeaderboard, scheduleAutoSync
+    };
+  })();
+  window.CloudSync = CloudSync;
 
   const state = {
     started: false, paused: true, speed: 1, difficulty: 'normal', mode: 'campaign', mapId: 'me_linh',
@@ -2911,6 +3054,29 @@
           </div>
           <textarea id="save-json-box" rows="2" placeholder="Dán mã lưu JSON vào đây để nhập..." class="w-full rounded-lg bg-stone-950 border border-stone-700 p-1.5 text-[10px] font-mono text-stone-300"></textarea>
         </div>
+        <div class="p-3 rounded-xl bg-stone-900/80 border border-emerald-500/30 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-emerald-300">☁️ Lưu Mây & Bảng Xếp Hạng (Supabase)</span>
+            <span class="text-[11px] ${CloudSync.isConfigured() ? 'text-emerald-400' : 'text-stone-400'}">${CloudSync.isConfigured() ? '🟢 Đã kết nối' : '⚪ Chưa kết nối'}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="inp-player-name" type="text" value="${CloudSync.getPlayerName()}" placeholder="Tên Tướng..." class="rounded-lg bg-stone-950 border border-stone-700 px-2 py-1 text-xs text-amber-200" />
+            <input id="inp-player-code" type="text" value="${CloudSync.getPlayerCode()}" placeholder="Mã lưu (VD: DV-ABC123)" class="rounded-lg bg-stone-950 border border-stone-700 px-2 py-1 text-xs font-mono text-sky-300" />
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button id="btn-cloud-push" class="px-2.5 py-1.5 rounded-lg bg-emerald-900/60 hover:bg-emerald-800/70 border border-emerald-500/40 text-emerald-200 text-xs font-bold">☁️ Lưu Lên Mây</button>
+            <button id="btn-cloud-pull" class="px-2.5 py-1.5 rounded-lg bg-sky-900/60 hover:bg-sky-800/70 border border-sky-500/40 text-sky-200 text-xs font-bold">⬇️ Tải Từ Mây</button>
+            <button id="btn-cloud-top" class="px-2.5 py-1.5 rounded-lg bg-amber-900/60 hover:bg-amber-800/70 border border-amber-500/40 text-amber-200 text-xs font-bold">🏆 Bảng Xếp Hạng</button>
+          </div>
+          <details class="pt-1" ${CloudSync.isConfigured() ? '' : 'open'}>
+            <summary class="cursor-pointer text-[11px] text-stone-400 hover:text-amber-300">⚙️ Cấu hình khóa Supabase (tự động nhận nếu đã cài trên Vercel)</summary>
+            <div class="mt-1.5 space-y-1.5">
+              <input id="inp-sb-url" type="text" value="${CloudSync.cfg.url}" placeholder="Project URL (https://xxx.supabase.co)" class="w-full rounded-lg bg-stone-950 border border-stone-700 px-2 py-1 text-[11px] font-mono text-stone-200" />
+              <input id="inp-sb-key" type="text" value="${CloudSync.cfg.key}" placeholder="anon / public key" class="w-full rounded-lg bg-stone-950 border border-stone-700 px-2 py-1 text-[11px] font-mono text-stone-200" />
+              <button id="btn-sb-save-cfg" class="px-3 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 text-[11px] font-bold">💾 Lưu Kết Nối</button>
+            </div>
+          </details>
+        </div>
         <div class="pt-2 border-t border-stone-700 flex items-center justify-between">
           <span>Thắng: ${saveData.victories} • Tiêu diệt: ${saveData.totalKills}</span>
           <button id="btn-reset-save" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-red-900/60 border border-red-500/40 text-red-300 text-xs font-semibold">Xóa Dữ Liệu Lưu</button>
@@ -2931,6 +3097,34 @@
       catch (e) { showToast('❌ Mã JSON không hợp lệ!'); }
     });
     document.getElementById('btn-reset-save').addEventListener('click', () => { saveData = defaultSave(); persistSave(); updateHUD(); closeModal(); renderIntroMapsAndHeroes(); });
+    document.getElementById('btn-sb-save-cfg').addEventListener('click', () => {
+      CloudSync.saveCfg(document.getElementById('inp-sb-url').value, document.getElementById('inp-sb-key').value);
+      showToast(CloudSync.isConfigured() ? '🟢 Đã lưu kết nối Supabase!' : '⚪ Đã xóa cấu hình Supabase');
+      showHelpModal();
+    });
+    document.getElementById('btn-cloud-push').addEventListener('click', async () => {
+      CloudSync.setPlayerName(document.getElementById('inp-player-name').value);
+      CloudSync.setPlayerCode(document.getElementById('inp-player-code').value);
+      await CloudSync.pushSave(false);
+    });
+    document.getElementById('btn-cloud-pull').addEventListener('click', async () => {
+      const code = document.getElementById('inp-player-code').value;
+      const ok = await CloudSync.pullSave(code);
+      if (ok) showHelpModal();
+    });
+    document.getElementById('btn-cloud-top').addEventListener('click', async () => {
+      if (!CloudSync.isConfigured()) { showToast('⚠️ Hãy kết nối Supabase trước!'); return; }
+      openModal('🏆 Bảng Xếp Hạng Đại Việt', '<p class="text-xs text-stone-300">Đang tải bảng xếp hạng từ Supabase...</p>');
+      try {
+        const rows = await CloudSync.fetchLeaderboard();
+        const body = rows.length
+          ? `<div class="space-y-1.5 text-xs">${rows.map((r, i) => `<div class="flex items-center justify-between p-2 rounded-lg bg-stone-900/80 border border-stone-700"><span><strong>#${i+1}</strong> ${String(r.player_name||'Đại Tướng').replace(/</g,'&lt;')}</span><span class="text-amber-300 font-bold">⭐ ${r.total_stars||0} • 🌊 Đợt ${r.best_wave||0}</span></div>`).join('')}</div>`
+          : '<p class="text-xs text-stone-400">Chưa có dữ liệu xếp hạng. Hãy bấm "☁️ Lưu Lên Mây" để ghi danh đầu tiên!</p>';
+        openModal('🏆 Bảng Xếp Hạng Đại Việt', body);
+      } catch (e) {
+        openModal('🏆 Bảng Xếp Hạng Đại Việt', `<p class="text-xs text-red-300">Không tải được bảng xếp hạng: ${e.message}</p>`);
+      }
+    });
   }
 
   function triggerVictory() {
