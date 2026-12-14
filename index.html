@@ -46,10 +46,15 @@
     .font-display { font-family: 'Merriweather', Georgia, serif; }
     .text-outline { text-shadow: 0 2px 3px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.8); }
     .hud-card {
-      background: rgba(18, 15, 11, 0.88);
-      border: 1.5px solid rgba(217, 168, 78, 0.55);
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 232, 165, 0.14);
-      backdrop-filter: blur(8px);
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.92) 0%, rgba(14, 11, 8, 0.95) 100%);
+      border: 1px solid rgba(234, 179, 8, 0.44);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(254, 240, 138, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    #troop-bar {
+      mask-image: linear-gradient(90deg, #000 0%, #000 94%, rgba(0,0,0,0.45) 100%);
+      -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, rgba(0,0,0,0.45) 100%);
     }
     .btn-gold {
       background: linear-gradient(180deg, #f5c351 0%, #c6831c 100%);
@@ -1114,39 +1119,122 @@
     ]
   };
 
+  const STAGE_DOCTRINES = {
+    1:  { title: 'Đồng Lầy Chia Ngả', hint: 'Bộ binh & cung thủ thăm dò xen kẽ 2 ngả', laneMode: 'alternating', gapScale: 1.08, mods: { speedMult: 0.96, hpMult: 0.98 },
+          waves: [[['infantry',7]], [['infantry',6],['archer',4]], [['infantry',7],['archer',5]], [['infantry',6],['cavalry',3],['archer',4]], [['infantry',5],['heavy',2],['miniboss',1]], [['infantry',6],['archer',6],['assassin',3]], [['heavy',4],['cavalry',4],['archer',5]], [['heavy',5],['shaman',2],['assassin',4]], [['ram',2],['infantry',8],['cavalry',5]], [['ram',2],['heavy',5],['shaman',2],['boss',1]]] },
+    2:  { title: 'Phục Kích Khe Sâu', hint: 'Thích khách & cung thủ tập kích dồn dập trong sương', laneMode: 'burst', gapScale: 1.02, mods: { speedMult: 1.03, atkMult: 1.04 },
+          waves: [[['archer',4],['infantry',4]], [['assassin',4],['archer',5]], [['archer',6],['assassin',5]], [['cavalry',4],['assassin',5],['archer',4]], [['assassin',6],['shaman',2],['miniboss',1]], [['heavy',4],['assassin',7],['archer',6]], [['cavalry',5],['assassin',6],['shaman',2]], [['ram',1],['assassin',8],['archer',7]], [['heavy',5],['assassin',8],['shaman',3]], [['ram',2],['assassin',8],['shaman',3],['boss',1]]] },
+    3:  { title: 'Thủy Triều Đổ Bộ', hint: 'Thuyền công thành & giáp sĩ tiến công theo đợt sóng', laneMode: 'burst', gapScale: 1.00, mods: { hpMult: 1.04, armorBonus: 0.02 },
+          waves: [[['infantry',8]], [['infantry',6],['heavy',2]], [['heavy',3],['archer',5],['infantry',4]], [['ram',1],['infantry',6],['archer',5]], [['heavy',4],['shaman',2],['miniboss',1]], [['ram',2],['heavy',4],['cavalry',4]], [['infantry',8],['shaman',3],['heavy',4]], [['ram',2],['heavy',6],['archer',6]], [['ram',3],['heavy',6],['shaman',3]], [['ram',3],['heavy',7],['shaman',3],['boss',1]]] },
+    4:  { title: 'Công Thành Đá Vôi', hint: 'Công thành xa & giáp sĩ bọc thép có pháp sư hồi máu', laneMode: 'steady', gapScale: 0.98, mods: { hpMult: 1.06, armorBonus: 0.03, speedMult: 0.96 },
+          waves: [[['infantry',6],['heavy',2]], [['heavy',3],['archer',4]], [['heavy',4],['shaman',2],['infantry',4]], [['ram',2],['heavy',4]], [['heavy',5],['shaman',2],['miniboss',1]], [['ram',2],['heavy',5],['shaman',3]], [['ram',3],['archer',6],['heavy',4]], [['heavy',7],['shaman',3],['ram',2]], [['ram',4],['heavy',6],['shaman',3]], [['ram',4],['heavy',7],['shaman',4],['boss',1]]] },
+    5:  { title: 'Vượt Sông Ban Đêm', hint: 'Thích khách & kỵ binh vượt sông bất ngờ theo nhịp gắt', laneMode: 'burst', gapScale: 0.96, mods: { speedMult: 1.05, atkMult: 1.05 },
+          waves: [[['infantry',5],['assassin',3]], [['assassin',5],['archer',4]], [['cavalry',5],['archer',4]], [['assassin',6],['cavalry',4],['shaman',1]], [['cavalry',5],['assassin',5],['miniboss',1]], [['heavy',4],['assassin',7],['shaman',2]], [['cavalry',7],['archer',6],['ram',1]], [['assassin',8],['cavalry',6],['shaman',3]], [['ram',2],['cavalry',8],['assassin',7]], [['ram',2],['cavalry',7],['assassin',7],['boss',1]]] },
+    6:  { title: 'Kỵ Binh Thảo Nguyên', hint: 'Thiết kỵ tốc độ cao đánh gọng kìm hai cánh liên tục', laneMode: 'pincer', gapScale: 0.93, mods: { speedMult: 1.12, hpMult: 0.98 },
+          waves: [[['cavalry',4],['infantry',4]], [['cavalry',6],['archer',3]], [['cavalry',7],['assassin',3]], [['cavalry',8],['archer',5]], [['cavalry',7],['shaman',2],['miniboss',1]], [['cavalry',9],['assassin',5]], [['cavalry',10],['heavy',4]], [['cavalry',10],['shaman',3],['assassin',5]], [['cavalry',12],['ram',2],['heavy',5]], [['cavalry',12],['shaman',3],['ram',2],['boss',1]]] },
+    7:  { title: 'Bến Sông Hỗn Chiến', hint: 'Bộ binh & cung thủ đông đảo dồn áp lực cánh trên trước', laneMode: 'top_heavy', gapScale: 0.92, mods: { atkMult: 1.06 },
+          waves: [[['infantry',9]], [['infantry',7],['archer',6]], [['archer',7],['cavalry',4],['infantry',5]], [['heavy',4],['archer',7],['shaman',2]], [['infantry',8],['archer',6],['miniboss',1]], [['heavy',5],['shaman',3],['archer',7]], [['ram',2],['infantry',9],['cavalry',5]], [['archer',9],['heavy',6],['shaman',3]], [['ram',3],['archer',8],['cavalry',7]], [['ram',3],['archer',8],['shaman',4],['boss',1]]] },
+    8:  { title: 'Phục Kích Đầm Sâu', hint: 'Bộ ba thích khách, pháp sư & giáp sĩ tàng hình áp sát', laneMode: 'alternating', gapScale: 0.91, mods: { speedMult: 1.04, hpMult: 1.05 },
+          waves: [[['infantry',5],['assassin',4]], [['assassin',5],['shaman',2],['archer',3]], [['heavy',3],['assassin',5],['shaman',2]], [['assassin',7],['cavalry',4],['shaman',2]], [['heavy',4],['assassin',5],['miniboss',1]], [['shaman',4],['assassin',7],['heavy',4]], [['ram',2],['assassin',7],['shaman',3]], [['heavy',6],['assassin',8],['shaman',3]], [['ram',3],['assassin',8],['heavy',6]], [['ram',2],['assassin',8],['shaman',4],['boss',1]]] },
+    9:  { title: 'Hỏa Tốc Đột Kích', hint: 'Quân tiên phong cơ động đột kích từng chập cực nhanh', laneMode: 'burst', gapScale: 0.89, mods: { speedMult: 1.14, atkMult: 1.06 },
+          waves: [[['cavalry',5],['infantry',4]], [['assassin',6],['cavalry',4]], [['cavalry',7],['archer',5]], [['assassin',7],['cavalry',6]], [['cavalry',7],['assassin',5],['miniboss',1]], [['cavalry',8],['shaman',3],['assassin',6]], [['ram',2],['cavalry',9],['archer',6]], [['cavalry',10],['assassin',8],['shaman',3]], [['ram',2],['cavalry',11],['assassin',8]], [['ram',2],['cavalry',10],['assassin',8],['boss',1]]] },
+    10: { title: 'Hộ Tống Lương Thảo', hint: 'Đoàn công thành & giáp sĩ đi thành hàng dài có pháp sư bảo kê', laneMode: 'steady', gapScale: 0.88, mods: { hpMult: 1.08, armorBonus: 0.04 },
+          waves: [[['heavy',3],['infantry',6]], [['heavy',4],['shaman',2],['archer',4]], [['ram',1],['heavy',4],['shaman',2]], [['ram',2],['heavy',5],['archer',5]], [['heavy',5],['shaman',3],['miniboss',1]], [['ram',2],['heavy',6],['shaman',3]], [['ram',3],['heavy',6],['cavalry',5]], [['ram',3],['heavy',7],['shaman',4]], [['ram',4],['heavy',7],['shaman',4]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
+    11: { title: 'Đại Thủy Chiến', hint: 'Hạm đội công thành & 2 đợt Phó Tướng ép sân cánh dưới', laneMode: 'bottom_heavy', gapScale: 0.86, mods: { hpMult: 1.08, atkMult: 1.06 },
+          waves: [[['infantry',7],['heavy',3]], [['cavalry',5],['archer',6]], [['ram',2],['heavy',4],['archer',5]], [['assassin',6],['heavy',5],['shaman',2]], [['ram',2],['heavy',5],['miniboss',1]], [['cavalry',8],['shaman',3],['assassin',6]], [['ram',3],['heavy',6],['archer',7]], [['ram',2],['shaman',4],['miniboss',1],['cavalry',6]], [['ram',4],['heavy',7],['shaman',4]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
+    12: { title: 'Hẻm Núi Tử Thần', hint: 'Kỵ binh tiên phong mở đường cho giáp sĩ & Phó Tướng', laneMode: 'rush', gapScale: 0.85, mods: { speedMult: 1.07, armorBonus: 0.03 },
+          waves: [[['cavalry',5],['archer',4]], [['heavy',4],['cavalry',5]], [['cavalry',7],['assassin',5]], [['heavy',5],['miniboss',1],['shaman',2]], [['cavalry',8],['heavy',5],['archer',6]], [['ram',2],['cavalry',8],['shaman',3]], [['heavy',7],['miniboss',1],['assassin',6]], [['ram',3],['cavalry',9],['shaman',3]], [['ram',3],['heavy',8],['cavalry',8]], [['ram',3],['heavy',8],['miniboss',1],['boss',1]]] },
+    13: { title: 'Bùn Lầy Vây Hãm', hint: 'Biển bộ binh & giáp sĩ máu dày tiến chậm nhưng cực lì đòn', laneMode: 'steady', gapScale: 0.84, mods: { hpMult: 1.12, speedMult: 0.94, armorBonus: 0.04 },
+          waves: [[['infantry',11]], [['infantry',9],['heavy',4]], [['heavy',6],['shaman',3],['infantry',6]], [['infantry',12],['heavy',5],['shaman',3]], [['heavy',6],['shaman',3],['miniboss',1]], [['ram',2],['heavy',7],['infantry',10]], [['heavy',8],['shaman',4],['archer',7]], [['ram',3],['heavy',8],['shaman',4]], [['ram',4],['heavy',9],['infantry',10]], [['ram',4],['heavy',10],['shaman',4],['boss',1]]] },
+    14: { title: 'Phản Công Tổng Lực', hint: 'Cung thủ yểm trợ công thành xa & pháp sư đẩy cánh trên', laneMode: 'top_heavy', gapScale: 0.83, mods: { atkMult: 1.10, armorBonus: 0.04 },
+          waves: [[['archer',6],['infantry',6]], [['archer',7],['heavy',4]], [['ram',2],['archer',7],['shaman',2]], [['cavalry',6],['archer',8],['shaman',3]], [['ram',2],['archer',7],['miniboss',1]], [['heavy',6],['archer',9],['shaman',3]], [['ram',3],['archer',9],['cavalry',6]], [['ram',3],['heavy',7],['shaman',4]], [['ram',4],['archer',10],['heavy',7]], [['ram',4],['archer',10],['shaman',4],['boss',1]]] },
+    15: { title: 'Bát Kỳ Xung Phong', hint: 'Quân tinh nhuệ tấn công tổng lực cả 3 ngả với 2 lần Phó Tướng', laneMode: 'pincer', gapScale: 0.81, mods: { speedMult: 1.06, atkMult: 1.08, hpMult: 1.06 },
+          waves: [[['infantry',7],['cavalry',4]], [['cavalry',6],['archer',6]], [['heavy',5],['assassin',6],['shaman',2]], [['ram',2],['cavalry',7],['archer',6]], [['heavy',6],['cavalry',6],['miniboss',1]], [['ram',2],['assassin',8],['shaman',3]], [['cavalry',9],['heavy',7],['archer',7]], [['ram',3],['shaman',4],['assassin',8]], [['ram',3],['heavy',8],['miniboss',1],['cavalry',8]], [['ram',4],['heavy',8],['shaman',4],['boss',1]]] },
+    16: { title: 'Thủy Binh Xiêm La', hint: 'Quân đổ bộ đường sông đánh úp chớp nhoáng với thích khách', laneMode: 'burst', gapScale: 0.80, mods: { speedMult: 1.12, atkMult: 1.08 },
+          waves: [[['infantry',8],['assassin',4]], [['cavalry',6],['assassin',5]], [['archer',7],['assassin',7]], [['cavalry',8],['shaman',3],['assassin',6]], [['cavalry',7],['assassin',7],['miniboss',1]], [['ram',2],['cavalry',8],['assassin',8]], [['heavy',6],['cavalry',9],['shaman',3]], [['assassin',10],['cavalry',9],['shaman',4]], [['ram',3],['cavalry',10],['assassin',9]], [['ram',3],['cavalry',10],['assassin',9],['boss',1]]] },
+    17: { title: 'Pháo Đài Cố Thủ', hint: 'Đội hình phá thành nặng ký: nhiều Công Thành Xa & Giáp Sĩ', laneMode: 'steady', gapScale: 0.79, mods: { hpMult: 1.10, armorBonus: 0.05 },
+          waves: [[['heavy',4],['archer',5]], [['ram',1],['heavy',5],['archer',5]], [['ram',2],['heavy',5],['shaman',3]], [['heavy',7],['archer',7],['shaman',3]], [['ram',2],['heavy',6],['miniboss',1]], [['ram',3],['heavy',7],['shaman',3]], [['ram',3],['heavy',8],['cavalry',6]], [['ram',4],['heavy',8],['shaman',4]], [['ram',5],['heavy',8],['shaman',4]], [['ram',5],['heavy',9],['shaman',4],['boss',1]]] },
+    18: { title: 'Vây Quét Liên Hoàn', hint: 'Pháp sư hồi máu liên tục đi kèm thích khách & kỵ binh 2 cánh', laneMode: 'pincer', gapScale: 0.78, mods: { speedMult: 1.08, hpMult: 1.08 },
+          waves: [[['cavalry',5],['shaman',2],['infantry',5]], [['assassin',6],['shaman',3],['archer',5]], [['cavalry',7],['shaman',3],['heavy',4]], [['assassin',8],['shaman',3],['cavalry',6]], [['heavy',5],['shaman',4],['miniboss',1]], [['cavalry',9],['assassin',7],['shaman',4]], [['ram',2],['shaman',4],['heavy',7]], [['cavalry',10],['assassin',9],['shaman',4]], [['ram',3],['cavalry',10],['shaman',5]], [['ram',3],['cavalry',9],['shaman',5],['boss',1]]] },
+    19: { title: 'Đột Kích Đêm Khuya', hint: 'Đợt tập kích đêm dày đặc Thích Khách tàng hình & Cung Thủ', laneMode: 'burst', gapScale: 0.76, mods: { speedMult: 1.11, atkMult: 1.12 },
+          waves: [[['assassin',6],['archer',5]], [['assassin',7],['cavalry',5]], [['archer',8],['assassin',8]], [['assassin',9],['shaman',3],['archer',7]], [['assassin',9],['cavalry',6],['miniboss',1]], [['heavy',5],['assassin',10],['shaman',3]], [['cavalry',9],['assassin',10],['archer',8]], [['ram',2],['assassin',11],['shaman',4]], [['ram',3],['assassin',12],['cavalry',9]], [['ram',3],['assassin',12],['shaman',4],['boss',1]]] },
+    20: { title: 'Biển Lửa Tam Đạo', hint: 'Tổng tiến công 3 ngả không ngừng nghỉ, Phó Tướng ra trận từ đợt 4', laneMode: 'alternating', gapScale: 0.75, mods: { speedMult: 1.08, hpMult: 1.10, atkMult: 1.10 },
+          waves: [[['cavalry',6],['infantry',8]], [['heavy',5],['archer',7],['cavalry',5]], [['ram',2],['cavalry',7],['assassin',7]], [['heavy',6],['shaman',3],['miniboss',1]], [['ram',2],['cavalry',9],['shaman',4]], [['assassin',10],['heavy',7],['cavalry',8]], [['ram',3],['miniboss',1],['cavalry',9],['shaman',4]], [['ram',3],['heavy',9],['assassin',9]], [['ram',4],['miniboss',1],['cavalry',11],['shaman',4]], [['ram',4],['heavy',9],['shaman',5],['boss',1]]] },
+    21: { title: 'Thiết Giáp Biên Ải', hint: 'Quân thiết giáp giáp dày bất thường, cần xuyên giáp & hỏa lực mạnh', laneMode: 'steady', gapScale: 0.74, mods: { hpMult: 1.14, armorBonus: 0.07, speedMult: 0.97 },
+          waves: [[['heavy',6],['archer',5]], [['ram',2],['heavy',6]], [['heavy',7],['shaman',3],['archer',6]], [['ram',2],['heavy',8],['shaman',3]], [['heavy',7],['ram',2],['miniboss',1]], [['ram',3],['heavy',9],['shaman',4]], [['ram',4],['heavy',9],['cavalry',6]], [['ram',4],['heavy',10],['miniboss',1]], [['ram',5],['heavy',10],['shaman',5]], [['ram',5],['heavy',11],['shaman',5],['boss',1]]] },
+    22: { title: 'Bão Tuyết Mưa Phùn', hint: 'Đội hình bền bỉ máu cực cao kết hợp nhiều Pháp Sư hồi phục', laneMode: 'steady', gapScale: 0.73, mods: { hpMult: 1.16, atkMult: 1.10 },
+          waves: [[['heavy',5],['shaman',2],['infantry',7]], [['cavalry',7],['shaman',3],['archer',6]], [['heavy',7],['shaman',4],['assassin',6]], [['ram',2],['heavy',7],['shaman',4]], [['heavy',7],['shaman',4],['miniboss',1]], [['ram',3],['cavalry',9],['shaman',5]], [['heavy',9],['shaman',5],['miniboss',1]], [['ram',4],['heavy',9],['shaman',5]], [['ram',4],['cavalry',11],['shaman',5]], [['ram',4],['heavy',10],['shaman',6],['boss',1]]] },
+    23: { title: 'Thiết Kỵ Nguyên Mông', hint: 'Cơn lốc thiết kỵ tốc độ cực đại xé toạc cả 2 cánh', laneMode: 'pincer', gapScale: 0.71, mods: { speedMult: 1.18, atkMult: 1.12 },
+          waves: [[['cavalry',7],['assassin',4]], [['cavalry',9],['archer',6]], [['cavalry',10],['assassin',7]], [['cavalry',10],['miniboss',1],['shaman',3]], [['cavalry',12],['assassin',8]], [['ram',2],['cavalry',12],['shaman',4]], [['cavalry',13],['miniboss',1],['assassin',9]], [['ram',3],['cavalry',14],['shaman',4]], [['ram',3],['cavalry',15],['miniboss',1]], [['ram',3],['cavalry',16],['shaman',5],['boss',1]]] },
+    24: { title: 'Hải Đảo Đổ Bộ', hint: 'Hỏa lực tầm xa & công thành dữ dội từ bờ biển', laneMode: 'rush', gapScale: 0.70, mods: { atkMult: 1.15, hpMult: 1.12 },
+          waves: [[['archer',8],['heavy',5]], [['ram',2],['archer',8],['cavalry',6]], [['assassin',9],['shaman',4],['heavy',6]], [['ram',3],['archer',9],['miniboss',1]], [['cavalry',10],['shaman',4],['heavy',7]], [['ram',3],['assassin',10],['archer',10]], [['ram',4],['miniboss',1],['heavy',8],['shaman',4]], [['ram',4],['cavalry',11],['archer',11]], [['ram',5],['miniboss',1],['heavy',9],['shaman',5]], [['ram',5],['heavy',10],['shaman',5],['boss',1]]] },
+    25: { title: 'Tổng Tiến Công Cuối Cùng', hint: 'Đại quân tinh nhuệ nhất: 3 đợt Phó Tướng, Đại Tướng xuất hiện từ đợt 9 & 10!', laneMode: 'pincer', gapScale: 0.68, mods: { speedMult: 1.12, hpMult: 1.18, atkMult: 1.16, armorBonus: 0.05 },
+          waves: [[['heavy',6],['cavalry',7],['archer',6]], [['ram',2],['cavalry',9],['assassin',8]], [['heavy',7],['shaman',4],['miniboss',1]], [['ram',3],['cavalry',10],['assassin',9]], [['ram',3],['heavy',8],['shaman',5],['miniboss',1]], [['ram',3],['cavalry',12],['assassin',10],['shaman',4]], [['ram',4],['heavy',9],['miniboss',1],['cavalry',10]], [['ram',4],['heavy',10],['shaman',5],['miniboss',1]], [['ram',4],['cavalry',12],['shaman',5],['boss',1]], [['ram',5],['heavy',10],['shaman',6],['boss',2]]] }
+  };
+
+  function getStageDoctrine(num = currentMap().num) {
+    return STAGE_DOCTRINES[num] || STAGE_DOCTRINES[1];
+  }
+
+  function getBaseGap(type) {
+    if (type === 'boss') return 1.85;
+    if (type === 'miniboss') return 1.45;
+    if (type === 'ram') return 1.45;
+    if (type === 'heavy') return 0.85;
+    if (type === 'shaman') return 0.85;
+    if (type === 'cavalry') return 0.68;
+    if (type === 'assassin') return 0.62;
+    return 0.82;
+  }
+
   function getWavePlan(wave) {
+    const map = currentMap();
+    const doc = getStageDoctrine(map.num);
+    const num = map.num;
+    const stageScale = +(1 + (num - 1) * 0.072 + Math.pow((num - 1) / 24, 1.6) * 0.25).toFixed(3);
     if (state.mode === 'boss_rush') {
-      const stageScale = 1 + (currentMap().num - 1) * 0.06;
       const waveScale = (1 + (wave - 1) * 0.28) * stageScale;
       const list = [{ type: 'heavy', gap: 0.7 }, { type: 'cavalry', gap: 0.7 }, { type: wave % 2 === 0 ? 'boss' : 'miniboss', gap: 1.5 }, { type: 'shaman', gap: 0.9 }];
-      return { list, waveScale };
+      return { list, waveScale, doctrine: doc };
     }
-    const stageScale = 1 + (currentMap().num - 1) * 0.07;
     const mult = (state.difficulty === 'legend' ? 1.55 : (state.difficulty === 'hard' ? 1.28 : 1.0)) * stageScale;
     const waveScale = (1 + (wave - 1) * 0.25) * mult;
     const list = [];
-    const push = (type, count, gap) => { for (let i = 0; i < count; i++) list.push({ type, gap }); };
-    if (wave === 1) { push('infantry', 7, 1.0); }
-    else if (wave === 2) { push('infantry', 6, 0.9); push('archer', 4, 0.9); }
-    else if (wave === 3) { push('infantry', 6, 0.85); push('cavalry', 4, 0.9); push('archer', 3, 0.8); }
-    else if (wave === 4) { push('heavy', 4, 1.0); push('assassin', 4, 0.75); push('archer', 5, 0.75); }
-    else if (wave === 5) { push('infantry', 5, 0.7); push('cavalry', 5, 0.75); push('miniboss', 1, 1.5); push('shaman', 2, 1.0); }
-    else if (wave === 6) { push('heavy', 5, 0.85); push('shaman', 3, 0.9); push('assassin', 6, 0.65); }
-    else if (wave === 7) { push('ram', 2, 1.8); push('cavalry', 6, 0.7); push('archer', 7, 0.65); }
-    else if (wave === 8) { push('heavy', 7, 0.75); push('shaman', 3, 0.85); push('assassin', 7, 0.6); }
-    else if (wave === 9) { push('ram', 3, 1.5); push('cavalry', 8, 0.65); push('heavy', 6, 0.7); }
-    else { push('ram', 3, 1.4); push('heavy', 7, 0.65); push('shaman', 3, 0.8); push('boss', 1, 2.0); push('cavalry', 6, 0.6); }
-    return { list, waveScale };
+    const laneCount = Math.max(1, map.paths.length);
+    const waveDef = doc.waves[Math.min(doc.waves.length - 1, Math.max(0, wave - 1))];
+    let idx = 0;
+    waveDef.forEach(([type, count]) => {
+      for (let i = 0; i < count; i++) {
+        let gap = getBaseGap(type) * doc.gapScale;
+        if (doc.laneMode === 'burst') {
+          gap *= (idx % 4 === 3) ? 1.75 : 0.62;
+        } else if (doc.laneMode === 'rush') {
+          gap *= 0.86;
+        }
+        let laneIdx = null;
+        if (laneCount > 1) {
+          if (doc.laneMode === 'alternating') laneIdx = idx % laneCount;
+          else if (doc.laneMode === 'top_heavy') laneIdx = (idx % 3 === 2) ? (laneCount - 1) : 0;
+          else if (doc.laneMode === 'bottom_heavy') laneIdx = (idx % 3 === 2) ? 0 : (laneCount - 1);
+          else if (doc.laneMode === 'pincer') laneIdx = (i % 2 === 0) ? 0 : (laneCount - 1);
+          else laneIdx = idx % laneCount;
+        }
+        list.push({ type, gap: +Math.max(0.28, gap).toFixed(2), laneIdx, mods: doc.mods });
+        idx++;
+      }
+    });
+    return { list, waveScale, doctrine: doc };
   }
 
   function getWavePreviewText(wave) {
-    if (wave >= 10) return 'Sắp tới Đợt 10: ☠️ Đại Tướng Chủ Soái + Công Thành Xa!';
+    const doc = getStageDoctrine();
+    if (wave >= 10) return `Sắp tới Đợt 10 (${doc.title}): ☠️ Đại Tướng Chủ Soái!`;
     const next = wave + 1;
     const plan = getWavePlan(next);
     const counts = {};
     plan.list.forEach(item => { counts[item.type] = (counts[item.type] || 0) + 1; });
     const names = Object.entries(counts).map(([k, n]) => `${n} ${GAME_DATA.ENEMIES[k].name}`).slice(0, 3).join(', ');
-    return `Đợt ${next}: ${names}`;
+    return `Đợt ${next} • ${doc.title}: ${names}`;
   }
 
   /* =========================================================
@@ -1752,13 +1840,19 @@
   /* =========================================================
      7. GAME UPDATE LOOP
      ========================================================= */
-  function spawnEnemy(typeKey) {
+  function spawnEnemy(typeKey, spawnMeta = {}) {
     const base = GAME_DATA.ENEMIES[typeKey];
     const paths = currentMap().paths;
-    const lane = paths[Math.floor(Math.random() * paths.length)];
+    const chosenIdx = (typeof spawnMeta.laneIdx === 'number' && spawnMeta.laneIdx >= 0 && spawnMeta.laneIdx < paths.length)
+      ? spawnMeta.laneIdx
+      : Math.floor(Math.random() * paths.length);
+    const lane = paths[chosenIdx];
     const p0 = lane[0];
-    const hp = Math.round(base.hp * state.waveScale);
-    const atk = Math.round(base.atk * (1 + (state.wave - 1) * 0.12));
+    const mods = spawnMeta.mods || getStageDoctrine().mods || {};
+    const hp = Math.round(base.hp * state.waveScale * (mods.hpMult || 1));
+    const atk = Math.round(base.atk * (1 + (state.wave - 1) * 0.12) * (mods.atkMult || 1));
+    const speed = Math.round(base.speed * (mods.speedMult || 1));
+    const armor = Math.min(0.75, +(base.armor + (mods.armorBonus || 0)).toFixed(2));
     if (base.isBoss) {
       const bw = document.getElementById('boss-warn-banner');
       if (bw) {
@@ -1770,7 +1864,7 @@
       state.shakeTimer = 0.35;
     }
     state.enemies.push({
-      id: 'en_' + Date.now() + '_' + Math.random(), key: typeKey, ...base, hp, maxHp: hp, atk,
+      id: 'en_' + Date.now() + '_' + Math.random(), key: typeKey, ...base, hp, maxHp: hp, atk, speed, armor,
       lane, x: p0.x, y: p0.y + (Math.random() - 0.5) * 18, wpIdx: 1,
       atkTimer: 0, slowTimer: 0, slowFactor: 0, stunTimer: 0, burnTimer: 0, healTimer: 0, bossSkillTimer: 6,
       facing: 1, animTime: Math.random() * 5, revealed: !base.stealth
@@ -1888,7 +1982,7 @@
     if (state.waveActive) {
       if (state.spawnQueue.length > 0) {
         state.spawnTimer -= dt;
-        if (state.spawnTimer <= 0) { const next = state.spawnQueue.shift(); spawnEnemy(next.type); state.spawnTimer = next.gap; }
+        if (state.spawnTimer <= 0) { const next = state.spawnQueue.shift(); spawnEnemy(next.type, next); state.spawnTimer = next.gap; }
       } else if (state.enemies.length === 0) {
         state.waveActive = false;
         if (state.mode === 'endless') saveData.bestEndlessWave = Math.max(saveData.bestEndlessWave || 0, state.wave);
@@ -2359,11 +2453,23 @@
       }
     }
 
-    // Rocks
+    // Sculpted Mossy Boulders
     if (map.features.rocks) {
       map.features.rocks.forEach(rk => {
-        ctx.fillStyle = '#57534e'; ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(rk.x - 32, rk.y + 18); ctx.lineTo(rk.x - 14, rk.y - 24); ctx.lineTo(rk.x + 16, rk.y - 18); ctx.lineTo(rk.x + 34, rk.y + 18); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.save();
+        ctx.fillStyle = 'rgba(0,0,0,0.34)';
+        ctx.beginPath(); ctx.ellipse(rk.x + 4, rk.y + 18, 34, 11, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#44403c'; ctx.strokeStyle = '#1c1917'; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(rk.x - 30, rk.y + 15); ctx.quadraticCurveTo(rk.x - 24, rk.y - 18, rk.x - 6, rk.y - 24);
+        ctx.quadraticCurveTo(rk.x + 18, rk.y - 22, rk.x + 32, rk.y + 14); ctx.quadraticCurveTo(rk.x, rk.y + 21, rk.x - 30, rk.y + 15);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+        // Sunlit top-left facet + moss cap
+        ctx.fillStyle = '#78716c';
+        ctx.beginPath(); ctx.moveTo(rk.x - 24, rk.y + 6); ctx.quadraticCurveTo(rk.x - 16, rk.y - 16, rk.x - 4, rk.y - 21);
+        ctx.lineTo(rk.x + 10, rk.y - 12); ctx.lineTo(rk.x - 4, rk.y + 4); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = 'rgba(77, 124, 15, 0.72)';
+        ctx.beginPath(); ctx.ellipse(rk.x - 4, rk.y - 16, 13, 5, -0.15, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       });
     }
 
@@ -2391,18 +2497,52 @@
       ctx.restore();
     }
 
-    // Multi-lane or single-lane paths with stone borders
+    // Smooth Organic Rounded Battlefield Trails
+    const traceSmoothPath = (pts, offsetY = 0, radius = 44) => {
+      ctx.beginPath();
+      if (pts.length < 2) return;
+      ctx.moveTo(pts[0].x, pts[0].y + offsetY);
+      for (let i = 1; i < pts.length - 1; i++) {
+        const p0 = pts[i - 1], p1 = pts[i], p2 = pts[i + 1];
+        const dx1 = p1.x - p0.x, dy1 = p1.y - p0.y;
+        const dx2 = p2.x - p1.x, dy2 = p2.y - p1.y;
+        const l1 = Math.hypot(dx1, dy1) || 1, l2 = Math.hypot(dx2, dy2) || 1;
+        const r = Math.min(radius, l1 * 0.42, l2 * 0.42);
+        const ax = p1.x - (dx1 / l1) * r, ay = p1.y + offsetY - (dy1 / l1) * r;
+        const bx = p1.x + (dx2 / l2) * r, by = p1.y + offsetY + (dy2 / l2) * r;
+        ctx.lineTo(ax, ay);
+        ctx.quadraticCurveTo(p1.x, p1.y + offsetY, bx, by);
+      }
+      const last = pts[pts.length - 1];
+      ctx.lineTo(last.x, last.y + offsetY);
+    };
+
     ctx.save(); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     map.paths.forEach(lane => {
-      ctx.strokeStyle = 'rgba(0,0,0,0.28)'; ctx.lineWidth = 58;
-      ctx.beginPath(); lane.forEach((p, i) => i ? ctx.lineTo(p.x, p.y + 3) : ctx.moveTo(p.x, p.y + 3)); ctx.stroke();
-      ctx.strokeStyle = map.roadOuter; ctx.lineWidth = 52;
-      ctx.beginPath(); lane.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-      ctx.strokeStyle = map.roadInner; ctx.lineWidth = 42;
-      ctx.beginPath(); lane.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-      ctx.strokeStyle = 'rgba(72, 48, 24, 0.35)'; ctx.lineWidth = 2; ctx.setLineDash([8, 12]);
-      ctx.beginPath(); lane.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
-      ctx.setLineDash([]);
+      // 1. Soft recessed ground shadow
+      ctx.strokeStyle = 'rgba(12, 9, 5, 0.36)'; ctx.lineWidth = 58;
+      traceSmoothPath(lane, 4); ctx.stroke();
+      // 2. Outer stone/earth berm
+      ctx.strokeStyle = map.roadOuter; ctx.lineWidth = 48;
+      traceSmoothPath(lane, 0); ctx.stroke();
+      // 3. Main warm earthen trail
+      ctx.strokeStyle = map.roadInner; ctx.lineWidth = 38;
+      traceSmoothPath(lane, 0); ctx.stroke();
+      // 4. Subtle sunlit worn center & organic pebble flecks
+      ctx.strokeStyle = 'rgba(255, 240, 200, 0.14)'; ctx.lineWidth = 16;
+      traceSmoothPath(lane, -1); ctx.stroke();
+      ctx.fillStyle = 'rgba(62, 42, 22, 0.32)';
+      for (let i = 0; i < lane.length - 1; i++) {
+        const a = lane[i], b = lane[i + 1];
+        const segLen = Math.hypot(b.x - a.x, b.y - a.y);
+        const steps = Math.max(2, Math.floor(segLen / 52));
+        for (let s = 1; s < steps; s++) {
+          const t = s / steps;
+          const px = a.x + (b.x - a.x) * t + Math.sin(i * 7 + s * 3.1) * 9;
+          const py = a.y + (b.y - a.y) * t + Math.cos(i * 5 + s * 2.7) * 7;
+          ctx.beginPath(); ctx.ellipse(px, py, 3.2, 2.1, s * 0.7, 0, Math.PI * 2); ctx.fill();
+        }
+      }
     });
     ctx.restore();
 
@@ -2500,23 +2640,45 @@
       }
     });
 
-    // Citadel Level & Auto-Defense Badge
-    ctx.fillStyle = 'rgba(18, 14, 10, 0.88)'; ctx.strokeStyle = '#d4af37'; ctx.lineWidth = 1.6;
-    ctx.beginPath(); ctx.roundRect(cx - 26, cy + 54, 92, 20, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#fde047'; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center';
-    ctx.fillText(`🏰 Thành C${tier.level} • ${tier.cannons} Pháo`, cx + 20, cy + 67);
+    // Citadel Level & Auto-Defense Badge (dynamically sized & clamped)
+    const badgeTxt = `🏰 Thành C${tier.level} • ${tier.cannons} Pháo`;
+    ctx.font = 'bold 10px Inter';
+    const bw = Math.max(106, Math.ceil(ctx.measureText(badgeTxt).width + 18));
+    const bx = Math.min(WORLD_W - bw - 8, Math.max(8, cx + 10 - bw / 2));
+    ctx.fillStyle = 'rgba(16, 12, 8, 0.92)'; ctx.strokeStyle = '#e5b85c'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.roundRect(bx, cy + 54, bw, 21, 8); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
+    ctx.fillText(badgeTxt, bx + bw / 2, cy + 68);
     ctx.restore();
   }
 
   function drawBambooTree(x, y) {
     ctx.save();
-    const sway = Math.sin(state.time * 2.2 + x * 0.05) * 3.5;
-    ctx.fillStyle = 'rgba(0,0,0,0.26)'; ctx.beginPath(); ctx.ellipse(x + 8, y + 6, 22, 9, 0, 0, Math.PI * 2); ctx.fill();
+    const sway = Math.sin(state.time * 1.9 + x * 0.05) * 2.8;
+    // Soft ambient ground shadow
+    ctx.fillStyle = 'rgba(8, 16, 6, 0.28)';
+    ctx.beginPath(); ctx.ellipse(x + 6, y + 6, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+    // Bamboo stalks with warm olive-green culms
     for (let i = -1; i <= 1; i++) {
-      const bx = x + i * 10, by = y + Math.abs(i) * 4;
-      ctx.strokeStyle = '#24521e'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + i * 5 + sway * 0.5, by - 28, bx + i * 8 + sway, by - 54); ctx.stroke();
-      ctx.fillStyle = '#5ab041'; ctx.strokeStyle = '#1b3d15'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(bx + i * 8 + sway, by - 54, 15, 7, 0.25, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      const bx = x + i * 7, by = y + Math.abs(i) * 3;
+      const tx = bx + i * 5 + sway, ty = by - (42 - Math.abs(i) * 5);
+      ctx.strokeStyle = '#2d5a27'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + i * 3 + sway * 0.5, by - 22, tx, ty); ctx.stroke();
+      ctx.strokeStyle = '#65a30d'; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(bx - 0.5, by - 14); ctx.lineTo(bx + 1.5, by - 14);
+      ctx.moveTo(bx + i * 1.5, by - 28); ctx.lineTo(bx + i * 1.5 + 2, by - 28); ctx.stroke();
     }
+    // Layered 3-tone leafy canopy
+    const puffs = [
+      { dx: -10 + sway * 0.7, dy: -36, rx: 14, ry: 9, c: '#1e4620' },
+      { dx: 10 + sway * 0.8, dy: -34, rx: 13, ry: 9, c: '#235326' },
+      { dx: 0 + sway, dy: -44, rx: 16, ry: 11, c: '#2f6e33' },
+      { dx: -4 + sway, dy: -47, rx: 10, ry: 7, c: '#5cb24b' }
+    ];
+    puffs.forEach(p => {
+      ctx.fillStyle = p.c;
+      ctx.beginPath(); ctx.ellipse(x + p.dx, y + p.dy, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill();
+    });
     ctx.restore();
   }
 
@@ -2541,14 +2703,26 @@
   }
 
   function drawTowerPads(map) {
+    const pulse = 0.75 + Math.sin(state.time * 3.2) * 0.25;
     map.pads.forEach(p => {
       if (state.towers.some(t => t.padId === p.id)) return;
       const sel = state.selectedPadId === p.id;
       ctx.save();
-      ctx.fillStyle = sel ? 'rgba(250, 204, 21, 0.45)' : 'rgba(30, 24, 16, 0.82)';
-      ctx.strokeStyle = sel ? '#fef08a' : '#d4af37'; ctx.lineWidth = sel ? 3 : 2;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 28, 17, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 17px Inter'; ctx.textAlign = 'center'; ctx.fillText('+', p.x, p.y + 6);
+      // Ambient ground shadow
+      ctx.fillStyle = 'rgba(0,0,0,0.38)';
+      ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 30, 18, 0, 0, Math.PI * 2); ctx.fill();
+      // Beveled carved stone plinth
+      ctx.fillStyle = sel ? 'rgba(120, 82, 22, 0.92)' : 'rgba(42, 34, 26, 0.9)';
+      ctx.strokeStyle = sel ? '#fde047' : 'rgba(212, 175, 55, 0.78)'; ctx.lineWidth = sel ? 2.6 : 1.8;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 27, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      // Inner bronze rune ring
+      ctx.strokeStyle = sel ? 'rgba(254, 240, 138, 0.85)' : `rgba(245, 196, 81, ${0.32 * pulse})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.ellipse(p.x, p.y, 20, 11.5, 0, 0, Math.PI * 2); ctx.stroke();
+      // Crisp '+' build emblem
+      ctx.fillStyle = sel ? '#ffffff' : `rgba(254, 240, 138, ${0.72 + 0.28 * pulse})`;
+      ctx.font = 'bold 17px Inter'; ctx.textAlign = 'center';
+      ctx.fillText('+', p.x, p.y + 6);
       ctx.restore();
     });
   }
@@ -3058,7 +3232,8 @@
     }).join('');
     document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
     const m = currentMap();
-    document.getElementById('intro-stage-brief').innerHTML = `<strong class="text-amber-300">${m.name} (${m.era}):</strong> ${m.brief} <span class="text-emerald-300">[Nhiệm vụ: ${m.mission}]</span>`;
+    const doc = getStageDoctrine(m.num);
+    document.getElementById('intro-stage-brief').innerHTML = `<strong class="text-amber-300">${m.name} (${m.era}):</strong> ${m.brief} <span class="text-rose-300">[Lối đánh địch: ${doc.title} — ${doc.hint}]</span> <span class="text-emerald-300">[Nhiệm vụ: ${m.mission}]</span>`;
     document.getElementById('intro-heroes-label').textContent = saveData.activeHeroes.map(id => HEROES_LIST.find(h => h.id === id)?.name).join(' & ');
     document.getElementById('btn-unlock-all').textContent = saveData.freePlayUnlocked ? '🔓 Đã Mở 15 Màn' : '🔓 Mở Khóa Tự Do';
   }
