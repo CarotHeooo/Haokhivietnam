@@ -144,6 +144,12 @@
   </div>
 
   <!-- Toast -->
+  <div id="rotate-tip-banner" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-[45] pointer-events-none w-[92vw] max-w-md">
+    <div class="hud-card pointer-events-auto rounded-2xl px-3.5 py-2 border-amber-400/80 flex items-center justify-between gap-2 text-xs text-amber-100 shadow-xl">
+      <span>📱 <strong>Lời khuyên:</strong> Xoay ngang màn hình để nhìn trọn chiến trường &amp; điều quân dễ hơn!</span>
+      <button id="btn-dismiss-rotate-tip" class="px-2 py-0.5 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold shrink-0">✕</button>
+    </div>
+  </div>
   <div id="toast-box" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-30 hud-card px-4 py-1.5 rounded-full text-xs font-bold text-amber-200 border-amber-400/70 pointer-events-none whitespace-nowrap text-outline"></div>
 
 
@@ -1540,6 +1546,26 @@
     return st;
   }
 
+  function nearestRoadPoint(px, py) {
+    const paths = currentMap().paths || [];
+    let bestD = Infinity, bx = px, by = py, btx = 1, bty = 0;
+    for (const lane of paths) {
+      for (let i = 0; i < lane.length - 1; i++) {
+        const ax = lane[i].x, ay = lane[i].y, cx = lane[i + 1].x, cy = lane[i + 1].y;
+        const dx = cx - ax, dy = cy - ay, len2 = dx * dx + dy * dy;
+        const t = len2 > 0 ? clamp(((px - ax) * dx + (py - ay) * dy) / len2, 0, 1) : 0;
+        const qx = ax + dx * t, qy = ay + dy * t;
+        const d = Math.hypot(px - qx, py - qy);
+        if (d < bestD) {
+          bestD = d; bx = qx; by = qy;
+          const len = Math.hypot(dx, dy) || 1;
+          btx = dx / len; bty = dy / len;
+        }
+      }
+    }
+    return { x: bx, y: by, tx: btx, ty: bty };
+  }
+
   function buildTower(padId, typeKey) {
     const pad = currentMap().pads.find(p => p.id === padId);
     const def = GAME_DATA.TOWERS[typeKey];
@@ -1549,7 +1575,7 @@
     state.towers.push({
       id: 'tw_' + Date.now() + '_' + padId, padId, type: typeKey, tier: 0, spec: null,
       targetMode: 'first', x: pad.x, y: pad.y, cooldown: 0.15,
-      rallyX: pad.x, rallyY: clamp(pad.y + 42, 80, WORLD_H - 90), spent: cost
+      rallyX: nearestRoadPoint(pad.x, pad.y).x, rallyY: nearestRoadPoint(pad.x, pad.y).y, spent: cost
     });
     SFX.play('build');
     spawnParticles(pad.x, pad.y - 12, '#fde047', 16, 85);
@@ -1880,8 +1906,11 @@
           t.cooldown -= dt;
           if (t.cooldown <= 0) {
             t.cooldown = st.respawn;
-            const ang = (alive.length / Math.max(1, st.count)) * Math.PI * 2;
-            const rx = t.rallyX + Math.cos(ang) * 20, ry = t.rallyY + Math.sin(ang) * 14;
+            const rp = nearestRoadPoint(t.rallyX, t.rallyY);
+            const idxOff = (alive.length - (st.count - 1) / 2) * 16;
+            const perpX = -rp.ty * ((alive.length % 2 === 0 ? 1 : -1) * 7), perpY = rp.tx * ((alive.length % 2 === 0 ? 1 : -1) * 7);
+            const rx = clamp(t.rallyX + rp.tx * idxOff + perpX, 40, WORLD_W - 40);
+            const ry = clamp(t.rallyY + rp.ty * idxOff + perpY, 40, WORLD_H - 40);
             state.troops.push({
               id: 'twu_' + Date.now() + '_' + Math.random(), towerId: t.id, key: st.mounted ? 'cavalry' : 'shield',
               x: rx, y: ry, homeX: rx, homeY: ry, hp: st.hp, maxHp: st.hp, atk: st.dmg, range: 32,
@@ -1994,7 +2023,7 @@
     });
 
     for (let i = state.troops.length - 1; i >= 0; i--) {
-      const u = state.troops[i]; u.animTime += dt; if (u.hitFlash > 0) u.hitFlash = Math.max(0, u.hitFlash - dt);
+      const u = state.troops[i]; u.animTime += dt; if (u.hitFlash > 0) u.hitFlash = Math.max(0, u.hitFlash - dt); if (u.swingTimer > 0) u.swingTimer = Math.max(0, u.swingTimer - dt);
       if (u.hp <= 0) { spawnParticles(u.x, u.y - 10, '#fde047', 10, 60); state.troops.splice(i, 1); continue; }
       if (u.atkTimer > 0) u.atkTimer -= dt;
       if (u.reveal) { state.enemies.forEach(en => { if (!en.revealed && dist(en, u) <= 155) en.revealed = true; }); }
@@ -2024,7 +2053,7 @@
             if (u.key === 'elephant') {
               state.enemies.forEach(en => { if (dist(en, target) <= 60) { damageEnemy(en, dmg * 0.75, false, false, 'troops'); if (!en.isBoss) en.x -= 24; } });
               SFX.play('elephant');
-            } const isTh = u.key === 'spearman' || u.key === 'cavalry'; spawnSlash(target.x, target.y, u.facing, isTh ? 28 : 22, isTh ? '#fde047' : '#38bdf8', '#ffffff', isTh); damageEnemy(target, dmg, false); spawnParticles(target.x, target.y - 10, '#fef08a', 5, 65); if (u.knockback && !target.isBoss) target.x -= u.knockback; SFX.play('slash'); }
+            } const isTh = u.key === 'spearman' || u.key === 'cavalry'; u.swingTimer = 0.22; const sx = (u.x + target.x) * 0.5, sy = (u.y + target.y) * 0.5; spawnSlash(sx, sy, u.facing, isTh ? 34 : 29, isTh ? '#fde047' : '#38bdf8', '#ffffff', isTh); state.effects.push({ type: 'ring', x: target.x, y: target.y - 10, r: 4, maxR: 22, color: isTh ? '#fde047' : '#7dd3fc', life: 0.24 }); damageEnemy(target, dmg, false, false, 'troops'); spawnParticles(target.x, target.y - 12, '#fef08a', 9, 95); if (u.knockback && !target.isBoss) target.x -= u.knockback; SFX.play('slash'); }
         }
       } else {
         u.animState = 'walk';
@@ -2040,7 +2069,7 @@
     }
 
     for (let i = state.enemies.length - 1; i >= 0; i--) {
-      const e = state.enemies[i]; e.animTime += dt; if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt);
+      const e = state.enemies[i]; e.animTime += dt; if (e.hitFlash > 0) e.hitFlash = Math.max(0, e.hitFlash - dt); if (e.swingTimer > 0) e.swingTimer = Math.max(0, e.swingTimer - dt);
       if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
       if (e.atkTimer > 0) e.atkTimer -= dt;
       if (e.slowTimer > 0) e.slowTimer -= dt; else e.slowFactor = 0;
@@ -2075,9 +2104,10 @@
         e.revealed = true; e.facing = blocker.x >= e.x ? 1 : -1;
         e.animState = 'attack';
         if (e.atkTimer <= 0) {
-          e.atkTimer = 1.05; blocker.hp -= e.atk; blocker.hitFlash = 0.14;
-          spawnSlash(blocker.x, blocker.y, e.facing, e.isBoss ? 40 : 20, '#ef4444', '#fecaca', false);
-          spawnParticles(blocker.x, blocker.y - 10, '#fca5a5', 4, 50);
+          e.atkTimer = 1.05; e.swingTimer = 0.22; blocker.hp -= e.atk; blocker.hitFlash = 0.16;
+          spawnSlash((e.x + blocker.x) * 0.5, (e.y + blocker.y) * 0.5, e.facing, e.isBoss ? 44 : 28, '#ef4444', '#fecaca', false);
+          if (blocker.key === 'shield') state.effects.push({ type: 'ring', x: blocker.x, y: blocker.y - 12, r: 5, maxR: 20, color: '#38bdf8', life: 0.22 });
+          spawnParticles(blocker.x, blocker.y - 12, blocker.key === 'shield' ? '#93c5fd' : '#fca5a5', 7, 80);
           if (blocker.reflect) damageEnemy(e, e.atk * blocker.reflect, true);
           if (blocker.hp <= 0 && blocker.maxEnergy) { blocker.deadTimer = 10; addFloatText(blocker.x, blocker.y - 25, 'Trọng Thương!', '#ef4444'); }
         }
@@ -2412,17 +2442,9 @@
   }
 
   function drawWeatherAndDayNight(map) {
-    if (map.weather === 'fog' || map.features.fog) {
-      ctx.save(); ctx.fillStyle = 'rgba(226, 232, 240, 0.14)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); ctx.restore();
-    } else if (map.weather === 'fire' || map.features.embers) {
-      ctx.save(); ctx.fillStyle = 'rgba(180, 83, 9, 0.15)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); ctx.restore();
-    }
-    if (state.wave >= 4 && state.wave <= 7) {
-      ctx.save(); ctx.fillStyle = 'rgba(217, 119, 6, 0.12)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); ctx.restore();
-    } else if (state.wave >= 8 || map.weather === 'drizzle') {
+    if (map.weather === 'drizzle') {
       ctx.save();
-      if (state.wave >= 8) { ctx.fillStyle = 'rgba(15, 23, 42, 0.3)'; ctx.fillRect(0, 0, WORLD_W, WORLD_H); }
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.24)'; ctx.lineWidth = 1.2;
+      ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)'; ctx.lineWidth = 1.2;
       for (let i = 0; i < 40; i++) {
         const rx = ((i * 97 + state.time * 240) % WORLD_W), ry = ((i * 61 + state.time * 480) % WORLD_H);
         ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 14); ctx.stroke();
@@ -2574,9 +2596,13 @@
     if (spr && spr.complete && spr.naturalWidth) {
       ctx.save();
       ctx.scale(f, 1);
-      if (u.hitFlash > 0) ctx.filter = 'brightness(1.9)';
+      const sw = u.swingTimer > 0 ? Math.sin((u.swingTimer / 0.22) * Math.PI) : 0;
+      if (sw > 0) { ctx.translate(sw * 7, -sw * 2); ctx.rotate(sw * 0.16); }
       ctx.drawImage(spr, -drawSz / 2 + lunge, -drawSz + 8 - bob, drawSz, drawSz);
-      ctx.filter = 'none';
+      if (u.hitFlash > 0) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
+        ctx.beginPath(); ctx.arc(0, -drawSz * 0.45, drawSz * 0.34, 0, Math.PI * 2); ctx.fill();
+      }
       ctx.restore();
     }
 
@@ -2706,7 +2732,7 @@
       const tw = state.towers.find(t => t.id === state.moveTowerId); state.moveTowerId = null;
       const targetPad = currentMap().pads.find(p => dist(pt, p) <= 38 && !state.towers.some(o => o.padId === p.id));
       if (tw && targetPad && state.gold >= 25) {
-        state.gold -= 25; tw.padId = targetPad.id; tw.x = targetPad.x; tw.y = targetPad.y;
+        const rp = nearestRoadPoint(targetPad.x, targetPad.y); state.gold -= 25; tw.padId = targetPad.id; tw.x = targetPad.x; tw.y = targetPad.y; tw.rallyX = rp.x; tw.rallyY = rp.y; state.troops.filter(u => u.towerId === tw.id).forEach((u, idx) => { const off = (idx - 1) * 16; u.homeX = rp.x + rp.tx * off; u.homeY = rp.y + rp.ty * off; });
         SFX.play('build'); updateHUD(); showToast('🚚 Đã di dời Tháp!');
       } else showToast('Chọn ô trống hợp lệ (cần 25🪙)!');
       return;
@@ -3184,10 +3210,21 @@
   function loop(ts) { const dt = lastTs ? (ts - lastTs) / 1000 : 0; lastTs = ts; update(dt); render(); requestAnimationFrame(loop); }
 
   let autoFullscreenPref = true;
+  let rotateTipDismissed = false;
+  function updateRotateTip() {
+    const el = document.getElementById('rotate-tip-banner');
+    if (!el) return;
+    const isPortraitMobile = window.innerHeight > window.innerWidth && window.innerWidth < 768;
+    if (isPortraitMobile && !rotateTipDismissed) el.classList.remove('hidden');
+    else el.classList.add('hidden');
+  }
+  document.getElementById('btn-dismiss-rotate-tip')?.addEventListener('click', () => { rotateTipDismissed = true; updateRotateTip(); });
+
   function syncViewportSize() {
     const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
     if (vh > 100) document.body.style.height = vh + 'px';
     resizeCanvas();
+    updateRotateTip();
   }
   function enterFullscreenIfSupported() {
     const el = document.documentElement;
@@ -3261,6 +3298,7 @@
     document.getElementById('btn-help-modal').addEventListener('click', showHelpModal);
     document.getElementById('modal-close').addEventListener('click', closeModal);
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
+    updateRotateTip();
   });
   })();
   </script>
