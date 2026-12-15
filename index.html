@@ -10189,6 +10189,7 @@
     const dt = Math.min(0.05, rawDt) * (state.paused || !state.started || state.gameOver ? 0 : state.speed);
     state.time += dt;
     if (dt <= 0) return;
+    const map = currentMap();
 
     if (state.globalBuffTimer > 0) state.globalBuffTimer = Math.max(0, state.globalBuffTimer - dt);
     if (state.namQuocTimer > 0) state.namQuocTimer = Math.max(0, state.namQuocTimer - dt);
@@ -10240,7 +10241,6 @@
       if (sp.life <= 0) state.speeches.splice(i, 1);
     }
 
-    const map = currentMap();
     if (map.features.stakes && map.features.riverX) {
       state.stakeCooldown -= dt;
       if (state.stakeCooldown <= 0) {
