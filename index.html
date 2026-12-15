@@ -9406,12 +9406,12 @@
 
   function getWavePreviewText(wave) {
     const doc = getStageDoctrine();
-    if (wave >= 10) return `Sắp tới Đợt 10 (${doc.title}): ☠️ Đại Tướng Chủ Soái!`;
     const next = wave + 1;
     const plan = getWavePlan(next);
+    if (plan.list.some(x => x.type === 'boss')) return `Sắp tới Đợt ${next} (${doc.title}): ☠️ Đại Tướng Chủ Soái!`;
     const counts = {};
     plan.list.forEach(item => { counts[item.type] = (counts[item.type] || 0) + 1; });
-    const names = Object.entries(counts).map(([k, n]) => `${n} ${GAME_DATA.ENEMIES[k].name}`).slice(0, 3).join(', ');
+    const names = Object.entries(counts).map(([k, n]) => `${n} ${(GAME_DATA.ENEMIES[k] || { name: k }).name}`).slice(0, 3).join(', ');
     return `Đợt ${next} • ${doc.title}: ${names}`;
   }
 
@@ -9456,7 +9456,7 @@
           ...defaultSave(), ...p,
           heroLevels: { ...defaultSave().heroLevels, ...(p.heroLevels || {}) },
           heroStars: { ...defaultSave().heroStars, ...(p.heroStars || {}) },
-          heroRelics: { ...(p.heroRelics || {}) },
+          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
           mapStars: { ...(p.mapStars || {}) }
@@ -9591,7 +9591,7 @@
           ...defaultSave(), ...p,
           heroLevels: { ...defaultSave().heroLevels, ...(p.heroLevels || {}) },
           heroStars: { ...defaultSave().heroStars, ...(p.heroStars || {}) },
-          heroRelics: { ...(p.heroRelics || {}) },
+          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
           mapStars: { ...(p.mapStars || {}) }
@@ -10791,8 +10791,9 @@
         if (e.bossSkillTimer <= 0) {
           e.bossSkillTimer = 7.5;
           state.effects.push({ type: 'shockwave', x: e.x, y: e.y, r: 10, maxR: 130, color: '#ef4444', life: 0.5 });
-          state.troops.forEach(u => { if (dist(u, e) <= 130) u.hp -= 55; });
-          state.heroes.forEach(h => { if (h.deadTimer <= 0 && dist(h, e) <= 130) h.hp -= 75; });
+          const getDrumRed = (unit) => { let r = 0; for (const o of state.towers) { if (o.type === 'drum') { const dst = getTowerStats(o); if (dst.dmgReduce && dist(o, unit) <= dst.range) r = Math.max(r, dst.dmgReduce); } } return r; };
+          state.troops.forEach(u => { if (dist(u, e) <= 130) u.hp -= Math.round(55 * (1 - getDrumRed(u))); });
+          state.heroes.forEach(h => { if (h.deadTimer <= 0 && dist(h, e) <= 130) { h.hp -= Math.round(75 * (1 - getDrumRed(h))); if (h.hp <= 0) { h.deadTimer = 10; addFloatText(h.x, h.y - 25, 'Trọng Thương!', '#ef4444'); } } });
           addFloatText(e.x, e.y - 45, '💥 Cuồng Nộ!', '#ef4444');
           if (e.sealShieldTimer > 0) { addFloatText(e.x, e.y - 60, '🚫 Phong Ấn Khiên!', '#38bdf8'); } else { e.shieldTimer = 2.0; }
           if (state.enemies.length < 28) spawnEnemy('infantry');
@@ -10806,7 +10807,8 @@
         e.animState = 'attack';
         if (e.atkTimer <= 0) {
           const eAtk = (e.bossWeakenTimer > 0) ? Math.round(e.atk * 0.70) : e.atk;
-          e.atkTimer = 1.05; e.swingTimer = 0.22; blocker.hp -= eAtk; blocker.hitFlash = 0.16;
+          let _dRed = 0; for (const o of state.towers) { if (o.type === 'drum') { const dst = getTowerStats(o); if (dst.dmgReduce && dist(o, blocker) <= dst.range) _dRed = Math.max(_dRed, dst.dmgReduce); } }
+          e.atkTimer = 1.05; e.swingTimer = 0.22; blocker.hp -= Math.round(eAtk * (1 - _dRed)); blocker.hitFlash = 0.16;
           spawnSlash((e.x + blocker.x) * 0.5, (e.y + blocker.y) * 0.5, e.facing, e.isBoss ? 44 : 28, '#ef4444', '#fecaca', false);
           if (blocker.key === 'shield') state.effects.push({ type: 'ring', x: blocker.x, y: blocker.y - 12, r: 5, maxR: 20, color: '#38bdf8', life: 0.22 });
           spawnParticles(blocker.x, blocker.y - 12, blocker.key === 'shield' ? '#93c5fd' : '#fca5a5', 7, 80);
