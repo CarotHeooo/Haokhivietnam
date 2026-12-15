@@ -12218,6 +12218,101 @@
     const _totStars = Object.values(saveData.mapStars || {}).reduce((a, b) => a + (Number(b) || 0), 0); const lockNote = document.getElementById('intro-lock-note'); if (lockNote) lockNote.textContent = `🔓 Mở ${Math.min(saveData.unlockedStage || 1, STAGES.length)}/${STAGES.length} ải • ⭐ ${_totStars}/${STAGES.length * 3}`;
   }
 
+  function showHeroDetailModal(heroId, backTo = 'heroes') {
+    const h = HEROES_LIST.find(x => x.id === heroId);
+    if (!h) return;
+    const isMythic = !!h.isMythic;
+    const uInfo = getHeroUnlockInfo(h), unlocked = uInfo.unlocked;
+    const lvl = saveData.heroLevels[h.id] || 1;
+    const starBonus = 1 + ((saveData.heroStars[h.id] || 3) - 3) * 0.14;
+    const relic = RELICS.find(r => r.id === saveData.heroRelics[h.id]);
+    const relicLvl = (relic && saveData.relicLevels) ? (saveData.relicLevels[relic.id] || 1) : 1;
+    const rScale = 1 + (relicLvl - 1) * 0.15;
+    const rAtk = relic ? 1 + (relic.atkMult - 1) * rScale : 1;
+    const rHp = relic ? 1 + (relic.hpMult - 1) * rScale : 1;
+    const rCd = relic ? Math.max(0.55, 1 - (1 - relic.cdMult) * rScale) : 1;
+    const tHero = saveData.techs.heroAtk || 0;
+    const tCd = Math.max(0.55, 1 - (saveData.techs.heroCd || 0) * 0.07);
+    const mult = (1 + (lvl - 1) * 0.16) * starBonus;
+    const curHp = Math.round(h.maxHp * mult * rHp * (1 + tHero * 0.10));
+    const curAtk = Math.round(h.atk * mult * rAtk * (1 + tHero * 0.12));
+    const cd1 = +(h.skill1.cd * rCd * tCd).toFixed(1);
+    const cdUlt = +(h.ultimate.cd * rCd * tCd).toFixed(1);
+    const weaponNames = { dualsword: 'Song Kiếm', spear: 'Trường Thương', bow: 'Cung / Nỏ', sword: 'Bảo Kiếm', banner_spear: 'Cờ Lệnh & Thương', mace: 'Chùy Đồng', fan: 'Quạt Lông' };
+    const mountTxt = h.mount === 'elephant' ? '🐘 Chiến Tượng' : (['tran_hung_dao', 'quang_trung', 'le_loi', 'ngo_quyen', 'ly_thanh_tong', 'tran_quang_khai', 'pham_ngu_lao'].includes(h.id) ? '🐎 Chiến Mã' : '🥾 Bộ Chiến');
+    const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
+    const isActive = saveData.activeHeroes.includes(h.id);
+    const quoteTxt = (h.quotes && h.quotes.start && h.quotes.start[0]) ? h.quotes.start[0] : '';
+
+    openModal(`${h.icon} ${h.name} — Chi Tiết Danh Tướng`, `
+      <div class="space-y-3 text-xs text-stone-200">
+        <div class="flex gap-3 items-start p-3 rounded-xl bg-stone-900/90 border ${isMythic ? 'border-yellow-500/50' : 'border-amber-500/40'}">
+          <div class="shrink-0 text-center">
+            <img src="${pSrc}" alt="${h.name}" class="w-20 h-24 rounded-xl object-cover portrait-frame ${isMythic ? 'mythic-portrait' : ''}" />
+            <div class="text-[10px] ${isMythic ? 'text-yellow-300 font-bold' : 'text-amber-400'} mt-1">${getHeroStars(h)}</div>
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center justify-between gap-1">
+              <div class="font-display font-bold text-base ${isMythic ? 'text-yellow-300' : 'text-amber-300'}">${h.name}</div>
+              <span class="px-2 py-0.5 rounded-lg font-bold text-[11px] ${unlocked ? 'bg-amber-950 text-amber-200 border border-amber-500/40' : 'bg-rose-950 text-rose-200 border border-rose-500/40'}">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span>
+            </div>
+            <div class="text-amber-200/90 font-semibold">${h.title} • ${h.era}</div>
+            <div class="text-stone-300 leading-relaxed">${h.bio}</div>
+            ${quoteTxt ? `<div class="italic text-amber-200/80 text-[11px] pt-0.5">${quoteTxt}</div>` : ''}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">❤️ Máu Tối Đa</div><div class="font-bold text-emerald-300 text-sm">${curHp} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.maxHp})</span></div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">⚔️ Công Lực</div><div class="font-bold text-amber-300 text-sm">${curAtk} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.atk})</span></div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🎯 Tầm / Tốc Đánh</div><div class="font-bold text-sky-300 text-sm">${h.range} • ${h.atkSpeed}/s</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">👟 Tốc Chạy</div><div class="font-bold text-stone-200 text-sm">${h.speed}</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🗡️ Vũ Khí</div><div class="font-bold text-stone-200 text-sm">${weaponNames[h.weapon] || h.weapon}</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🐎 Hình Thái</div><div class="font-bold text-stone-200 text-sm">${mountTxt}</div></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="p-2.5 rounded-xl bg-sky-950/40 border border-sky-500/40">
+            <div class="flex justify-between font-bold text-sky-300 mb-0.5"><span>⚡ Kỹ Năng: ${h.skill1.name}</span><span class="text-[11px] text-sky-200">⏱️ ${cd1}s • ⚡ ${h.skill1.cost} NL</span></div>
+            <div class="text-stone-200">${h.skill1.desc}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40">
+            <div class="flex justify-between font-bold text-rose-300 mb-0.5"><span>🔥 Tuyệt Kỹ: ${h.ultimate.name}</span><span class="text-[11px] text-rose-200">⏱️ ${cdUlt}s • ⚡ ${h.ultimate.cost} NL</span></div>
+            <div class="text-stone-200">${h.ultimate.desc}</div>
+          </div>
+          ${h.bossCounter ? `<div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40">
+            <div class="font-bold text-emerald-300 mb-0.5">⚔️ Đặc Điểm Khắc Chế Boss: ${h.bossCounter.bossLabel} (+${Math.round(h.bossCounter.dmgBonus * 100)}% Sát Thương)</div>
+            <div class="text-emerald-100">${h.bossCounter.effectDesc}</div>
+          </div>` : ''}
+          ${relic ? `<div class="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-400/40">
+            <div class="font-bold text-indigo-300 mb-0.5">🔮 Bảo Vật Đang Đeo: ${relic.name} (Cấp ${relicLvl}/5)</div>
+            <div class="text-indigo-100">Hiệu ứng gốc: ${relic.bonus} (Hệ số C${relicLvl}: x${rScale.toFixed(2)})</div>
+          </div>` : ''}
+        </div>
+
+        <div class="flex flex-wrap gap-2 justify-between pt-1">
+          <button id="btn-hero-detail-back" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 text-xs font-bold">⬅️ Quay Lại</button>
+          ${unlocked ? `<button id="btn-hero-detail-pick" class="px-4 py-2 rounded-xl text-xs font-bold border ${isActive ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200' : 'btn-gold'}">${isActive ? '✓ Đang Xuất Trận' : '⚔️ Chọn Xuất Trận'}</button>` : ''}
+        </div>
+      </div>`);
+
+    document.getElementById('btn-hero-detail-back')?.addEventListener('click', () => {
+      if (backTo.startsWith('lore:')) showLoreModal(backTo.split(':')[1] || 'history');
+      else showHeroesModal();
+    });
+    document.getElementById('btn-hero-detail-pick')?.addEventListener('click', () => {
+      const maxSlots = (saveData.heroSlot3Unlocked || (saveData.unlockedStage || 1) >= 15) ? 3 : 2;
+      if (saveData.activeHeroes.includes(h.id)) {
+        if (saveData.activeHeroes.length > 1) saveData.activeHeroes = saveData.activeHeroes.filter(x => x !== h.id);
+      } else if (saveData.activeHeroes.length < maxSlots) {
+        saveData.activeHeroes = [...saveData.activeHeroes, h.id];
+      } else {
+        saveData.activeHeroes = [...saveData.activeHeroes.slice(1), h.id];
+      }
+      persistSave(); initHeroesOnField(); renderHeroHUD(); renderIntroMapsAndHeroes(); showHeroDetailModal(h.id, backTo);
+    });
+  }
+
   function showHeroesModal() {
     const unlockedCount = HEROES_LIST.filter(isHeroUnlocked).length;
     const cards = HEROES_LIST.map(h => {
@@ -12228,7 +12323,7 @@
       const gemUnlockCost = h.gemCost || (120 + (h.unlockStage || 1) * 42);
       const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
       return `
-        <div class="p-2.5 rounded-xl bg-stone-900/95 border ${isMythic ? 'mythic-card' : ''} ${isActive ? 'border-amber-400 ring-1 ring-amber-400/50' : (unlocked ? 'border-stone-700' : 'border-stone-800')} ${unlocked ? '' : 'opacity-85'} flex gap-2.5 items-start">
+        <div data-hero-detail="${h.id}" class="p-2.5 rounded-xl bg-stone-900/95 hover:bg-stone-800/90 cursor-pointer transition border ${isMythic ? 'mythic-card' : ''} ${isActive ? 'border-amber-400 ring-1 ring-amber-400/50' : (unlocked ? 'border-stone-700' : 'border-stone-800')} ${unlocked ? '' : 'opacity-85'} flex gap-2.5 items-start">
           <div class="shrink-0 text-center">
             <img src="${pSrc}" alt="${h.name}" class="w-16 h-20 rounded-xl object-cover portrait-frame ${isMythic ? 'mythic-portrait' : ''} ${unlocked ? '' : 'grayscale-[45%]'}" />
             <div class="text-[9px] ${isMythic ? 'text-yellow-300 font-bold' : 'text-amber-400'} mt-0.5 tracking-tighter">${getHeroStars(h)}</div>
@@ -12258,6 +12353,10 @@
       ${slot3Open ? '<span class="text-emerald-300 font-bold">✅ Đã mở Ô Tướng Thứ 3</span>' : `<button id="btn-unlock-slot3" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] font-bold" ${saveData.gems < 300 ? 'disabled' : ''}>🔓 Mở Ô Tướng 3 (300💎 hoặc qua Ải 15)</button>`}
     </div>`;
     openModal(`${HEROES_LIST.length} Danh Tướng & Thần Tướng (${unlockedCount}/${HEROES_LIST.length} Mở • 💎 ${saveData.gems})`, `${slotBanner}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div>`);
+    document.querySelectorAll('[data-hero-detail]').forEach(card => card.addEventListener('click', e => {
+      if (e.target.closest('button')) return;
+      showHeroDetailModal(card.dataset.heroDetail, 'heroes');
+    }));
     document.getElementById('btn-unlock-slot3')?.addEventListener('click', () => {
       if (saveData.gems < 300) return;
       saveData.gems -= 300; saveData.heroSlot3Unlocked = true; persistSave(); updateHUD();
@@ -12500,13 +12599,14 @@
         ? '⚡ <strong>Truyền Thuyết & Thần Tướng 6★:</strong> Các nhân vật mang yếu tố huyền thoại dân gian (Hồng Bàng, Tứ Bất Tử), được tách riêng với chính sử.'
         : '📜 <strong>Chính Sử Đại Việt (32 Danh Tướng):</strong> Các anh hùng dân tộc có thật trong sử sách từ thời Hai Bà Trưng đến Tây Sơn.';
       bodyHtml = `<div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 text-[11px] text-stone-300 mb-2.5">${note}</div>
-      <div class="space-y-2">${list.map(h => `<div class="p-2.5 rounded-xl bg-stone-900/80 border ${h.isMythic ? 'border-yellow-500/50' : 'border-amber-500/30'} flex gap-2.5 items-start"><img src="${ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao}" class="w-12 h-14 rounded-lg object-cover border border-amber-400/50 shrink-0" /><div><div class="font-bold text-amber-300 text-xs">${h.icon} ${h.name} (${h.era}) <span class="ml-1 px-1 py-0.5 rounded text-[9px] ${h.isMythic ? 'bg-yellow-950 text-yellow-300' : 'bg-emerald-950 text-emerald-300'}">${h.isMythic ? 'Truyền Thuyết' : 'Chính Sử'}</span></div><div class="text-xs text-stone-300">${h.bio}</div></div></div>`).join('')}</div>`;
+      <div class="space-y-2">${list.map(h => `<div data-lore-hero="${h.id}" class="p-2.5 rounded-xl bg-stone-900/80 hover:bg-stone-800/90 cursor-pointer border ${h.isMythic ? 'border-yellow-500/50' : 'border-amber-500/30'} flex gap-2.5 items-start"><img src="${ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao}" class="w-12 h-14 rounded-lg object-cover border border-amber-400/50 shrink-0" /><div><div class="font-bold text-amber-300 text-xs">${h.icon} ${h.name} (${h.era}) <span class="ml-1 px-1 py-0.5 rounded text-[9px] ${h.isMythic ? 'bg-yellow-950 text-yellow-300' : 'bg-emerald-950 text-emerald-300'}">${h.isMythic ? 'Truyền Thuyết' : 'Chính Sử'}</span></div><div class="text-xs text-stone-300">${h.bio}</div></div></div>`).join('')}</div>`;
     }
     openModal('Bách Khoa Toàn Thư Đại Việt', tabsHtml + bodyHtml);
     document.getElementById('lore-tab-hist')?.addEventListener('click', () => showLoreModal('history'));
     document.getElementById('lore-tab-myth')?.addEventListener('click', () => showLoreModal('myth'));
     document.getElementById('lore-tab-enemies')?.addEventListener('click', () => showLoreModal('enemies'));
     document.getElementById('lore-tab-towers')?.addEventListener('click', () => showLoreModal('towers'));
+    document.querySelectorAll('[data-lore-hero]').forEach(el => el.addEventListener('click', () => showHeroDetailModal(el.dataset.loreHero, 'lore:' + tab)));
   }
 
   
