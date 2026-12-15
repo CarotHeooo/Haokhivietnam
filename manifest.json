@@ -2,7 +2,7 @@
   "name": "Hào Khí Đại Việt — Thủ Thành Sử Thi",
   "short_name": "Hào Khí Đại Việt",
   "start_url": "/",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "any",
   "background_color": "#141a10",
   "theme_color": "#141a10",
