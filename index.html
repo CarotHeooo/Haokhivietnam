@@ -9303,10 +9303,18 @@
       boss: { name: 'Đại Tướng Chủ Soái', hp: 4200, atk: 75, speed: 36, range: 46, armor: 0.38, rewardGold: 400, color: '#7f1d1d', type: 'boss', size: 27, isBoss: true, wallDmg: 10, resist: { bow: 0.40, sword: 0.25, fire: 0.25, lightning: -0.18 } }
     },
     TECHS: [
-      { id: 'towerDmg', name: 'Rèn Binh Khí', icon: '⚔️', desc: '+10% sát thương toàn bộ Tháp mỗi cấp.', max: 5, baseCost: 45 },
-      { id: 'towerRange', name: 'Tháp Canh Cao', icon: '🔭', desc: '+7% tầm bắn Tháp mỗi cấp.', max: 4, baseCost: 45 },
-      { id: 'wallHp', name: 'Gia Cố Thành Trì', icon: '🏰', desc: '+3 Máu thành khởi đầu mỗi cấp.', max: 5, baseCost: 40 },
-      { id: 'startGold', name: 'Kho Lương Đại Việt', icon: '🪙', desc: '+55 Vàng khởi đầu mỗi cấp.', max: 5, baseCost: 50 }
+      { id: 'towerDmg', cat: 'tower', name: 'Rèn Binh Khí', icon: '⚔️', desc: '+10% sát thương toàn bộ Tháp mỗi cấp.', max: 5, baseCost: 45 },
+      { id: 'towerRange', cat: 'tower', name: 'Tháp Canh Cao', icon: '🔭', desc: '+7% tầm bắn Tháp mỗi cấp.', max: 4, baseCost: 45 },
+      { id: 'towerRate', cat: 'tower', name: 'Nỏ Liên Châu', icon: '⚡', desc: '+8% tốc độ bắn toàn bộ Tháp mỗi cấp.', max: 5, baseCost: 55 },
+      { id: 'critChance', cat: 'tower', name: 'Mũi Tên Xuyên Giáp', icon: '🎯', desc: '+5% tỉ lệ chí mạng (x2.2 ST) cho Tháp mỗi cấp.', max: 5, baseCost: 60 },
+      { id: 'heroAtk', cat: 'army', name: 'Uy Lực Danh Tướng', icon: '🔥', desc: '+12% công lực & +10% máu tối đa Danh Tướng mỗi cấp.', max: 5, baseCost: 55 },
+      { id: 'heroCd', cat: 'army', name: 'Binh Pháp Thần Tốc', icon: '⏳', desc: '-7% thời gian hồi chiêu Tướng & Thành Trì mỗi cấp.', max: 5, baseCost: 60 },
+      { id: 'troopHp', cat: 'army', name: 'Giáp Sắt Quân Sĩ', icon: '🛡️', desc: '+15% máu & +10% công Lính gọi ra và Lính Tháp Khiên.', max: 5, baseCost: 50 },
+      { id: 'troopRegen', cat: 'army', name: 'Y Quán Quân Đội', icon: '💚', desc: 'Danh Tướng & Quân Sĩ tự hồi +2% máu tối đa/giây.', max: 4, baseCost: 65 },
+      { id: 'wallHp', cat: 'economy', name: 'Gia Cố Thành Trì', icon: '🏰', desc: '+3 Máu thành khởi đầu mỗi cấp.', max: 5, baseCost: 40 },
+      { id: 'startGold', cat: 'economy', name: 'Kho Lương Đại Việt', icon: '🪙', desc: '+55 Vàng khởi đầu mỗi cấp.', max: 5, baseCost: 50 },
+      { id: 'bountyGold', cat: 'economy', name: 'Chiến Lợi Phẩm', icon: '💰', desc: '+10% Vàng thưởng khi tiêu diệt quân địch mỗi cấp.', max: 5, baseCost: 55 },
+      { id: 'citadelDmg', cat: 'economy', name: 'Hỏa Lực Thành Trì', icon: '🧨', desc: '+15% sát thương Pháo Thành Trì & Đại Pháo Chi Viện.', max: 5, baseCost: 60 }
     ]
   };
 
@@ -9400,7 +9408,7 @@
     mapStars: {}, heroLevels: { tran_hung_dao: 1, ly_thuong_kiet: 1 },
     heroStars: { tran_hung_dao: 5, ly_thuong_kiet: 5 },
     heroRelics: {},
-    techs: { towerDmg: 0, towerRange: 0, wallHp: 0, startGold: 0 },
+    techs: { towerDmg: 0, towerRange: 0, towerRate: 0, critChance: 0, heroAtk: 0, heroCd: 0, troopHp: 0, troopRegen: 0, wallHp: 0, startGold: 0, bountyGold: 0, citadelDmg: 0 },
     dailyClaims: {}, eraMilestonesClaimed: {},
     streakDay: 0, lastStreakDate: '',
     dailyQuestDate: '', dailyQuestProgress: { kills: 0, wins: 0, builds: 0 }, dailyQuestClaimed: {},
@@ -9857,8 +9865,9 @@
       const starBonus = 1 + ((saveData.heroStars[base.id] || 3) - 3) * 0.14;
       const relic = RELICS.find(r => r.id === saveData.heroRelics[base.id]);
       const mult = (1 + (lvl - 1) * 0.16) * starBonus;
-      const atkMult = mult * (relic ? relic.atkMult : 1);
-      const hpMult = mult * (relic ? relic.hpMult : 1);
+      const tHero = saveData.techs.heroAtk || 0;
+      const atkMult = mult * (relic ? relic.atkMult : 1) * (1 + tHero * 0.12);
+      const hpMult = mult * (relic ? relic.hpMult : 1) * (1 + tHero * 0.10);
       const pos = posList[idx] || { x: Math.round((posList[0].x + posList[1].x) / 2), y: Math.round((posList[0].y + posList[1].y) / 2) };
       state.heroes.push({
         ...base, level: lvl, battleLevel: 1, xp: 0, nextXp: 100,
@@ -9952,6 +9961,9 @@
     const st = { ...base.tiers[t.tier] };
     st.dmg = Math.round((st.dmg || 0) * (1 + (saveData.techs.towerDmg || 0) * 0.1));
     st.range = Math.round((st.range || 150) * (1 + (saveData.techs.towerRange || 0) * 0.07));
+    if (st.rate) st.rate = +(st.rate / (1 + (saveData.techs.towerRate || 0) * 0.08)).toFixed(3);
+    const techCrit = (saveData.techs.critChance || 0) * 0.05;
+    if (techCrit > 0) st.crit = (st.crit || 0) + techCrit;
     if (t.spec === 'cannon') { st.dmg = Math.round(st.dmg * 1.35); st.splash = Math.round(st.splash * 1.35); }
     else if (t.spec === 'napalm') { st.burn = true; }
     else if (t.spec === 'blade_storm') { st.multi = 3; }
@@ -10074,9 +10086,13 @@
     const def = GAME_DATA.TROOPS[key], count = state.squadMode, totalCost = def.cost * count;
     if (state.gold < totalCost) { showToast(`Cần ${totalCost} Vàng!`); return; }
     state.gold -= totalCost;
+    const trHpMult = 1 + (saveData.techs.troopHp || 0) * 0.15;
+    const trAtkMult = 1 + (saveData.techs.troopHp || 0) * 0.10;
     for (let i = 0; i < count; i++) {
+      const mHp = Math.round(def.hp * trHpMult);
       state.troops.push({
-        id: 'tr_' + Date.now() + '_' + i + '_' + Math.random(), key, ...def, maxHp: def.hp,
+        id: 'tr_' + Date.now() + '_' + i + '_' + Math.random(), key, ...def,
+        hp: mHp, maxHp: mHp, atk: Math.round(def.atk * trAtkMult),
         x: tx + (Math.random() - 0.5) * 24, y: ty + (Math.random() - 0.5) * 18,
         atkTimer: 0, facing: -1, animState: 'walk', animTime: Math.random() * 4, size: key === 'elephant' ? 18 : 13
       });
@@ -10109,9 +10125,10 @@
 
   function castCitadelOil() {
     if (state.oilCd > 0) { showToast(`Dầu Sôi hồi sau ${Math.ceil(state.oilCd)}s!`); return; }
-    state.oilCd = 18;
+    state.oilCd = +(18 * (1 - (saveData.techs.heroCd || 0) * 0.07)).toFixed(2);
+    const oilDmg = Math.round(145 * (1 + (saveData.techs.citadelDmg || 0) * 0.15));
     const endPt = currentMap().paths[0][currentMap().paths[0].length - 1];
-    state.enemies.forEach(e => { if (dist(e, endPt) <= 220) { damageEnemy(e, 145, true, false, 'citadel'); e.burnTimer = 4.0; } });
+    state.enemies.forEach(e => { if (dist(e, endPt) <= 220) { damageEnemy(e, oilDmg, true, false, 'citadel'); e.burnTimer = 4.0; } });
     state.effects.push({ type: 'shockwave', x: endPt.x - 50, y: endPt.y, r: 10, maxR: 180, color: '#f97316', life: 0.5 });
     addFloatText(endPt.x - 50, endPt.y - 40, '🔥 DỘI DẦU SÔI!', '#fb923c'); SFX.play('fire');
     openCitadelPanel();
@@ -10119,9 +10136,10 @@
 
   function castCitadelBarrage() {
     if (state.barrageCd > 0) { showToast(`Loạt Đại Bác hồi sau ${Math.ceil(state.barrageCd)}s!`); return; }
-    state.barrageCd = 25;
+    state.barrageCd = +(25 * (1 - (saveData.techs.heroCd || 0) * 0.07)).toFixed(2);
+    const barDmg = Math.round(130 * (1 + (saveData.techs.citadelDmg || 0) * 0.15));
     state.enemies.slice(0, 12).forEach(e => {
-      damageEnemy(e, 130, true, true, 'citadel');
+      damageEnemy(e, barDmg, true, true, 'citadel');
       spawnParticles(e.x, e.y, '#f97316', 10, 90);
       state.effects.push({ type: 'ring', x: e.x, y: e.y, r: 5, maxR: 48, color: '#fb923c', life: 0.35 });
     });
@@ -10137,11 +10155,14 @@
     state.gold -= totalCost;
     const paths = currentMap().paths;
     const endPt = paths[0][paths[0].length - 1];
+    const trHpMult = 1 + (saveData.techs.troopHp || 0) * 0.15;
+    const trAtkMult = 1 + (saveData.techs.troopHp || 0) * 0.10;
     for (let i = 0; i < count; i++) {
+      const mHp = Math.round(def.hp * trHpMult);
       state.troops.push({
         id: 'tr_' + Date.now() + '_' + Math.random(), key, name: def.name,
         x: endPt.x - 24 + (Math.random() - 0.5) * 32, y: endPt.y + (Math.random() - 0.5) * 44,
-        hp: def.hp, maxHp: def.hp, atk: def.atk, heal: def.heal || 0, range: def.range,
+        hp: mHp, maxHp: mHp, atk: Math.round(def.atk * trAtkMult), heal: def.heal || 0, range: def.range,
         speed: def.speed, atkSpeed: def.atkSpeed, armor: def.armor, strongVs: def.strongVs,
         armorPierce: def.armorPierce || 0, knockback: def.knockback || 0,
         atkTimer: 0, facing: -1, animState: 'walk', animTime: Math.random() * 5, size: key === 'cavalry' ? 15 : 13
@@ -10178,7 +10199,7 @@
     const sk = isUlt ? h.ultimate : h.skill1, cdKey = isUlt ? 'cdUlt' : 'cd1';
     if (h[cdKey] > 0 || h.energy < sk.cost) return;
 
-    h.energy -= sk.cost; h[cdKey] = sk.cd;
+    h.energy -= sk.cost; h[cdKey] = Math.max(1, +(sk.cd * (h.cdMult || 1) * (1 - (saveData.techs.heroCd || 0) * 0.07)).toFixed(2));
     SFX.play(isUlt ? 'ult' : 'skill'); if (isUlt) triggerHaptic(32);
     addFloatText(h.x, h.y - 54, `${sk.name}!`, '#fde047');
 
@@ -10263,9 +10284,10 @@
     else if (dmg >= 38) addFloatText(e.x, e.y - 22, `-${dmg}`, '#fef08a');
 
     if (e.hp <= 0) {
-      state.gold += e.rewardGold; state.kills++; saveData.totalKills++; trackDailyQuest('kills', 1);
+      const goldGain = Math.round(e.rewardGold * (1 + (saveData.techs.bountyGold || 0) * 0.10));
+      state.gold += goldGain; state.kills++; saveData.totalKills++; trackDailyQuest('kills', 1);
       if (e.isBoss) { saveData.gems += 30; state.chests.push({ id: 'ch_' + Date.now() + Math.random(), x: e.x, y: e.y, gold: 45, gems: 15, life: 12 }); }
-      addFloatText(e.x, e.y - 30, `+${e.rewardGold}🪙`, '#fde047');
+      addFloatText(e.x, e.y - 30, `+${goldGain}🪙`, '#fde047');
       spawnParticles(e.x, e.y - 10, '#fde047', e.isBoss ? 30 : 10, e.isBoss ? 130 : 75);
       state.heroes.forEach(h => {
         if (h.deadTimer <= 0 && dist(h, e) <= 260) {
@@ -10296,6 +10318,11 @@
     if (dt <= 0) return;
     const map = currentMap();
 
+    const regenRate = (saveData.techs.troopRegen || 0) * 0.02;
+    if (regenRate > 0) {
+      state.heroes.forEach(h => { if (h.deadTimer <= 0 && h.hp < h.maxHp) h.hp = Math.min(h.maxHp, h.hp + h.maxHp * regenRate * dt); });
+      state.troops.forEach(tr => { if (tr.hp > 0 && tr.hp < tr.maxHp) tr.hp = Math.min(tr.maxHp, tr.hp + tr.maxHp * regenRate * dt); });
+    }
     if (state.globalBuffTimer > 0) state.globalBuffTimer = Math.max(0, state.globalBuffTimer - dt);
     if (state.namQuocTimer > 0) state.namQuocTimer = Math.max(0, state.namQuocTimer - dt);
     if (state.shakeTimer > 0) state.shakeTimer = Math.max(0, state.shakeTimer - dt);
@@ -10412,7 +10439,7 @@
             state.projectiles.push({
               type: 'fire', x: sx, y: sy, prevX: sx, prevY: sy,
               tx: tgt.x, ty: tgt.y - 10, targetId: tgt.id,
-              speed: 440, dmg: tier.dmg, isCrit: false,
+              speed: 440, dmg: Math.round(tier.dmg * (1 + (saveData.techs.citadelDmg || 0) * 0.15)), isCrit: false,
               splash: tier.splash, burn: tier.burn, pierce: false, slow: 0, bleed: false
             });
             spawnParticles(sx - 12, sy - 6, '#fb923c', 5, 55);
@@ -10435,9 +10462,11 @@
             const perpX = -rp.ty * ((alive.length % 2 === 0 ? 1 : -1) * 7), perpY = rp.tx * ((alive.length % 2 === 0 ? 1 : -1) * 7);
             const rx = clamp(t.rallyX + rp.tx * idxOff + perpX, 40, WORLD_W - 40);
             const ry = clamp(t.rallyY + rp.ty * idxOff + perpY, 40, WORLD_H - 40);
+            const sHp = Math.round(st.hp * (1 + (saveData.techs.troopHp || 0) * 0.15));
+            const sAtk = Math.round(st.dmg * (1 + (saveData.techs.troopHp || 0) * 0.10));
             state.troops.push({
               id: 'twu_' + Date.now() + '_' + Math.random(), towerId: t.id, key: st.mounted ? 'cavalry' : 'shield',
-              x: rx, y: ry, homeX: rx, homeY: ry, hp: st.hp, maxHp: st.hp, atk: st.dmg, range: 32,
+              x: rx, y: ry, homeX: rx, homeY: ry, hp: sHp, maxHp: sHp, atk: sAtk, range: 32,
               speed: st.mounted ? 110 : 75, atkSpeed: 0.95, armor: st.reflect ? 0.52 : 0.36, reflect: st.reflect || 0,
               atkTimer: 0, facing: -1, animState: 'idle', animTime: 0, size: st.mounted ? 14 : 12
             });
@@ -12038,7 +12067,6 @@
   function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
 
   let activeEraFilter = 0; // 0 = All, 1..8 = Era Group
-  let introMapView = 'scroll'; // 'scroll' (Sử Đồ Đại Việt) | 'grid' (Lưới Ải)
   function getScrollMapCoord(num, total) {
     // S-curve along Vietnam geography from North (x: 10%..92% horizontal scroll)
     const t = total <= 1 ? 0.5 : (num - 1) / (total - 1);
@@ -12055,56 +12083,36 @@
         const countInEra = t.num === 0 ? STAGES.length : STAGES.filter(s => s.eraGroup === t.num).length;
         const unlockedInEra = (t.num === 0 ? STAGES : STAGES.filter(s => s.eraGroup === t.num)).filter(isStageUnlocked).length;
         return `<button data-era-tab="${t.num}" class="px-2 py-1 rounded-lg border font-semibold transition ${active ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-stone-900/85 border-stone-700 text-stone-300 hover:border-amber-500/50'}">${t.title} <span class="opacity-75">(${unlockedInEra}/${countInEra})</span></button>`;
-      }).join('') + `<button id="btn-toggle-map-view" class="px-2 py-1 rounded-lg border font-bold transition bg-amber-950/80 border-amber-400/60 text-amber-200 hover:bg-amber-900">${introMapView === 'scroll' ? '📋 Xem Dạng Lưới' : '🗺️ Xem Sử Đồ'}</button>`;
+      }).join('');
       eraTabsEl.querySelectorAll('[data-era-tab]').forEach(btn => btn.addEventListener('click', () => {
         activeEraFilter = Number(btn.dataset.eraTab || 0);
         renderIntroMapsAndHeroes();
       }));
-      document.getElementById('btn-toggle-map-view')?.addEventListener('click', () => {
-        introMapView = introMapView === 'scroll' ? 'grid' : 'scroll';
-        renderIntroMapsAndHeroes();
-      });
     }
     const visibleStages = activeEraFilter === 0 ? STAGES : STAGES.filter(s => s.eraGroup === activeEraFilter);
     const mapsEl = document.getElementById('intro-maps');
-    if (introMapView === 'scroll') {
-      mapsEl.className = 'w-full overflow-x-auto overflow-y-hidden scroll-thin rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner';
-      const canvasW = Math.max(760, visibleStages.length * 92);
-      const pts = visibleStages.map((m, i) => ({ m, ...getScrollMapCoord(i + 1, visibleStages.length) }));
-      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * canvasW).toFixed(1)} ${(p.yPct / 100 * 210).toFixed(1)}`).join(' ');
-      mapsEl.innerHTML = `
-        <div class="relative h-[210px] select-none" style="width:${canvasW}px;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
-          <svg viewBox="0 0 ${canvasW} 210" class="absolute inset-0 w-full h-full pointer-events-none">
-            <defs><pattern id="scrollGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(120,53,15,0.08)" stroke-width="1"/></pattern></defs>
-            <rect width="100%" height="100%" fill="url(#scrollGrid)"/>
-            <path d="M 0 18 Q ${canvasW*0.25} 40 ${canvasW*0.5} 22 T ${canvasW} 35" fill="none" stroke="rgba(14,116,144,0.22)" stroke-width="14"/>
-            <path d="M 0 185 Q ${canvasW*0.35} 165 ${canvasW*0.7} 188 T ${canvasW} 170" fill="none" stroke="rgba(14,116,144,0.2)" stroke-width="18"/>
-            <path d="${pathD}" fill="none" stroke="#991b1b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-            <text x="16" y="24" fill="#78350f" font-size="11" font-weight="800" font-family="serif">📜 SỬ ĐỒ ĐẠI VIỆT — BẮC VÀO NAM (${visibleStages.length} ẢI)</text>
-          </svg>
-          ${pts.map(({ m, xPct, yPct }) => {
-            const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
-            return `<button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} style="left:${xPct}%;top:${yPct}%;transform:translate(-50%,-50%)" class="absolute z-10 group flex flex-col items-center ${unlocked ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed'}">
-              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-black shadow-md transition ${sel ? 'bg-amber-400 border-red-800 text-red-950 scale-110 ring-4 ring-amber-400/50' : (unlocked ? 'bg-red-900 border-amber-300 text-amber-100 group-hover:scale-110' : 'bg-stone-700 border-stone-500 text-stone-300')}">${unlocked ? m.num : '🔒'}</div>
-              <div class="mt-0.5 px-1.5 py-0.5 rounded bg-stone-950/85 border border-amber-500/40 text-[9px] font-bold text-amber-100 whitespace-nowrap shadow">${ng ? '🌙' : ''}${m.name}${stars ? ' ' + '⭐'.repeat(stars) : ''}</div>
-            </button>`;
-          }).join('')}
-        </div>`;
-    } else {
-      mapsEl.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 text-left overflow-y-auto scroll-thin pr-1 max-h-[42dvh]';
-      mapsEl.innerHTML = visibleStages.map(m => {
-        const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
-        const thumb = ART_DATA.bgs[getStageBgKey(m)];
-        return `
-          <button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} class="relative overflow-hidden rounded-xl border text-left transition min-h-[58px] ${sel ? 'border-amber-400 ring-2 ring-amber-400/50' : (unlocked ? 'border-stone-700 hover:border-amber-500/60' : 'border-stone-800 opacity-50 cursor-not-allowed')}">
-            <img src="${thumb}" class="absolute inset-0 w-full h-full object-cover opacity-45" />
-            <div class="relative z-10 p-2 bg-gradient-to-t from-black/85 via-black/45 to-black/30 h-full flex flex-col justify-between">
-              <div class="flex justify-between items-center text-[11px] font-bold text-amber-200 text-outline"><span>${m.num}. ${ng ? '🌙' : ''}${m.name}</span><span>${unlocked ? (stars ? '⭐'.repeat(stars) : '') : '🔒'}</span></div>
-              <div class="text-[9px] text-stone-200 truncate text-outline">${m.era}</div>
-            </div>
+    mapsEl.className = 'w-full overflow-x-auto overflow-y-hidden scroll-thin rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner';
+    const canvasW = Math.max(760, visibleStages.length * 92);
+    const pts = visibleStages.map((m, i) => ({ m, ...getScrollMapCoord(i + 1, visibleStages.length) }));
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * canvasW).toFixed(1)} ${(p.yPct / 100 * 210).toFixed(1)}`).join(' ');
+    mapsEl.innerHTML = `
+      <div class="relative h-[210px] select-none" style="width:${canvasW}px;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
+        <svg viewBox="0 0 ${canvasW} 210" class="absolute inset-0 w-full h-full pointer-events-none">
+          <defs><pattern id="scrollGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(120,53,15,0.08)" stroke-width="1"/></pattern></defs>
+          <rect width="100%" height="100%" fill="url(#scrollGrid)"/>
+          <path d="M 0 18 Q ${canvasW*0.25} 40 ${canvasW*0.5} 22 T ${canvasW} 35" fill="none" stroke="rgba(14,116,144,0.22)" stroke-width="14"/>
+          <path d="M 0 185 Q ${canvasW*0.35} 165 ${canvasW*0.7} 188 T ${canvasW} 170" fill="none" stroke="rgba(14,116,144,0.2)" stroke-width="18"/>
+          <path d="${pathD}" fill="none" stroke="#991b1b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+          <text x="16" y="24" fill="#78350f" font-size="11" font-weight="800" font-family="serif">📜 SỬ ĐỒ ĐẠI VIỆT — BẮC VÀO NAM (${visibleStages.length} ẢI)</text>
+        </svg>
+        ${pts.map(({ m, xPct, yPct }) => {
+          const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
+          return `<button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} style="left:${xPct}%;top:${yPct}%;transform:translate(-50%,-50%)" class="absolute z-10 group flex flex-col items-center ${unlocked ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed'}">
+            <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-black shadow-md transition ${sel ? 'bg-amber-400 border-red-800 text-red-950 scale-110 ring-4 ring-amber-400/50' : (unlocked ? 'bg-red-900 border-amber-300 text-amber-100 group-hover:scale-110' : 'bg-stone-700 border-stone-500 text-stone-300')}">${unlocked ? m.num : '🔒'}</div>
+            <div class="mt-0.5 px-1.5 py-0.5 rounded bg-stone-950/85 border border-amber-500/40 text-[9px] font-bold text-amber-100 whitespace-nowrap shadow">${ng ? '🌙' : ''}${m.name}${stars ? ' ' + '⭐'.repeat(stars) : ''}</div>
           </button>`;
-      }).join('');
-    }
+        }).join('')}
+      </div>`;
     document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
     const m = currentMap();
     const doc = getStageDoctrine(m.num);
@@ -12202,15 +12210,54 @@
     }));
   }
 
+  let activeTechCat = 'all';
   function showTechModal() {
-    const cards = GAME_DATA.TECHS.map(t => {
+    const cats = [
+      { id: 'all', label: '🌟 Tất Cả (12)' },
+      { id: 'tower', label: '⚔️ Công Trình & Tháp' },
+      { id: 'army', label: '🦸 Tướng & Quân Sĩ' },
+      { id: 'economy', label: '🏰 Thành & Kinh Tế' }
+    ];
+    const totalLvl = GAME_DATA.TECHS.reduce((s, t) => s + (saveData.techs[t.id] || 0), 0);
+    const maxTotalLvl = GAME_DATA.TECHS.reduce((s, t) => s + t.max, 0);
+    let spentGems = 0;
+    GAME_DATA.TECHS.forEach(t => { const l = saveData.techs[t.id] || 0; for (let i = 1; i <= l; i++) spentGems += t.baseCost * i; });
+    const list = activeTechCat === 'all' ? GAME_DATA.TECHS : GAME_DATA.TECHS.filter(t => t.cat === activeTechCat);
+    const catTabs = `<div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+      <div class="flex flex-wrap gap-1.5">${cats.map(c => `<button data-tech-cat="${c.id}" class="px-2.5 py-1 rounded-lg border text-xs font-bold transition ${activeTechCat === c.id ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-stone-900 border-stone-700 text-stone-300 hover:border-amber-500/50'}">${c.label}</button>`).join('')}</div>
+      <div class="flex items-center gap-2 text-xs">
+        <span class="text-amber-300 font-bold">Tổng: ${totalLvl}/${maxTotalLvl}</span>
+        ${spentGems > 0 ? `<button id="btn-tech-refund" class="px-2 py-1 rounded-lg bg-stone-800 hover:bg-rose-950/70 border border-rose-500/40 text-rose-200 text-[11px] font-bold">♻️ Tẩy Điểm (+${spentGems}💎)</button>` : ''}
+      </div>
+    </div>`;
+    const cards = list.map(t => {
       const lvl = saveData.techs[t.id] || 0, cost = t.baseCost * (lvl + 1);
-      return `<div class="p-3 rounded-xl bg-stone-900/90 border border-amber-500/40 space-y-2"><div class="flex justify-between font-bold text-amber-300 text-sm"><span>${t.icon} ${t.name}</span><span>Cấp ${lvl}/${t.max}</span></div><div class="text-xs text-stone-300">${t.desc}</div><button data-tech="${t.id}" class="btn-gold px-3 py-1.5 rounded-lg text-xs" ${(lvl >= t.max || saveData.gems < cost) ? 'disabled' : ''}>${lvl >= t.max ? 'Đã Tối Đa' : `Nâng Cấp (${cost} 💎)`}</button></div>`;
+      const pct = Math.round((lvl / t.max) * 100);
+      return `<div class="p-3 rounded-xl bg-stone-900/95 border ${lvl >= t.max ? 'border-emerald-400/60' : 'border-amber-500/40'} space-y-2 flex flex-col justify-between">
+        <div>
+          <div class="flex justify-between items-center font-bold text-amber-300 text-sm"><span>${t.icon} ${t.name}</span><span class="px-1.5 py-0.5 rounded text-[11px] ${lvl >= t.max ? 'bg-emerald-950 text-emerald-300' : 'bg-amber-950/80 text-amber-200'}">Cấp ${lvl}/${t.max}</span></div>
+          <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden my-1.5"><div class="h-full ${lvl >= t.max ? 'bg-emerald-400' : 'bg-amber-400'}" style="width:${pct}%"></div></div>
+          <div class="text-xs text-stone-300">${t.desc}</div>
+        </div>
+        <button data-tech="${t.id}" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold w-full" ${(lvl >= t.max || saveData.gems < cost) ? 'disabled' : ''}>${lvl >= t.max ? '✅ Đã Tối Đa' : `⬆️ Nâng Cấp (${cost} 💎)`}</button>
+      </div>`;
     }).join('');
-    openModal(`Kho Công Nghệ Vĩnh Viễn (💎 ${saveData.gems})`, `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${cards}</div>`);
+    openModal(`Kho Công Nghệ Vĩnh Viễn (💎 ${saveData.gems})`, `${catTabs}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${cards}</div>`);
+    document.querySelectorAll('[data-tech-cat]').forEach(b => b.addEventListener('click', () => { activeTechCat = b.dataset.techCat; showTechModal(); }));
+    document.getElementById('btn-tech-refund')?.addEventListener('click', () => {
+      saveData.gems += spentGems;
+      GAME_DATA.TECHS.forEach(t => { saveData.techs[t.id] = 0; });
+      persistSave(); if (state.started) initHeroesOnField(); updateHUD();
+      showToast(`♻️ Đã tẩy điểm công nghệ, hoàn lại ${spentGems} 💎!`);
+      showTechModal();
+    });
     document.querySelectorAll('[data-tech]').forEach(b => b.addEventListener('click', () => {
       const id = b.dataset.tech, def = GAME_DATA.TECHS.find(x => x.id === id), lvl = saveData.techs[id] || 0, cost = def.baseCost * (lvl + 1);
-      if (lvl < def.max && saveData.gems >= cost) { saveData.gems -= cost; saveData.techs[id] = lvl + 1; persistSave(); updateHUD(); showTechModal(); }
+      if (lvl < def.max && saveData.gems >= cost) {
+        saveData.gems -= cost; saveData.techs[id] = lvl + 1; persistSave();
+        if (state.started && id === 'heroAtk') initHeroesOnField();
+        SFX.play('levelup'); updateHUD(); showTechModal();
+      }
     }));
   }
 
@@ -12340,6 +12387,18 @@
           <button id="btn-settings-music" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.musicEnabled ? '🎵 Nhạc Nền: Bật' : '🎵 Nhạc Nền: Tắt'}</button>
           <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold col-span-2">${coolMode ? '❄️ Chế độ Mát Máy (iPhone/Pin): BẬT (24 FPS • 1.0x)' : '🔥 Chế độ Đồ Họa Cao: BẬT (60 FPS • 2x)'}</button>
         </div>
+        <div class="p-3 rounded-xl bg-stone-900/80 border border-amber-500/40 space-y-2">
+          <div class="font-bold text-amber-300 text-xs">🗺️ Chọn Màn Chơi (Chuyển Ải Nhanh)</div>
+          <div class="flex items-center gap-2">
+            <select id="sel-settings-stage" class="flex-1 min-w-0 rounded-lg bg-stone-950 border border-amber-500/40 px-2 py-1.5 text-xs text-amber-100">
+              ${STAGES.map(m => {
+                const unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0;
+                return `<option value="${m.id}" ${state.mapId === m.id ? 'selected' : ''} ${unlocked ? '' : 'disabled'}>${unlocked ? '' : '🔒 '}Ải ${m.num}: ${m.name} (${m.era})${stars ? ' ' + '⭐'.repeat(stars) : ''}</option>`;
+              }).join('')}
+            </select>
+            <button id="btn-settings-go-stage" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold shrink-0">⚔️ Vào Màn</button>
+          </div>
+        </div>
         <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px] text-amber-200 pb-1 border-b border-stone-800"><span>🎼 Đang phát:</span><span class="font-bold truncate max-w-[180px]">${SFX.getActiveTrack().name}</span></div>
           <div class="flex items-center justify-between gap-2"><span>🎶 Chọn Nhạc Nền:</span><select id="sel-music-track" class="w-44 rounded-lg bg-stone-950 border border-amber-500/40 px-2 py-1 text-[11px] text-amber-100"><option value="auto" ${SFX.musicTrackMode==='auto'?'selected':''}>✨ Tự động theo Thời Đại & Boss</option>${SFX.EPIC_TRACKS.map(t => `<option value="${t.id}" ${SFX.musicTrackMode===t.id?'selected':''}>${t.name}</option>`).join('')}</select></div>
@@ -12383,6 +12442,16 @@
         </div>
       </div>`);
     document.getElementById('btn-settings-restart')?.addEventListener('click', () => { closeModal(); resetBattle(); showToast('🔄 Đã bắt đầu lại trận đấu!'); });
+    document.getElementById('btn-settings-go-stage')?.addEventListener('click', () => {
+      const sel = document.getElementById('sel-settings-stage');
+      const nextId = sel?.value;
+      const m = STAGES.find(x => x.id === nextId);
+      if (!m || !isStageUnlocked(m)) { showToast('🔒 Màn chơi này chưa mở khóa!'); return; }
+      state.mapId = m.id;
+      closeModal();
+      if (state.started) { resetBattle(); showToast(`🗺️ Đã chuyển sang Ải ${m.num}: ${m.name}!`); }
+      else { renderIntroMapsAndHeroes(); showToast(`🗺️ Đã chọn Ải ${m.num}: ${m.name}!`); }
+    });
     document.getElementById('btn-settings-home')?.addEventListener('click', () => { closeModal(); returnToHome(); });
     document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); SFX.savePrefs(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
     document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; SFX.init(); SFX.syncGains(); SFX.savePrefs(); showHelpModal(); });
