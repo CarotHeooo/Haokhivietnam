@@ -139,9 +139,9 @@
     <canvas id="gameCanvas" class="w-full h-full block relative z-[1]"></canvas>
   </div>
 
-  <!-- Top HUD -->
-  <header id="hud-header" class="hud-stop safe-top absolute top-0 left-0 right-0 z-20 pointer-events-none flex flex-wrap sm:flex-nowrap items-center justify-center sm:justify-between gap-1">
-    <div id="hud-res-card" class="hud-card rounded-2xl px-1.5 lg:px-2.5 py-0.5 flex items-center gap-1 lg:gap-2 pointer-events-auto shrink-0">
+  <!-- Top HUD (Combat & Screen Controls Only) -->
+  <header id="hud-header" class="hud-stop safe-top absolute top-0 left-0 right-0 z-20 pointer-events-none flex flex-wrap sm:flex-nowrap items-center justify-between gap-1">
+    <div id="hud-res-card" class="order-1 hud-card rounded-2xl px-2 lg:px-2.5 py-0.5 flex items-center gap-1.5 lg:gap-2 pointer-events-auto shrink-0">
       <button id="btn-citadel-hud" class="flex items-center gap-1 text-[11px] lg:text-sm font-extrabold text-outline hover:text-amber-300 transition" title="Nâng cấp Thành & Pháo tự phòng thủ">
         <span class="text-red-400">❤️</span><span id="hud-hp" class="text-rose-200">20</span>
         <span class="px-1 py-0.5 rounded-md bg-amber-900/70 border border-amber-400/50 text-[10px] text-amber-200">🏰C<span id="hud-citadel-lv">1</span></span>
@@ -156,7 +156,7 @@
       </div>
     </div>
 
-    <div class="flex flex-col items-center gap-1 pointer-events-none shrink-0">
+    <div class="order-3 sm:order-2 w-full sm:w-auto flex flex-col items-center gap-1 pointer-events-none shrink-0">
       <div class="hud-card rounded-2xl px-1.5 lg:px-2 py-0.5 flex items-center gap-1 pointer-events-auto shrink-0">
         <span id="hud-wave" class="font-display font-extrabold text-[10px] lg:text-sm text-amber-200 text-outline whitespace-nowrap">ĐỢT 0/20</span>
         <span id="hud-weather" class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-stone-950/80 border border-amber-500/30 text-[10px] text-sky-200 whitespace-nowrap" title="Thời tiết chiến trường">☀️ Quang Đãng</span>
@@ -170,16 +170,11 @@
       <div id="wave-preview" class="hidden hud-card rounded-full px-3 py-0.5 text-[10px] font-semibold text-amber-200 pointer-events-none"></div>
     </div>
 
-    <div id="hud-util-card" class="hud-card rounded-2xl px-1 py-0.5 flex items-center gap-0.5 pointer-events-auto shrink-0">
-      <button id="btn-heroes-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="20 Danh Tướng">👑</button>
-      <button id="btn-tech-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Kho Công Nghệ">⚒️</button>
-      <button id="btn-achieve-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Thành Tích & Nhiệm Vụ">🏅</button>
-      <button id="btn-army-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-emerald-900/50 text-xs flex items-center justify-center" title="10 Binh Chủng">🛡️</button>
-      <button id="btn-lore-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Từ Điển Sử Việt">📖</button>
-      <button id="btn-hud-hide" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Thu gọn HUD">👁️</button>
-      <button id="btn-mute" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Âm thanh">🔊</button>
-      <button id="btn-fullscreen" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Toàn màn hình">⛶</button>
-      <button id="btn-help-modal" class="w-6 h-6 lg:w-7 lg:h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Cài đặt">⚙️</button>
+    <div id="hud-util-card" class="order-2 sm:order-3 hud-card rounded-2xl px-1 py-0.5 flex items-center gap-0.5 pointer-events-auto shrink-0">
+      <button id="btn-hud-hide" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Thu gọn HUD">👁️</button>
+      <button id="btn-mute" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Âm thanh">🔊</button>
+      <button id="btn-fullscreen" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Toàn màn hình">⛶</button>
+      <button id="btn-battle-home" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Về Trang Chủ">🏠</button>
     </div>
   </header>
 
@@ -292,14 +287,24 @@
       <!-- Fixed Sử Đồ Đại Việt (1 Era at a time, zero scroll) -->
       <div id="intro-maps" class="w-full overflow-hidden rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner"></div>
 
-      <!-- Heroes + Unlock Toggle + Difficulty -->
-      <div class="flex flex-wrap items-center justify-center gap-2 text-xs pt-1">
-        <span class="text-amber-200 font-bold">2 Tướng:</span>
+      <!-- Đội Hình & Tiến Độ -->
+      <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs pt-0.5">
+        <span class="text-amber-200 font-bold">⚔️ Đội hình:</span>
         <span id="intro-heroes-label" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-300 font-semibold">Trần Hưng Đạo & Lý Thường Kiệt</span>
-        <button id="btn-intro-pick-heroes" class="px-2.5 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-200 font-bold">👑 Đổi Tướng (36)</button>
-        <button id="btn-ios-pwa-guide" class="px-2.5 py-1 rounded-lg bg-sky-900/70 hover:bg-sky-800 border border-sky-400/50 text-sky-200 font-bold">📲 Cài App Fullscreen</button>
-        <button id="btn-intro-settings" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/50 text-amber-100 font-bold">⚙️ Cài Đặt</button>
         <span id="intro-lock-note" class="px-2.5 py-1 rounded-lg bg-stone-900/90 border border-stone-700 text-stone-300 font-semibold">🔒 Vượt ải trước để mở ải sau</span>
+      </div>
+
+      <!-- Kho & Tiện Ích Trang Chủ (Tướng, Công Nghệ, Huy Chương, Sách, Cài Đặt) -->
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] sm:text-xs">
+        <button id="btn-intro-pick-heroes" class="px-2 py-1.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-100 font-bold truncate">👑 Tướng (36)</button>
+        <button id="btn-intro-tech" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold truncate">⚒️ Công Nghệ</button>
+        <button id="btn-intro-achieve" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-yellow-200 font-bold truncate">🏅 Huy Chương</button>
+        <button id="btn-intro-army" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-emerald-500/40 text-emerald-200 font-bold truncate">🛡️ Binh Chủng</button>
+        <button id="btn-intro-lore" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-sky-500/40 text-sky-200 font-bold truncate">📖 Sách & Vũ Khí</button>
+        <button id="btn-intro-settings" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-500/60 text-stone-100 font-bold truncate">⚙️ Cài Đặt</button>
+      </div>
+      <div class="flex justify-center">
+        <button id="btn-ios-pwa-guide" class="px-3 py-1 rounded-lg bg-sky-900/60 hover:bg-sky-800 border border-sky-400/40 text-sky-200 text-[11px] font-bold">📲 Cài App Fullscreen</button>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 justify-center">
         <button id="btn-start-game" class="btn-gold px-8 py-2.5 rounded-xl text-sm sm:text-base w-full sm:w-auto shadow-lg">⚔️ Xuất Trận Ngay</button>
@@ -9320,14 +9325,22 @@
       { id: 'towerRange', cat: 'tower', name: 'Tháp Canh Cao', icon: '🔭', desc: '+7% tầm bắn Tháp mỗi cấp.', max: 4, baseCost: 45 },
       { id: 'towerRate', cat: 'tower', name: 'Nỏ Liên Châu', icon: '⚡', desc: '+8% tốc độ bắn toàn bộ Tháp mỗi cấp.', max: 5, baseCost: 55 },
       { id: 'critChance', cat: 'tower', name: 'Mũi Tên Xuyên Giáp', icon: '🎯', desc: '+5% tỉ lệ chí mạng (x2.2 ST) cho Tháp mỗi cấp.', max: 5, baseCost: 60 },
+      { id: 'towerArmorPierce', cat: 'tower', name: 'Hỏa Pháo Xuyên Giáp', icon: '💥', desc: '+6% xuyên giáp địch cho mọi đòn Tháp mỗi cấp.', max: 5, baseCost: 60 },
+      { id: 'drumAuraBoost', cat: 'tower', name: 'Âm Vang Trống Đồng', icon: '🥁', desc: '+8% hiệu lực tăng tốc & hồi máu của Tháp Trống Đồng mỗi cấp.', max: 4, baseCost: 55 },
       { id: 'heroAtk', cat: 'army', name: 'Uy Lực Danh Tướng', icon: '🔥', desc: '+12% công lực & +10% máu tối đa Danh Tướng mỗi cấp.', max: 5, baseCost: 55 },
       { id: 'heroCd', cat: 'army', name: 'Binh Pháp Thần Tốc', icon: '⏳', desc: '-7% thời gian hồi chiêu Tướng & Thành Trì mỗi cấp.', max: 5, baseCost: 60 },
+      { id: 'heroEnergyGain', cat: 'army', name: 'Nhuệ Khí Bất Khuất', icon: '🌟', desc: '+12% tốc độ hồi Năng Lượng & XP Danh Tướng mỗi cấp.', max: 5, baseCost: 55 },
       { id: 'troopHp', cat: 'army', name: 'Giáp Sắt Quân Sĩ', icon: '🛡️', desc: '+15% máu & +10% công Lính gọi ra và Lính Tháp Khiên.', max: 5, baseCost: 50 },
       { id: 'troopRegen', cat: 'army', name: 'Y Quán Quân Đội', icon: '💚', desc: 'Danh Tướng & Quân Sĩ tự hồi +2% máu tối đa/giây.', max: 4, baseCost: 65 },
+      { id: 'troopDiscount', cat: 'army', name: 'Chiêu Binh Mãi Mã', icon: '🚩', desc: '-5% giá vàng gọi Binh Chủng mỗi cấp.', max: 4, baseCost: 55 },
+      { id: 'bossSlayer', cat: 'army', name: 'Diệt Chủ Soái', icon: '☠️', desc: '+8% sát thương lên Boss & Phó Tướng mỗi cấp.', max: 5, baseCost: 65 },
       { id: 'wallHp', cat: 'economy', name: 'Gia Cố Thành Trì', icon: '🏰', desc: '+3 Máu thành khởi đầu mỗi cấp.', max: 5, baseCost: 40 },
       { id: 'startGold', cat: 'economy', name: 'Kho Lương Đại Việt', icon: '🪙', desc: '+55 Vàng khởi đầu mỗi cấp.', max: 5, baseCost: 50 },
       { id: 'bountyGold', cat: 'economy', name: 'Chiến Lợi Phẩm', icon: '💰', desc: '+10% Vàng thưởng khi tiêu diệt quân địch mỗi cấp.', max: 5, baseCost: 55 },
-      { id: 'citadelDmg', cat: 'economy', name: 'Hỏa Lực Thành Trì', icon: '🧨', desc: '+15% sát thương Pháo Thành Trì & Đại Pháo Chi Viện.', max: 5, baseCost: 60 }
+      { id: 'citadelDmg', cat: 'economy', name: 'Hỏa Lực Thành Trì', icon: '🧨', desc: '+15% sát thương Pháo Thành Trì & Đại Pháo Chi Viện.', max: 5, baseCost: 60 },
+      { id: 'sellRefund', cat: 'economy', name: 'Thu Hồi Quân Nhu', icon: '🔄', desc: '+4% vàng hoàn lại khi bán Tháp mỗi cấp (tối đa 92%).', max: 5, baseCost: 45 },
+      { id: 'trapPower', cat: 'economy', name: 'Bẫy Chông Cổ Loa', icon: '🪵', desc: '+18% sát thương Cọc Gỗ & Bãi Đá Lăn mỗi cấp.', max: 4, baseCost: 50 },
+      { id: 'towerBuildDiscount', cat: 'economy', name: 'Thợ Mộc Bách Nghệ', icon: '🏗️', desc: '-4% chi phí xây & nâng cấp Tháp mỗi cấp.', max: 5, baseCost: 65 }
     ]
   };
 
@@ -9419,12 +9432,20 @@
      4. SAVE DATA & GAME STATE
      ========================================================= */
   const RELICS = [
-    { id: 'thuan_thien', name: 'Thuận Thiên Kiếm', bonus: '+22% Công Tướng', atkMult: 1.22, hpMult: 1, cdMult: 1 },
-    { id: 'co_lau', name: 'Cờ Lau Vạn Thắng', bonus: '+25% Máu & Giáp', atkMult: 1, hpMult: 1.25, cdMult: 1 },
-    { id: 'hich_tuong_si', name: 'Hịch Tướng Sĩ', bonus: '-20% Hồi Chiêu', atkMult: 1.08, hpMult: 1, cdMult: 0.8 },
-    { id: 'no_than', name: 'Nỏ Thần An Dương', bonus: '+30% Tầm & Chí Mạng', atkMult: 1.18, hpMult: 1, cdMult: 0.9 },
-    { id: 'binh_thu', name: 'Binh Thư Yếu Lược', bonus: '+15% Công & Hồi Chiêu', atkMult: 1.15, hpMult: 1.1, cdMult: 0.85 },
-    { id: 'ao_bao', name: 'Áo Bào Tây Sơn', bonus: '+20% Máu & Công', atkMult: 1.18, hpMult: 1.2, cdMult: 1 }
+    { id: 'thuan_thien', icon: '⚔️', name: 'Thuận Thiên Kiếm', bonus: '+22% Công Tướng', atkMult: 1.22, hpMult: 1, cdMult: 1, lore: 'Thanh bảo kiếm linh thiêng gắn với truyền thuyết Lê Lợi trả gươm cho Rùa Vàng Hồ Gươm.' },
+    { id: 'co_lau', icon: '🌾', name: 'Cờ Lau Vạn Thắng', bonus: '+25% Máu Tướng', atkMult: 1, hpMult: 1.25, cdMult: 1, lore: 'Ngọn cờ bông lau Hoa Lư của Đinh Bộ Lĩnh, quy tụ hào kiệt dẹp loạn 12 sứ quân.' },
+    { id: 'hich_tuong_si', icon: '📜', name: 'Hịch Tướng Sĩ', bonus: '+8% Công • -20% Hồi Chiêu', atkMult: 1.08, hpMult: 1, cdMult: 0.8, lore: 'Áng thiên cổ hùng văn của Hưng Đạo Đại Vương khích lệ ba quân quyết thắng giặc Nguyên.' },
+    { id: 'no_than', icon: '🏹', name: 'Nỏ Thần An Dương', bonus: '+18% Công • -10% Hồi Chiêu', atkMult: 1.18, hpMult: 1, cdMult: 0.9, lore: 'Linh Nỏ Liên Châu chế tác từ móng Rùa Vàng Kim Quy bảo vệ thành Cổ Loa.' },
+    { id: 'binh_thu', icon: '📖', name: 'Binh Thư Yếu Lược', bonus: '+15% Công • +10% Máu • -15% Hồi Chiêu', atkMult: 1.15, hpMult: 1.1, cdMult: 0.85, lore: 'Bộ binh pháp tinh hoa của Trần Quốc Tuấn truyền dạy tướng sĩ nhà Trần.' },
+    { id: 'ao_bao', icon: '🧥', name: 'Áo Bào Tây Sơn', bonus: '+18% Công • +20% Máu', atkMult: 1.18, hpMult: 1.2, cdMult: 1, lore: 'Chiến bào sạm khói thuốc súng của Hoàng đế Quang Trung trong trận Ngọc Hồi – Đống Đa.' },
+    { id: 'trong_dong_ngoc_lu', icon: '🥁', name: 'Trống Đồng Ngọc Lũ', bonus: '+15% Công • +18% Máu • -14% Hồi Chiêu', atkMult: 1.15, hpMult: 1.18, cdMult: 0.86, lore: 'Bảo vật quốc gia thời Đông Sơn, tiếng trống đồng vang vọng hiệu triệu hồn thiêng sông núi.' },
+    { id: 'thiet_truong_phu_dong', icon: '🦯', name: 'Thiết Trượng Phù Đổng', bonus: '+28% Công • +15% Máu', atkMult: 1.28, hpMult: 1.15, cdMult: 1, lore: 'Roi sắt rèn lửa hồng của Thánh Gióng, gãy roi vẫn nhổ bụi tre ngà quét sạch giặc Ân.' },
+    { id: 'thanh_kiem_ho_guom', icon: '🗡️', name: 'Thần Kiếm Hoàn Kiếm', bonus: '+24% Công • -12% Hồi Chiêu', atkMult: 1.24, hpMult: 1, cdMult: 0.88, lore: 'Lưỡi kiếm khắc hai chữ Thuận Thiên phát sáng giữa sóng nước Lục Thủy.' },
+    { id: 'dai_dao_van_kiep', icon: '🔱', name: 'Đại Đao Vạn Kiếp', bonus: '+26% Công • +12% Máu', atkMult: 1.26, hpMult: 1.12, cdMult: 1, lore: 'Thanh đại đao trấn giữ cửa ải Vạn Kiếp, chém tan thủy binh quân xâm lược.' },
+    { id: 'hoa_ho_tay_son', icon: '🔥', name: 'Hỏa Hổ Tây Sơn', bonus: '+30% Công • -8% Hồi Chiêu', atkMult: 1.30, hpMult: 1, cdMult: 0.92, lore: 'Hỏa khí phun lửa trứ danh của đội tượng binh và xung kích Tây Sơn.' },
+    { id: 'moc_bai_bach_dang', icon: '🪵', name: 'Cọc Gỗ Bạch Đằng', bonus: '+10% Công • +32% Máu', atkMult: 1.10, hpMult: 1.32, cdMult: 1, lore: 'Cọc gỗ lim bịt sắt nhọn cắm ngầm dưới thủy triều Bạch Đằng Giang qua ba thời đại.' },
+    { id: 'cung_ten_son_tinh', icon: '🎯', name: 'Thần Cung Tản Viên', bonus: '+20% Công • -16% Hồi Chiêu', atkMult: 1.20, hpMult: 1, cdMult: 0.84, lore: 'Cây cung thần của Đức Thánh Tản Viên, bách phát bách trúng giữa mây ngàn Ba Vì.' },
+    { id: 'ngoc_an_van_lang', icon: '👑', name: 'Ngọc Ấn Văn Lang', bonus: '+22% Công • +22% Máu • -18% Hồi Chiêu', atkMult: 1.22, hpMult: 1.22, cdMult: 0.82, lore: 'Ấn ngọc truyền đời của các Vua Hùng, kết tinh linh khí 4.000 năm dựng nước giữ nước.' }
   ];
   let activeSlot = 1;
   try { activeSlot = Number(localStorage.getItem('hao_khi_active_slot')) || 1; } catch (e) {}
@@ -9437,7 +9458,7 @@
     mapStars: {}, heroLevels: { tran_hung_dao: 1, ly_thuong_kiet: 1 },
     heroStars: { tran_hung_dao: 5, ly_thuong_kiet: 5 },
     heroRelics: {}, relicLevels: {}, starChestsClaimed: {}, lang: 'vi',
-    techs: { towerDmg: 0, towerRange: 0, towerRate: 0, critChance: 0, heroAtk: 0, heroCd: 0, troopHp: 0, troopRegen: 0, wallHp: 0, startGold: 0, bountyGold: 0, citadelDmg: 0 },
+    techs: { towerDmg: 0, towerRange: 0, towerRate: 0, critChance: 0, towerArmorPierce: 0, drumAuraBoost: 0, heroAtk: 0, heroCd: 0, heroEnergyGain: 0, troopHp: 0, troopRegen: 0, troopDiscount: 0, bossSlayer: 0, wallHp: 0, startGold: 0, bountyGold: 0, citadelDmg: 0, sellRefund: 0, trapPower: 0, towerBuildDiscount: 0 },
     dailyClaims: {}, eraMilestonesClaimed: {},
     streakDay: 0, lastStreakDate: '',
     dailyQuestDate: '', dailyQuestProgress: { kills: 0, wins: 0, builds: 0 }, dailyQuestClaimed: {},
@@ -9721,24 +9742,60 @@
   const bgCtx = bgCanvas ? bgCanvas.getContext('2d', { alpha: false }) : null;
   const canvas = document.getElementById('gameCanvas');
   let ctx = canvas.getContext('2d');
-  let _lastBgLayerKey = ''; _introRendered = false;
+  let _lastBgLayerKey = ''; _introRendered = false; let _camPortrait = false;
   let view = { x: 0, y: 0, scale: 1, minScale: 1, maxScale: 2.2 };
   let isDragging = false, dragStart = { x: 0, y: 0 }, dragMoved = false, pinchDist = 0;
+
+  function getPortraitPads(cw, ch) {
+    const hudTop = document.getElementById('hud-header');
+    const hudBot = document.getElementById('hud-footer');
+    const intro = document.getElementById('intro-screen');
+    const inGame = intro ? intro.classList.contains('hidden') : true;
+    const hasHud = inGame && hudTop && !hudTop.classList.contains('hidden') && !document.body.classList.contains('hud-collapsed');
+    if (!hasHud) return { topPad: 22, botPad: 22 };
+    const tr = hudTop.getBoundingClientRect();
+    const br = hudBot ? hudBot.getBoundingClientRect() : { top: ch - 120 };
+    const topPad = Math.min(ch * 0.30, Math.max(88, (tr.bottom || 135) + 14));
+    const botPad = Math.min(ch * 0.28, Math.max(95, (ch - (br.top || (ch - 120))) + 18));
+    return { topPad, botPad };
+  }
 
   function getCameraTransform() {
     const rect = canvas.getBoundingClientRect();
     const cw = rect.width || window.innerWidth, ch = rect.height || window.innerHeight;
+    const portrait = ch > cw * 1.05;
+    if (portrait) {
+      const { topPad, botPad } = getPortraitPads(cw, ch);
+      const usableH = Math.max(220, ch - topPad - botPad);
+      const baseScale = Math.min((cw - 8) / WORLD_H, usableH / WORLD_W);
+      const s = baseScale * view.scale;
+      const ox = (cw - WORLD_H * s) / 2 + view.x;
+      const oy = topPad + (usableH - WORLD_W * s) / 2 + view.y;
+      return { cw, ch, baseScale, s, ox, oy, portrait: true, usableH };
+    }
     const baseScale = Math.min(cw / WORLD_W, ch / WORLD_H);
     const s = baseScale * view.scale;
     const ox = (cw - WORLD_W * s) / 2 + view.x;
     const oy = (ch - WORLD_H * s) / 2 + view.y;
-    return { cw, ch, baseScale, s, ox, oy };
+    return { cw, ch, baseScale, s, ox, oy, portrait: false, usableH: ch };
   }
 
   function clampView() {
     const rect = canvas.getBoundingClientRect();
     const cw = rect.width || window.innerWidth, ch = rect.height || window.innerHeight;
     view.scale = Math.max(view.minScale, Math.min(view.maxScale, view.scale));
+    const portrait = ch > cw * 1.05;
+    if (portrait) {
+      const { topPad, botPad } = getPortraitPads(cw, ch);
+      const usableH = Math.max(220, ch - topPad - botPad);
+      const baseScale = Math.min((cw - 8) / WORLD_H, usableH / WORLD_W);
+      const s = baseScale * view.scale;
+      const maxPanX = Math.max(0, (WORLD_H * s - cw) / 2 + 40);
+      const maxPanY = Math.max(0, (WORLD_W * s - usableH) / 2 + 40);
+      view.x = Math.max(-maxPanX, Math.min(maxPanX, view.x));
+      view.y = Math.max(-maxPanY, Math.min(maxPanY, view.y));
+      return;
+    }
     const baseScale = Math.min(cw / WORLD_W, ch / WORLD_H);
     const s = baseScale * view.scale;
     const maxPanX = Math.max(0, (WORLD_W * s - cw) / 2 + 40);
@@ -9750,12 +9807,14 @@
   function resetCameraDefault() { view.x = 0; view.y = 0; view.scale = 1; clampView(); }
   function worldToScreen(wx, wy) {
     const rect = canvas.getBoundingClientRect();
-    const { s, ox, oy } = getCameraTransform();
+    const { s, ox, oy, portrait } = getCameraTransform();
+    if (portrait) return { x: rect.left + ox + (WORLD_H - wy) * s, y: rect.top + oy + wx * s };
     return { x: rect.left + ox + wx * s, y: rect.top + oy + wy * s };
   }
   function screenToWorld(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
-    const { s, ox, oy } = getCameraTransform();
+    const { s, ox, oy, portrait } = getCameraTransform();
+    if (portrait) return { x: (clientY - rect.top - oy) / s, y: WORLD_H - (clientX - rect.left - ox) / s };
     return { x: (clientX - rect.left - ox) / s, y: (clientY - rect.top - oy) / s };
   }
 
@@ -10013,6 +10072,7 @@
     else if (t.spec === 'iron_caltrops') { st.bleed = true; }
     else if (t.spec === 'war_drum') { st.buffRate = 0.48; }
     else if (t.spec === 'spirit_drum') { st.healAura = 38; st.dmgReduce = 0.15; }
+    if (t.type === 'drum') { const dBoost = 1 + (saveData.techs.drumAuraBoost || 0) * 0.08; if (st.buffRate) st.buffRate = +(st.buffRate * dBoost).toFixed(2); if (st.healAura) st.healAura = Math.round(st.healAura * dBoost); }
     if (t.tier4) {
       if (st.dmg) st.dmg = Math.round(st.dmg * 1.42);
       if (st.hp) st.hp = Math.round(st.hp * 1.42);
@@ -10058,10 +10118,11 @@
     return { x: bx, y: by, tx: btx, ty: bty };
   }
 
+  function getTowerCost(baseCost) { return Math.max(10, Math.round(baseCost * (1 - (saveData.techs.towerBuildDiscount || 0) * 0.04))); }
   function buildTower(padId, typeKey) {
     const pad = currentMap().pads.find(p => p.id === padId);
     const def = GAME_DATA.TOWERS[typeKey];
-    const cost = def.tiers[0].cost;
+    const cost = getTowerCost(def.tiers[0].cost);
     if (!pad || state.gold < cost) { showToast('Không đủ vàng!'); return; }
     state.gold -= cost;
     state.towers.push({
@@ -10092,14 +10153,14 @@
     const def = GAME_DATA.TOWERS[tower.type];
     if (isTier5) {
       if (!tower.tier4 || tower.tier5) return;
-      const cost5 = 420;
+      const cost5 = getTowerCost(420);
       if (state.gold < cost5) { showToast('Cần 420 Vàng để Thăng Hoa Cấp 5 Tối Thượng!'); return; }
       state.gold -= cost5; tower.spent += cost5; tower.tier5 = true;
       addFloatText(tower.x, tower.y - 52, '🔱 TỐI THƯỢNG CẤP 5!', '#f43f5e');
       state.effects.push({ type: 'ring', x: tower.x, y: tower.y, r: 10, maxR: 85, color: '#f43f5e', life: 0.55 });
     } else if (isTier4) {
       if (!tower.spec || tower.tier4) return;
-      const cost4 = 280;
+      const cost4 = getTowerCost(280);
       if (state.gold < cost4) { showToast('Cần 280 Vàng để Thăng Hoa Cấp 4!'); return; }
       state.gold -= cost4; tower.spent += cost4; tower.tier4 = true;
       addFloatText(tower.x, tower.y - 48, '👑 THĂNG HOA CẤP 4!', '#fde047');
@@ -10111,7 +10172,7 @@
     } else {
       if (tower.tier >= 2 && (!specKey || tower.spec)) return;
       const nextTier = Math.min(2, tower.tier + 1);
-      const cost = specKey ? 210 : def.tiers[nextTier].cost;
+      const cost = getTowerCost(specKey ? 210 : def.tiers[nextTier].cost);
       if (state.gold < cost) { showToast('Không đủ vàng nâng cấp!'); return; }
       state.gold -= cost; tower.spent += cost;
       if (specKey) { tower.spec = specKey; addFloatText(tower.x, tower.y - 45, `✨ ${def.specs.find(s => s.key === specKey).name}!`, '#fde047'); }
@@ -10129,7 +10190,8 @@
   }
 
   function sellTower(tower) {
-    const refund = Math.round(tower.spent * 0.72);
+    const refundRate = 0.72 + (saveData.techs.sellRefund || 0) * 0.04;
+    const refund = Math.round(tower.spent * refundRate);
     state.gold += refund;
     state.troops = state.troops.filter(u => u.towerId !== tower.id);
     state.towers = state.towers.filter(t => t.id !== tower.id);
@@ -10139,7 +10201,7 @@
 
   function summonTroopAt(key, tx, ty) {
     if (state.dropModeActive) { state.dropTroopType = key; state.dropModeActive = false; showToast(`📍 Chạm đường đi để thả ${GAME_DATA.TROOPS[key].name}!`); return; }
-    const def = GAME_DATA.TROOPS[key], count = state.squadMode, totalCost = def.cost * count;
+    const def = GAME_DATA.TROOPS[key], count = state.squadMode, unitCost = Math.max(5, Math.round(def.cost * (1 - (saveData.techs.troopDiscount || 0) * 0.05))), totalCost = unitCost * count;
     if (state.gold < totalCost) { showToast(`Cần ${totalCost} Vàng!`); return; }
     state.gold -= totalCost;
     const trHpMult = 1 + (saveData.techs.troopHp || 0) * 0.15;
@@ -10331,7 +10393,10 @@
     const rKey = dmgType === 'crossbow' ? 'bow' : dmgType;
     let rVal = (rKey && e.resist && typeof e.resist[rKey] === 'number') ? e.resist[rKey] : 0;
     if (e.resistBreakTimer > 0 && rVal > 0) rVal *= 0.5;
-    const dmg = Math.max(1, Math.round(rawDmg * (ignoreArmor ? 1 : (1 - e.armor)) * (1 - rVal)));
+    const armorPierce = source === 'towers' ? (saveData.techs.towerArmorPierce || 0) * 0.06 : 0;
+    const effArmor = Math.max(0, e.armor * (1 - armorPierce));
+    const bossMult = e.isBoss ? (1 + (saveData.techs.bossSlayer || 0) * 0.08) : 1;
+    const dmg = Math.max(1, Math.round(rawDmg * bossMult * (ignoreArmor ? 1 : (1 - effArmor)) * (1 - rVal)));
     if (e.shieldTimer > 0) { if (!e._shCd || state.time - e._shCd > 1.1) { e._shCd = state.time; addFloatText(e.x, e.y - 24, '🛡️ Miễn Thương', '#cbd5e1'); } return; }
     if (rVal >= 0.35 && (!e._resCd || state.time - e._resCd > 1.8)) { e._resCd = state.time; addFloatText(e.x, e.y - 28, '🛡️ Kháng Tháp', '#94a3b8'); }
     else if (rVal <= -0.25 && (!e._weakCd || state.time - e._weakCd > 1.8)) { e._weakCd = state.time; addFloatText(e.x, e.y - 28, '💥 Khắc Chế!', '#fb923c'); }
@@ -10347,7 +10412,7 @@
       spawnParticles(e.x, e.y - 10, '#fde047', e.isBoss ? 30 : 10, e.isBoss ? 130 : 75);
       state.heroes.forEach(h => {
         if (h.deadTimer <= 0 && dist(h, e) <= 260) {
-          h.xp += e.isBoss ? 90 : 18;
+          h.xp += Math.round((e.isBoss ? 90 : 18) * (1 + (saveData.techs.heroEnergyGain || 0) * 0.12));
           if (h.xp >= h.nextXp) {
             h.xp -= h.nextXp; h.battleLevel++; h.nextXp = Math.round(h.nextXp * 1.4);
             h.maxHp = Math.round(h.maxHp * 1.15); h.hp = Math.min(h.maxHp, h.hp + Math.round(h.maxHp * 0.3));
@@ -10392,7 +10457,7 @@
       const sk = state.roadStakes[i]; sk.cd -= dt;
       if (sk.cd <= 0) {
         const hit = state.enemies.find(e => e.hp > 0 && dist(e, sk) <= 32);
-        if (hit) { sk.cd = 0.7; sk.hp--; damageEnemy(hit, 28, true, false, 'towers'); hit.slowTimer = 1.5; hit.slowFactor = 0.4; if (sk.hp <= 0) state.roadStakes.splice(i, 1); }
+        if (hit) { sk.cd = 0.7; sk.hp--; damageEnemy(hit, Math.round(28 * (1 + (saveData.techs.trapPower || 0) * 0.18)), true, false, 'towers'); hit.slowTimer = 1.5; hit.slowFactor = 0.4; if (sk.hp <= 0) state.roadStakes.splice(i, 1); }
       }
     }
     // Citadel Level 4+ Moat Spikes (Hào Chông Cổng Thành)
@@ -10626,7 +10691,7 @@
         if (h.deadTimer <= 0) { h.hp = h.maxHp; h.energy = h.maxEnergy * 0.6; addFloatText(h.x, h.y - 30, 'Hồi Sinh!', '#4ade80'); }
         return;
       }
-      h.energy = Math.min(h.maxEnergy, h.energy + 7.5 * dt);
+      h.energy = Math.min(h.maxEnergy, h.energy + 7.5 * (1 + (saveData.techs.heroEnergyGain || 0) * 0.12) * dt);
       if (h.cd1 > 0) h.cd1 = Math.max(0, h.cd1 - dt);
       if (h.cdUlt > 0) h.cdUlt = Math.max(0, h.cdUlt - dt);
       if (h.atkTimer > 0) h.atkTimer -= dt;
@@ -10924,26 +10989,31 @@
   function render() {
     const dpr = getEffectiveDpr();
     const map = currentMap();
-    const { s, ox, oy } = getCameraTransform();
+    const { s, ox, oy, portrait } = getCameraTransform();
+    _camPortrait = portrait;
     const shkX = 0;
     const shkY = 0;
+    const setCamXform = (targetCtx, dx, dy) => {
+      if (portrait) targetCtx.setTransform(0, s * dpr, -s * dpr, 0, (ox + dx + WORLD_H * s) * dpr, (oy + dy) * dpr);
+      else targetCtx.setTransform(s * dpr, 0, 0, s * dpr, (ox + dx) * dpr, (oy + dy) * dpr);
+    };
 
     if (bgCanvas && bgCtx) {
-      const bgLayerKey = `${map.id}|${bgCanvas.width}x${bgCanvas.height}|${s.toFixed(4)}|${ox.toFixed(1)}|${oy.toFixed(1)}|${ART.towers.enemy_gate?.complete ? 1 : 0}`;
+      const bgLayerKey = `${map.id}|${portrait ? 'P' : 'L'}|${bgCanvas.width}x${bgCanvas.height}|${s.toFixed(4)}|${ox.toFixed(1)}|${oy.toFixed(1)}|${ART.towers.enemy_gate?.complete ? 1 : 0}`;
       if (_lastBgLayerKey !== bgLayerKey) {
         bgCtx.setTransform(1, 0, 0, 1, 0, 0);
         bgCtx.drawImage(getCachedBackdrop(map, bgCanvas.width, bgCanvas.height), 0, 0);
-        bgCtx.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, oy * dpr);
+        setCamXform(bgCtx, 0, 0);
         bgCtx.drawImage(getStaticTerrainCanvas(map), 0, 0);
         _lastBgLayerKey = bgLayerKey;
       }
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform(s * dpr, 0, 0, s * dpr, (ox + shkX) * dpr, (oy + shkY) * dpr);
+      setCamXform(ctx, shkX, shkY);
     } else {
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(getCachedBackdrop(map, canvas.width, canvas.height), 0, 0);
-      ctx.setTransform(s * dpr, 0, 0, s * dpr, (ox + shkX) * dpr, (oy + shkY) * dpr);
+      setCamXform(ctx, shkX, shkY);
       ctx.drawImage(getStaticTerrainCanvas(map), 0, 0);
     }
     drawMapTerrain(map);
@@ -10962,10 +11032,11 @@
     // Interactive Boulder Traps
     state.traps.forEach(tr => {
       const ready = tr.usedWave < state.wave || state.wave === 0;
-      ctx.save(); ctx.fillStyle = ready ? '#78716c' : '#3f3f46'; ctx.strokeStyle = ready ? '#fde047' : '#52525b'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(tr.x, tr.y, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.save(); ctx.translate(tr.x, tr.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = ready ? '#78716c' : '#3f3f46'; ctx.strokeStyle = ready ? '#fde047' : '#52525b'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(0, 0, 18, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fef08a'; ctx.font = 'bold 10px Inter'; ctx.textAlign = 'center';
-      ctx.fillText(ready ? '🪨 Đá' : '⏳', tr.x, tr.y + 4); ctx.restore();
+      ctx.fillText(ready ? '🪨 Đá' : '⏳', 0, 4); ctx.restore();
     });
     // Placeable Road Stakes
     state.roadStakes.forEach(sk => {
@@ -10975,9 +11046,10 @@
     });
     // Boss Loot Chests
     state.chests.forEach(ch => {
-      ctx.save(); ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
-      ctx.fillRect(ch.x - 14, ch.y - 12, 28, 22); ctx.strokeRect(ch.x - 14, ch.y - 12, 28, 22);
-      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('💎', ch.x, ch.y + 4); ctx.restore();
+      ctx.save(); ctx.translate(ch.x, ch.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = '#b45309'; ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2;
+      ctx.fillRect(-14, -12, 28, 22); ctx.strokeRect(-14, -12, 28, 22);
+      ctx.fillStyle = '#fef08a'; ctx.font = 'bold 12px Inter'; ctx.textAlign = 'center'; ctx.fillText('💎', 0, 4); ctx.restore();
     });
 
     const drawables = [];
@@ -10999,7 +11071,7 @@
   
   let _terrainCacheCanvas = null, _terrainCacheKey = '';
   function getStaticTerrainCanvas(map) {
-    const key = map.id + '|' + (ART.towers.enemy_gate?.complete ? 1 : 0);
+    const key = map.id + '|' + (_camPortrait ? 'P' : 'L') + '|' + (ART.towers.enemy_gate?.complete ? 1 : 0);
     if (_terrainCacheCanvas && _terrainCacheKey === key) return _terrainCacheCanvas;
     if (!_terrainCacheCanvas) _terrainCacheCanvas = document.createElement('canvas');
     _terrainCacheCanvas.width = WORLD_W; _terrainCacheCanvas.height = WORLD_H;
@@ -11183,10 +11255,11 @@
     // Village huts
     if (map.features.village) {
       map.features.village.forEach(v => {
-        ctx.save(); ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(v.x - 24, v.y - 10, 54, 34);
+        ctx.save(); ctx.translate(v.x, v.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(-24, -10, 54, 34);
         ctx.fillStyle = '#78350f'; ctx.strokeStyle = '#1c1008'; ctx.lineWidth = 2;
-        ctx.fillRect(v.x - 22, v.y - 14, 44, 28); ctx.strokeRect(v.x - 22, v.y - 14, 44, 28);
-        ctx.fillStyle = '#a16207'; ctx.beginPath(); ctx.moveTo(v.x - 28, v.y - 14); ctx.lineTo(v.x, v.y - 36); ctx.lineTo(v.x + 28, v.y - 14); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.fillRect(-22, -14, 44, 28); ctx.strokeRect(-22, -14, 44, 28);
+        ctx.fillStyle = '#a16207'; ctx.beginPath(); ctx.moveTo(-28, -14); ctx.lineTo(0, -36); ctx.lineTo(28, -14); ctx.closePath(); ctx.fill(); ctx.stroke();
         ctx.restore();
       });
     }
@@ -11201,14 +11274,14 @@
   function drawEnemyGate(p0) {
     const spr = ART.towers.enemy_gate;
     if (spr && spr.complete && spr.naturalWidth) {
-      ctx.save();
-      ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.ellipse(p0.x + 4, p0.y + 18, 42, 14, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.drawImage(spr, p0.x - 52, p0.y - 78, 108, 104);
+      ctx.save(); ctx.translate(p0.x, p0.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+      ctx.fillStyle = 'rgba(0,0,0,0.38)'; ctx.beginPath(); ctx.ellipse(4, 18, 42, 14, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.drawImage(spr, -52, -78, 108, 104);
       ctx.restore();
       return;
     }
-    ctx.save();
-    ctx.fillStyle = '#472814'; ctx.fillRect(p0.x - 32, p0.y - 38, 12, 64);
+    ctx.save(); ctx.translate(p0.x, p0.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = '#472814'; ctx.fillRect(-32, -38, 12, 64);
     ctx.restore();
   }
 
@@ -11221,17 +11294,19 @@
       ctx.fillStyle = 'rgba(251, 146, 60, 0.10)'; ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)'; ctx.lineWidth = 2.2;
       ctx.beginPath(); ctx.arc(endPt.x, endPt.y, tier.range, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(cx + 18, cy + 48, 78 * lvScale, 26 * lvScale, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.translate(cx, cy);
+    if (_camPortrait) ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.45)'; ctx.beginPath(); ctx.ellipse(18, 48, 78 * lvScale, 26 * lvScale, 0, 0, Math.PI * 2); ctx.fill();
     if (tier.level >= 3) {
       ctx.strokeStyle = 'rgba(250, 204, 21, 0.55)'; ctx.lineWidth = 2.5;
-      ctx.beginPath(); ctx.ellipse(cx + 18, cy + 48, 84 * lvScale, 29 * lvScale, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(18, 48, 84 * lvScale, 29 * lvScale, 0, 0, Math.PI * 2); ctx.stroke();
     }
     const spr = ART.towers.citadel;
     if (spr && spr.complete && spr.naturalWidth) {
       const w = 184 * lvScale, h = 184 * lvScale;
-      ctx.drawImage(spr, cx - 64 - (w - 184) * 0.4, cy - 128 - (h - 184) * 0.5, w, h);
+      ctx.drawImage(spr, -64 - (w - 184) * 0.4, -128 - (h - 184) * 0.5, w, h);
     } else {
-      ctx.fillStyle = '#6e675e'; ctx.fillRect(cx - 22, cy - 126, 70, 232);
+      ctx.fillStyle = '#6e675e'; ctx.fillRect(-22, -126, 70, 232);
     }
 
     // Mounted Citadel Cannons (1..3 based on wall level)
@@ -11239,7 +11314,7 @@
     const kick = state.citadel.recoil > 0 ? Math.sin((state.citadel.recoil / 0.22) * Math.PI) * 7 : 0;
     const offsets = tier.cannons === 1 ? [0] : (tier.cannons === 2 ? [-36, 36] : [-48, 0, 48]);
     offsets.forEach(dy => {
-      const px = cx - 22 + kick, py = cy + dy - 16;
+      const px = -22 + kick, py = dy - 16;
       if (cannonSpr && cannonSpr.complete && cannonSpr.naturalWidth) {
         ctx.drawImage(cannonSpr, px - 24, py - 32, 48, 48);
       } else {
@@ -11251,23 +11326,23 @@
     const badgeTxt = `🏰 Thành C${tier.level} • ${tier.cannons} Pháo`;
     ctx.font = 'bold 10px Inter';
     const bw = Math.max(106, Math.ceil(ctx.measureText(badgeTxt).width + 18));
-    const bx = Math.min(WORLD_W - bw - 8, Math.max(8, cx + 10 - bw / 2));
+    const bx = _camPortrait ? -bw / 2 : (Math.min(WORLD_W - bw - 8, Math.max(8, cx + 10 - bw / 2)) - cx);
     ctx.fillStyle = 'rgba(16, 12, 8, 0.92)'; ctx.strokeStyle = '#e5b85c'; ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.roundRect(bx, cy + 54, bw, 21, 8); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.roundRect(bx, 54, bw, 21, 8); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#fde047'; ctx.textAlign = 'center';
-    ctx.fillText(badgeTxt, bx + bw / 2, cy + 68);
+    ctx.fillText(badgeTxt, bx + bw / 2, 68);
     ctx.restore();
   }
 
   function drawBambooTree(x, y) {
-    ctx.save();
+    ctx.save(); ctx.translate(x, y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
     const sway = Math.sin(state.time * 1.9 + x * 0.05) * 2.8;
     // Soft ambient ground shadow
     ctx.fillStyle = 'rgba(8, 16, 6, 0.28)';
-    ctx.beginPath(); ctx.ellipse(x + 6, y + 6, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(6, 6, 24, 9, 0, 0, Math.PI * 2); ctx.fill();
     // Bamboo stalks with warm olive-green culms
     for (let i = -1; i <= 1; i++) {
-      const bx = x + i * 7, by = y + Math.abs(i) * 3;
+      const bx = i * 7, by = Math.abs(i) * 3;
       const tx = bx + i * 5 + sway, ty = by - (42 - Math.abs(i) * 5);
       ctx.strokeStyle = '#2d5a27'; ctx.lineWidth = 3.2;
       ctx.beginPath(); ctx.moveTo(bx, by); ctx.quadraticCurveTo(bx + i * 3 + sway * 0.5, by - 22, tx, ty); ctx.stroke();
@@ -11284,7 +11359,7 @@
     ];
     puffs.forEach(p => {
       ctx.fillStyle = p.c;
-      ctx.beginPath(); ctx.ellipse(x + p.dx, y + p.dy, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(p.dx, p.dy, p.rx, p.ry, 0, 0, Math.PI * 2); ctx.fill();
     });
     ctx.restore();
   }
@@ -11307,8 +11382,11 @@
     const night = isNightStage(map);
     if (night) {
       ctx.save();
+      ctx.save();
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = 'rgba(7, 13, 36, 0.44)';
-      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.restore();
 
       const t = performance.now() * 0.006;
       const torchSpr = getGlowSprite('torch');
@@ -11320,12 +11398,14 @@
       };
 
       const drawTorchPost = (tx, ty) => {
-        ctx.fillStyle = '#451a03'; ctx.fillRect(tx - 2, ty - 20, 4, 20);
+        ctx.save(); ctx.translate(tx, ty); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = '#451a03'; ctx.fillRect(-2, -20, 4, 20);
         const fl = 5 + Math.sin(t * 3.1 + tx) * 2;
         ctx.fillStyle = '#f97316';
-        ctx.beginPath(); ctx.arc(tx, ty - 22, fl * 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -22, fl * 0.9, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fef08a';
-        ctx.beginPath(); ctx.arc(tx, ty - 23, fl * 0.45, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(0, -23, fl * 0.45, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
       };
 
       ctx.globalCompositeOperation = 'screen';
@@ -11354,32 +11434,32 @@
       if (state.towers.some(t => t.padId === p.id)) return;
       const obs = state.obstacles && state.obstacles[p.id];
       if (obs && !obs.cleared) {
-        ctx.save();
+        ctx.save(); ctx.translate(p.x, p.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
         ctx.fillStyle = obs.type === 'rock' ? '#57534e' : '#14532d';
-        ctx.beginPath(); ctx.ellipse(p.x, p.y, 26, 17, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(0, 0, 26, 17, 0, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.stroke();
         ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(obs.type === 'rock' ? '🪨' : '🌿', p.x, p.y - 2);
+        ctx.fillText(obs.type === 'rock' ? '🪨' : '🌿', 0, -2);
         ctx.restore();
         return;
       }
       const sel = state.selectedPadId === p.id;
-      ctx.save();
+      ctx.save(); ctx.translate(p.x, p.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
       // Ambient ground shadow
       ctx.fillStyle = 'rgba(0,0,0,0.38)';
-      ctx.beginPath(); ctx.ellipse(p.x, p.y + 4, 30, 18, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(0, 4, 30, 18, 0, 0, Math.PI * 2); ctx.fill();
       // Beveled carved stone plinth
       ctx.fillStyle = sel ? 'rgba(120, 82, 22, 0.92)' : 'rgba(42, 34, 26, 0.9)';
       ctx.strokeStyle = sel ? '#fde047' : 'rgba(212, 175, 55, 0.78)'; ctx.lineWidth = sel ? 2.6 : 1.8;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 27, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, 27, 16, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
       // Inner bronze rune ring
       ctx.strokeStyle = sel ? 'rgba(254, 240, 138, 0.85)' : `rgba(245, 196, 81, ${0.32 * pulse})`;
       ctx.lineWidth = 1.2;
-      ctx.beginPath(); ctx.ellipse(p.x, p.y, 20, 11.5, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.ellipse(0, 0, 20, 11.5, 0, 0, Math.PI * 2); ctx.stroke();
       // Crisp '+' build emblem
       ctx.fillStyle = sel ? '#ffffff' : `rgba(254, 240, 138, ${0.72 + 0.28 * pulse})`;
       ctx.font = 'bold 17px Inter'; ctx.textAlign = 'center';
-      ctx.fillText('+', p.x, p.y + 6);
+      ctx.fillText('+', 0, 6);
       ctx.restore();
     });
   }
@@ -11396,6 +11476,7 @@
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(t.rallyX - t.x, t.rallyY - t.y); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = 'rgba(74, 222, 128, 0.35)'; ctx.beginPath(); ctx.ellipse(t.rallyX - t.x, t.rallyY - t.y, 16, 8, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     }
+    if (_camPortrait) ctx.rotate(-Math.PI / 2);
 
     const nowSec = performance.now() * 0.001;
     let sprKey = 'watchtower';
@@ -11572,7 +11653,7 @@
   }
 
   function drawRealisticHero(h) {
-    ctx.save(); ctx.translate(h.x, h.y);
+    ctx.save(); ctx.translate(h.x, h.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
     const breath = h.animState === 'walk' ? Math.abs(Math.sin(h.animTime * 11)) * 3.5 : Math.sin(h.animTime * 3) * 1.2;
     const lunge = h.animState === 'attack' ? Math.sin(h.animTime * 16) * 4 : 0;
     const sel = state.selectedHeroId === h.id, f = h.facing;
@@ -11658,7 +11739,7 @@
   }
 
   function drawRealisticUnit(u, isAlly) {
-    ctx.save(); ctx.translate(u.x, u.y);
+    ctx.save(); ctx.translate(u.x, u.y); if (_camPortrait) ctx.rotate(-Math.PI / 2);
     if (!isAlly && !u.revealed) ctx.globalAlpha = 0.35;
     const sz = u.size || 13, f = u.facing || (isAlly ? -1 : 1);
     const isMoving = u.animState !== 'attack';
@@ -11827,18 +11908,19 @@
       ctx.restore();
     });
   }
-  function drawFloatTexts() { state.floatTexts.forEach(ft => { ctx.save(); ctx.globalAlpha = clamp(ft.life, 0, 1); ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center'; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 3; ctx.strokeText(ft.text, ft.x, ft.y); ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y); ctx.restore(); }); }
+  function drawFloatTexts() { state.floatTexts.forEach(ft => { ctx.save(); ctx.translate(ft.x, ft.y); if (_camPortrait) ctx.rotate(-Math.PI / 2); ctx.globalAlpha = clamp(ft.life, 0, 1); ctx.font = 'bold 13px Inter'; ctx.textAlign = 'center'; ctx.strokeStyle = 'rgba(0,0,0,0.85)'; ctx.lineWidth = 3; ctx.strokeText(ft.text, 0, 0); ctx.fillStyle = ft.color; ctx.fillText(ft.text, 0, 0); ctx.restore(); }); }
 
   function drawSpeeches() {
     state.speeches.forEach(sp => {
-      ctx.save(); ctx.globalAlpha = clamp(sp.life, 0, 1);
+      ctx.save(); ctx.translate(sp.x, sp.y - 12); if (_camPortrait) ctx.rotate(-Math.PI / 2);
+      ctx.globalAlpha = clamp(sp.life, 0, 1);
       ctx.font = 'bold 11px Inter';
-      const w = Math.min(260, ctx.measureText(sp.text).width + 18);
-      const bx = clamp(sp.x - w / 2, 12, WORLD_W - w - 12), by = clamp(sp.y - 24, 14, WORLD_H - 60);
+      const w = Math.min(240, ctx.measureText(sp.text).width + 18);
+      const bx = -w / 2, by = -12;
       ctx.fillStyle = 'rgba(18, 14, 10, 0.92)'; ctx.strokeStyle = '#facc15'; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.roundRect(bx, by, w, 24, 8); ctx.fill(); ctx.stroke();
       ctx.fillStyle = '#fef08a'; ctx.textAlign = 'center';
-      ctx.fillText(sp.text, bx + w / 2, by + 16, w - 10);
+      ctx.fillText(sp.text, 0, by + 16, w - 10);
       ctx.restore();
     });
   }
@@ -11860,7 +11942,7 @@
     for (const tr of state.traps) {
       if (dist(pt, tr) <= 30 && (tr.usedWave < state.wave || state.wave === 0)) {
         tr.usedWave = state.wave || 1;
-        state.enemies.forEach(e => { if (dist(e, tr) <= 130) { damageEnemy(e, 140, true, true, 'towers'); e.stunTimer = 1.5; } });
+        state.enemies.forEach(e => { if (dist(e, tr) <= 130) { damageEnemy(e, Math.round(140 * (1 + (saveData.techs.trapPower || 0) * 0.18)), true, true, 'towers'); e.stunTimer = 1.5; } });
         state.effects.push({ type: 'shockwave', x: tr.x, y: tr.y, r: 10, maxR: 130, color: '#a8a29e', life: 0.45 });
         SFX.play('fire'); showToast('🪨 Bãi Đá Lăn nghiền nát quân địch!'); return;
       }
@@ -11973,14 +12055,14 @@
       const sel = state.selectedHeroId === h.id;
       const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
       return `
-      <div class="flex items-center gap-1 px-1.5 py-1 rounded-xl border ${sel ? 'border-amber-400 bg-amber-950/60' : 'border-stone-700 bg-stone-900/80'} flex-1 min-w-[144px] sm:min-w-[152px] shrink-0">
+      <div class="flex items-center gap-1 px-1.5 py-1 rounded-xl border ${sel ? 'border-amber-400 bg-amber-950/60' : 'border-stone-700 bg-stone-900/80'} flex-1 min-w-[178px] sm:min-w-[172px] shrink-0">
         <button data-select-hero="${h.id}" class="flex items-center gap-1.5 text-left min-w-0 flex-1">
           <img src="${pSrc}" alt="${h.name}" class="w-7 h-8 sm:w-8 sm:h-9 rounded-lg object-cover shrink-0 border ${sel ? 'border-amber-300' : 'border-amber-600/60'}" />
           <div class="min-w-0 flex-1">
             <div class="text-[10px] sm:text-[11px] font-bold text-amber-100 leading-tight truncate">${h.name}</div>
             <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="hhp-${h.id}" class="h-full bg-emerald-400" style="width:${(h.hp/h.maxHp)*100}%"></div></div>
             <div class="w-full h-1 bg-stone-800 rounded-full overflow-hidden my-0.5"><div id="hen-${h.id}" class="h-full bg-sky-400" style="width:${(h.energy/h.maxEnergy)*100}%"></div></div>
-            <div id="hstatus-${h.id}" class="text-[9px] text-amber-200/80 leading-none">${h.deadTimer > 0 ? `Hồi: ${Math.ceil(h.deadTimer)}s` : `Cấp ${h.battleLevel}`}</div>
+            <div id="hstatus-${h.id}" class="text-[9px] text-amber-200/80 leading-none whitespace-nowrap">${h.deadTimer > 0 ? `Hồi: ${Math.ceil(h.deadTimer)}s` : `Cấp ${h.battleLevel}`}</div>
           </div>
         </button>
         <button data-skill1="${h.id}" class="p-0 relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-sky-950 hover:bg-sky-900 border border-sky-400/70 flex items-center justify-center shrink-0 overflow-hidden" title="${h.skill1.name}"><img src="${ART_DATA.icons.s_binh_phap}" class="w-full h-full object-cover object-center block pointer-events-none" /><span id="cd1-${h.id}" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white text-outline"></span></button>
@@ -12013,7 +12095,7 @@
     };
     document.getElementById('troop-bar').innerHTML = Object.values(GAME_DATA.TROOPS).map(tr => `
       <button data-troop="${tr.id}" class="px-1.5 py-1 rounded-xl bg-stone-900/95 hover:bg-amber-950/80 border border-amber-500/45 text-left shrink-0 min-h-[44px] flex flex-col justify-center">
-        <div class="flex items-center gap-1 text-[11px] font-extrabold text-amber-200"><img src="${iconImgs[tr.id]}" class="w-4 h-4 object-contain" /><span>${tr.cost * state.squadMode}</span></div>
+        <div class="flex items-center gap-1 text-[11px] font-extrabold text-amber-200"><img src="${iconImgs[tr.id]}" class="w-4 h-4 object-contain" /><span>${Math.max(5, Math.round(tr.cost * (1 - (saveData.techs.troopDiscount || 0) * 0.05))) * state.squadMode}</span></div>
         <div class="text-[10px] text-stone-200 font-semibold">${tr.name}</div>
       </button>`).join('');
     document.querySelectorAll('[data-troop]').forEach(b => b.addEventListener('click', () => summonTroop(b.dataset.troop)));
@@ -12042,7 +12124,7 @@
       });
     } else if (!existing) {
       titleEl.textContent = 'Xây Tháp Quanh Ô'; descEl.textContent = 'Chọn 1 trong 7 tháp phòng thủ:'; opts.className = 'grid grid-cols-3 gap-1.5';
-      opts.innerHTML = Object.values(GAME_DATA.TOWERS).map(t => `<button data-build="${t.id}" class="p-1.5 rounded-xl bg-stone-900 hover:bg-amber-950/60 border border-amber-500/40 text-left"><div class="flex justify-between text-xs font-bold text-amber-200"><span>${t.icon}</span><span>${t.tiers[0].cost}🪙</span></div><div class="text-[10px] font-semibold text-stone-200 truncate">${t.name}</div></button>`).join('');
+      opts.innerHTML = Object.values(GAME_DATA.TOWERS).map(t => `<button data-build="${t.id}" class="p-1.5 rounded-xl bg-stone-900 hover:bg-amber-950/60 border border-amber-500/40 text-left"><div class="flex justify-between text-xs font-bold text-amber-200"><span>${t.icon}</span><span>${getTowerCost(t.tiers[0].cost)}🪙</span></div><div class="text-[10px] font-semibold text-stone-200 truncate">${t.name}</div></button>`).join('');
       opts.querySelectorAll('[data-build]').forEach(b => b.addEventListener('click', () => buildTower(padId, b.dataset.build)));
     } else {
       const def = GAME_DATA.TOWERS[existing.type], st = getTowerStats(existing), modes = { first: 'Gần Thành', strong: 'Máu Nhiều', fast: 'Chạy Nhanh' };
@@ -12050,18 +12132,18 @@
       descEl.textContent = existing.type === 'drum' ? `Tốc đánh: +${Math.round((st.buffRate||0)*100)}% • Hồi: +${st.healAura||0}/s • Tầm: ${st.range}` : `ST: ${st.dmg || '-'} • Tầm: ${st.range}`;
       opts.className = 'grid grid-cols-2 gap-1.5';
       let html = '';
-      if (existing.tier < 2) html += `<button id="tp-upg" class="btn-gold p-2 rounded-xl text-xs">⬆️ Nâng Cấp (${def.tiers[existing.tier + 1].cost}🪙)</button>`;
-      else if (!existing.spec) html += def.specs.map(spItem => `<button data-spec="${spItem.key}" class="btn-gold p-1.5 rounded-xl text-[10px] text-left">✦ ${spItem.name} (210🪙)<div class="font-normal text-[9px] text-stone-900">${spItem.desc}</div></button>`).join('');
+      if (existing.tier < 2) html += `<button id="tp-upg" class="btn-gold p-2 rounded-xl text-xs">⬆️ Nâng Cấp (${getTowerCost(def.tiers[existing.tier + 1].cost)}🪙)</button>`;
+      else if (!existing.spec) html += def.specs.map(spItem => `<button data-spec="${spItem.key}" class="btn-gold p-1.5 rounded-xl text-[10px] text-left">✦ ${spItem.name} (${getTowerCost(210)}🪙)<div class="font-normal text-[9px] text-stone-900">${spItem.desc}</div></button>`).join('');
       else {
         const otherSpec = def.specs.find(s => s.key !== existing.spec);
-        if (!existing.tier4) html += `<button id="tp-tier4" class="btn-gold p-2 rounded-xl text-xs">👑 Cấp 4 (280🪙)</button>`;
-        else if (!existing.tier5) html += `<button id="tp-tier5" class="btn-gold p-2 rounded-xl text-xs">🔱 Cấp 5 (420🪙)</button>`;
+        if (!existing.tier4) html += `<button id="tp-tier4" class="btn-gold p-2 rounded-xl text-xs">👑 Cấp 4 (${getTowerCost(280)}🪙)</button>`;
+        else if (!existing.tier5) html += `<button id="tp-tier5" class="btn-gold p-2 rounded-xl text-xs">🔱 Cấp 5 (${getTowerCost(420)}🪙)</button>`;
         if (otherSpec) html += `<button data-switch-spec="${otherSpec.key}" class="p-2 rounded-xl bg-sky-950/80 border border-sky-400/50 text-sky-200 text-[11px] font-bold">🔄 Đổi ${otherSpec.name} (60🪙)</button>`;
       }
       html += `<button id="tp-mode" class="p-2 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-bold">🎯 ${modes[existing.targetMode]}</button>`;
       if (existing.type === 'shield') html += `<button id="tp-rally" class="p-2 rounded-xl bg-emerald-900/70 border border-emerald-400/50 text-xs font-bold">🚩 Điểm Tập Kết</button>`;
       html += `<button id="tp-move" class="p-2 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-bold">🚚 Di Dời (25🪙)</button>`;
-      html += `<button id="tp-sell" class="btn-crimson p-2 rounded-xl text-xs">💰 Bán (+${Math.round(existing.spent * 0.72)}🪙)</button>`;
+      html += `<button id="tp-sell" class="btn-crimson p-2 rounded-xl text-xs">💰 Bán (+${Math.round(existing.spent * (0.72 + (saveData.techs.sellRefund || 0) * 0.04))}🪙)</button>`;
       opts.innerHTML = html;
       document.getElementById('tp-upg')?.addEventListener('click', () => upgradeTower(existing));
       opts.querySelectorAll('[data-spec]').forEach(b => b.addEventListener('click', () => upgradeTower(existing, b.dataset.spec)));
@@ -12285,8 +12367,9 @@
             <div class="text-emerald-100">${h.bossCounter.effectDesc}</div>
           </div>` : ''}
           ${relic ? `<div class="p-2.5 rounded-xl bg-indigo-950/40 border border-indigo-400/40">
-            <div class="font-bold text-indigo-300 mb-0.5">🔮 Bảo Vật Đang Đeo: ${relic.name} (Cấp ${relicLvl}/5)</div>
+            <div class="font-bold text-indigo-300 mb-0.5">${relic.icon || '🔮'} Vũ Khí / Bảo Vật: ${relic.name} (Cấp ${relicLvl}/5)</div>
             <div class="text-indigo-100">Hiệu ứng gốc: ${relic.bonus} (Hệ số C${relicLvl}: x${rScale.toFixed(2)})</div>
+            ${relic.lore ? `<div class="text-[11px] text-indigo-200/80 mt-0.5 italic">${relic.lore}</div>` : ''}
           </div>` : ''}
         </div>
 
@@ -12416,7 +12499,7 @@
   let activeTechCat = 'all';
   function showTechModal() {
     const cats = [
-      { id: 'all', label: '🌟 Tất Cả (12)' },
+      { id: 'all', label: `🌟 Tất Cả (${GAME_DATA.TECHS.length})` },
       { id: 'tower', label: '⚔️ Công Trình & Tháp' },
       { id: 'army', label: '🦸 Tướng & Quân Sĩ' },
       { id: 'economy', label: '🏰 Thành & Kinh Tế' }
@@ -12571,6 +12654,7 @@
         <button id="lore-tab-myth" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${tab === 'myth' ? 'bg-yellow-500/25 border-yellow-400 text-yellow-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">⚡ Truyền Thuyết (${mythHeroes.length})</button>
         <button id="lore-tab-enemies" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${tab === 'enemies' ? 'bg-rose-500/25 border-rose-400 text-rose-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">👹 Quân Địch (${enemiesList.length})</button>
         <button id="lore-tab-towers" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${tab === 'towers' ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">🗼 7 Loại Tháp (${towersList.length})</button>
+        <button id="lore-tab-relics" class="px-2.5 py-1.5 rounded-lg text-xs font-bold border ${tab === 'relics' ? 'bg-indigo-500/25 border-indigo-400 text-indigo-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">🗡️ Vũ Khí (${RELICS.length})</button>
       </div>`;
     let bodyHtml = '';
     if (tab === 'enemies') {
@@ -12585,6 +12669,13 @@
           <div class="text-[11px] text-emerald-300">Khắc chế (Yếu): ${weak}</div>
         </div>`;
       }).join('')}</div>`;
+        } else if (tab === 'relics') {
+      bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${RELICS.map(r => `
+        <div class="p-2.5 rounded-xl bg-stone-900/80 border border-indigo-500/35 text-xs space-y-1">
+          <div class="font-bold text-indigo-300">${r.icon || '🗡️'} ${r.name}</div>
+          <div class="text-amber-300 font-semibold text-[11px]">${r.bonus}</div>
+          <div class="text-stone-300 text-[11px]">${r.lore || ''}</div>
+        </div>`).join('')}</div>`;
     } else if (tab === 'towers') {
       bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${towersList.map(tw => `
         <div class="p-2.5 rounded-xl bg-stone-900/80 border border-sky-500/30 text-xs space-y-1">
@@ -12606,6 +12697,7 @@
     document.getElementById('lore-tab-myth')?.addEventListener('click', () => showLoreModal('myth'));
     document.getElementById('lore-tab-enemies')?.addEventListener('click', () => showLoreModal('enemies'));
     document.getElementById('lore-tab-towers')?.addEventListener('click', () => showLoreModal('towers'));
+    document.getElementById('lore-tab-relics')?.addEventListener('click', () => showLoreModal('relics'));
     document.querySelectorAll('[data-lore-hero]').forEach(el => el.addEventListener('click', () => showHeroDetailModal(el.dataset.loreHero, 'lore:' + tab)));
   }
 
@@ -13077,7 +13169,8 @@ NOTIFY pgrst, 'reload schema';`;
     document.getElementById('btn-auto-hero').addEventListener('click', () => { state.autoHero = !state.autoHero; document.getElementById('btn-auto-hero').classList.toggle('bg-amber-800', state.autoHero); showToast(state.autoHero ? '🤖 Tướng Tự Động: BẬT' : '🤖 Tướng Tự Động: TẮT'); });
     document.getElementById('btn-hero-combo').addEventListener('click', triggerHeroCombo);
     document.getElementById('btn-place-stakes').addEventListener('click', () => { state.placeStakesMode = !state.placeStakesMode; showToast('🪵 Chạm đường đi để đặt Cọc Gỗ (45🪙)!'); });
-    document.getElementById('btn-lore-modal').addEventListener('click', showLoreModal);
+    document.getElementById('btn-lore-modal')?.addEventListener('click', showLoreModal);
+    document.getElementById('btn-intro-lore')?.addEventListener('click', showLoreModal);
     document.getElementById('btn-hud-hide').addEventListener('click', () => { state.hudHidden = !state.hudHidden; document.getElementById('hud-footer').classList.toggle('opacity-20', state.hudHidden); });
     document.getElementById('btn-skip-tut').addEventListener('click', () => { saveData.tutorialDone = true; persistSave(); document.getElementById('tutorial-box').classList.add('hidden'); });
     document.getElementById('btn-pause').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️'; showToast(state.paused ? '⏸️ Tạm Dừng Chiến Thuật (vẫn xây & nâng cấp trụ được!)' : '▶️ Tiếp Tục Chiến Đấu!'); });
@@ -13087,11 +13180,15 @@ NOTIFY pgrst, 'reload schema';`;
     document.getElementById('btn-zoom-reset').addEventListener('click', resetCameraDefault);
     document.getElementById('tp-close').addEventListener('click', closeTowerPanel);
     document.getElementById('btn-citadel-hud').addEventListener('click', () => { if (state.started) openCitadelPanel(); });
-    document.getElementById('btn-heroes-modal').addEventListener('click', showHeroesModal);
-    document.getElementById('btn-tech-modal').addEventListener('click', showTechModal);
-    document.getElementById('btn-achieve-modal').addEventListener('click', showAchieveModal);
-    document.getElementById('btn-army-modal').addEventListener('click', showArmyModal);
-    document.getElementById('btn-help-modal').addEventListener('click', showHelpModal);
+    document.getElementById('btn-heroes-modal')?.addEventListener('click', showHeroesModal);
+    document.getElementById('btn-tech-modal')?.addEventListener('click', showTechModal);
+    document.getElementById('btn-achieve-modal')?.addEventListener('click', showAchieveModal);
+    document.getElementById('btn-army-modal')?.addEventListener('click', showArmyModal);
+    document.getElementById('btn-help-modal')?.addEventListener('click', showHelpModal);
+    document.getElementById('btn-intro-tech')?.addEventListener('click', showTechModal);
+    document.getElementById('btn-intro-achieve')?.addEventListener('click', showAchieveModal);
+    document.getElementById('btn-intro-army')?.addEventListener('click', showArmyModal);
+    document.getElementById('btn-battle-home')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} returnToHome(); });
     document.getElementById('modal-close').addEventListener('click', closeModal);
     document.getElementById('modal-backdrop').addEventListener('click', e => { if (e.target.id === 'modal-backdrop') closeModal(); });
     updateRotateTip();
