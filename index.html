@@ -43,7 +43,7 @@
     }
     .safe-top { padding-top: max(0.4rem, env(safe-area-inset-top)); padding-left: max(0.5rem, env(safe-area-inset-left)); padding-right: max(0.5rem, env(safe-area-inset-right)); }
     body.in-canvas .safe-top { padding-left: max(3.5rem, env(safe-area-inset-left)); }
-    .safe-bottom { padding-bottom: max(0.45rem, env(safe-area-inset-bottom)); padding-left: max(0.5rem, env(safe-area-inset-left)); padding-right: max(0.5rem, env(safe-area-inset-right)); }
+    .safe-bottom { padding-bottom: 0px; padding-left: max(0.35rem, env(safe-area-inset-left)); padding-right: max(0.35rem, env(safe-area-inset-right)); }
     .font-display { font-family: 'Merriweather', Georgia, serif; }
     .text-outline { text-shadow: 0 2px 3px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.8); }
     .hud-card {
@@ -172,10 +172,7 @@
     </div>
 
     <div id="hud-util-card" class="order-2 sm:order-3 hud-card rounded-2xl px-1 py-0.5 flex items-center gap-0.5 pointer-events-auto shrink-0">
-      <button id="btn-hud-hide" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Thu gọn HUD">👁️</button>
-      <button id="btn-mute" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Âm thanh">🔊</button>
-      <button id="btn-fullscreen" class="w-7 h-7 rounded-lg hover:bg-stone-800 text-xs flex items-center justify-center" title="Toàn màn hình">⛶</button>
-      <button id="btn-battle-home" class="w-7 h-7 rounded-lg hover:bg-amber-900/50 text-xs flex items-center justify-center" title="Về Trang Chủ">🏠</button>
+      <button id="btn-battle-settings" class="w-8 h-7 rounded-lg hover:bg-amber-900/50 text-sm flex items-center justify-center" title="Cài Đặt">⚙️</button>
     </div>
   </header>
 
@@ -288,21 +285,21 @@
       <!-- Fixed Sử Đồ Đại Việt (1 Era at a time, zero scroll) -->
       <div id="intro-maps" class="w-full overflow-hidden rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner"></div>
 
-      <!-- Đội Hình & Tiến Độ -->
+      <!-- Đội Hình, Ô Vật Phẩm Truyền Thuyết & Tiến Độ -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs pt-0.5">
         <span class="text-amber-200 font-bold">⚔️ Đội hình:</span>
         <span id="intro-heroes-label" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-300 font-semibold">Trần Hưng Đạo & Lý Thường Kiệt</span>
         <span id="intro-lock-note" class="px-2.5 py-1 rounded-lg bg-stone-900/90 border border-stone-700 text-stone-300 font-semibold">🔒 Vượt ải trước để mở ải sau</span>
       </div>
+      <div id="intro-relic-slots" class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px]"></div>
 
       <!-- Kho & Tiện Ích Trang Chủ (Tướng, Công Nghệ, Huy Chương, Sách, Cài Đặt) -->
-      <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] sm:text-xs">
-        <button id="btn-intro-pick-heroes" class="px-2 py-1.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-100 font-bold truncate">👑 Tướng (36)</button>
-        <button id="btn-intro-tech" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold truncate">⚒️ Công Nghệ</button>
-        <button id="btn-intro-achieve" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-yellow-200 font-bold truncate">🏅 Huy Chương</button>
-        <button id="btn-intro-army" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-emerald-500/40 text-emerald-200 font-bold truncate">🛡️ Binh Chủng</button>
-        <button id="btn-intro-lore" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-sky-500/40 text-sky-200 font-bold truncate">📖 Sách & Vũ Khí</button>
-        <button id="btn-intro-settings" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-500/60 text-stone-100 font-bold truncate">⚙️ Cài Đặt</button>
+      <div class="flex flex-wrap justify-center gap-1.5 text-[11px] sm:text-xs">
+        <button id="btn-intro-pick-heroes" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-100 font-bold truncate">👑 Tướng (36)</button>
+        <button id="btn-intro-tech" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold truncate">⚒️ Công Nghệ</button>
+        <button id="btn-intro-achieve" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-yellow-200 font-bold truncate">🏅 Huy Chương</button>
+        <button id="btn-intro-lore" class="w-[46%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-sky-500/40 text-sky-200 font-bold truncate">📖 Sách & Vũ Khí</button>
+        <button id="btn-intro-settings" class="w-[46%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-500/60 text-stone-100 font-bold truncate">⚙️ Cài Đặt</button>
       </div>
       <div class="flex justify-center">
         <button id="btn-ios-pwa-guide" class="px-3 py-1 rounded-lg bg-sky-900/60 hover:bg-sky-800 border border-sky-400/40 text-sky-200 text-[11px] font-bold">📲 Cài App Fullscreen</button>
@@ -12084,7 +12081,7 @@
       return `
       <div class="flex items-center gap-1 px-1.5 py-1 rounded-xl border ${sel ? 'border-amber-400 bg-amber-950/60' : 'border-stone-700 bg-stone-900/80'} flex-1 min-w-[178px] sm:min-w-[172px] shrink-0">
         <button data-select-hero="${h.id}" class="flex items-center gap-1.5 text-left min-w-0 flex-1">
-          <img src="${pSrc}" alt="${h.name}" class="w-7 h-8 sm:w-8 sm:h-9 rounded-lg object-cover shrink-0 border ${sel ? 'border-amber-300' : 'border-amber-600/60'}" />
+          <div class="relative shrink-0"><img src="${pSrc}" alt="${h.name}" class="w-7 h-8 sm:w-8 sm:h-9 rounded-lg object-cover border ${sel ? 'border-amber-300' : 'border-amber-600/60'}" />${h.relicId ? `<span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-stone-950 border ${h.synergy ? 'border-amber-400' : 'border-indigo-400/70'} text-[9px] flex items-center justify-center">${RELICS.find(r => r.id === h.relicId)?.icon || '🗡️'}</span>` : ''}</div>
           <div class="min-w-0 flex-1">
             <div class="text-[10px] sm:text-[11px] font-bold text-amber-100 leading-tight truncate">${h.name}</div>
             <div class="w-full h-1.5 bg-stone-800 rounded-full overflow-hidden mt-0.5"><div id="hhp-${h.id}" class="h-full bg-emerald-400" style="width:${(h.hp/h.maxHp)*100}%"></div></div>
@@ -12277,10 +12274,8 @@
     const svgW = 600, svgH = 168;
     const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * svgW).toFixed(1)} ${(p.yPct / 100 * svgH).toFixed(1)}`).join(' ');
     mapsEl.innerHTML = `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:rgba(12,10,9,0.92);border-bottom:1px solid rgba(245,158,11,0.4);" class="text-[11px] sm:text-xs">
-        <button id="btn-era-prev" style="padding:3px 8px;border-radius:8px;background:#292524;border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-weight:700;flex-shrink:0;">◀ Trước</button>
+      <div style="display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:rgba(12,10,9,0.92);border-bottom:1px solid rgba(245,158,11,0.4);" class="text-[11px] sm:text-xs">
         <div style="font-weight:700;color:#fcd34d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;">📜 Giai Đoạn ${eraObj.num}/${ERAS.length}: ${eraObj.title} <span style="color:#d6d3d1;font-weight:400;">(${unlockedInEra}/${visibleStages.length})</span></div>
-        <button id="btn-era-next" style="padding:3px 8px;border-radius:8px;background:#292524;border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-weight:700;flex-shrink:0;">Sau ▶</button>
       </div>
       <div style="position:relative;width:100%;height:172px;user-select:none;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
         <svg viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
@@ -12307,15 +12302,30 @@
           </button>`;
         }).join('')}
       </div>`;
-    document.getElementById('btn-era-prev')?.addEventListener('click', () => {
-      activeEraView = activeEraView <= 1 ? ERAS.length : activeEraView - 1;
-      renderIntroMapsAndHeroes();
-    });
-    document.getElementById('btn-era-next')?.addEventListener('click', () => {
-      activeEraView = activeEraView >= ERAS.length ? 1 : activeEraView + 1;
-      renderIntroMapsAndHeroes();
-    });
-    document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
+    if (!mapsEl.dataset.swipeBound) {
+      mapsEl.dataset.swipeBound = '1';
+      mapsEl.style.touchAction = 'pan-y';
+      let sx = 0, sy = 0, tracking = false;
+      const onStart = (x, y) => { sx = x; sy = y; tracking = true; };
+      const onEnd = (x, y) => {
+        if (!tracking) return;
+        tracking = false;
+        const dx = x - sx, dy = y - sy;
+        if (Math.abs(dx) > 32 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          mapsEl._justSwiped = true;
+          setTimeout(() => { mapsEl._justSwiped = false; }, 120);
+          activeEraView = dx < 0
+            ? (activeEraView >= ERAS.length ? 1 : activeEraView + 1)
+            : (activeEraView <= 1 ? ERAS.length : activeEraView - 1);
+          renderIntroMapsAndHeroes();
+        }
+      };
+      mapsEl.addEventListener('touchstart', e => { if (e.touches[0]) onStart(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+      mapsEl.addEventListener('touchend', e => { if (e.changedTouches[0]) onEnd(e.changedTouches[0].clientX, e.changedTouches[0].clientY); }, { passive: true });
+      mapsEl.addEventListener('mousedown', e => { if (e.button === 0) onStart(e.clientX, e.clientY); });
+      mapsEl.addEventListener('mouseup', e => { onEnd(e.clientX, e.clientY); });
+    }
+    document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { if (mapsEl._justSwiped) return; state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
     const m = currentMap();
     const doc = getStageDoctrine(m.num);
     const counters = HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === m.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ');
@@ -12325,6 +12335,24 @@
     const _syn = getActiveSynergy(saveData.activeHeroes);
     document.getElementById('intro-heroes-label').innerHTML = saveData.activeHeroes.map(id => HEROES_LIST.find(h => h.id === id)?.name).join(' & ') + (_syn ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-900/80 border border-emerald-400/50 text-[10px] text-emerald-200">✨ ${_syn.name} (${_syn.desc})</span>` : '');
     const _totStars = Object.values(saveData.mapStars || {}).reduce((a, b) => a + (Number(b) || 0), 0); const lockNote = document.getElementById('intro-lock-note'); if (lockNote) lockNote.textContent = `🔓 Mở ${Math.min(saveData.unlockedStage || 1, STAGES.length)}/${STAGES.length} ải • ⭐ ${_totStars}/${STAGES.length * 3}`;
+    const rSlotsEl = document.getElementById('intro-relic-slots');
+    if (rSlotsEl) {
+      rSlotsEl.innerHTML = (saveData.activeHeroes || []).map(hid => {
+        const hObj = HEROES_LIST.find(x => x.id === hid);
+        if (!hObj) return '';
+        const eqR = RELICS.find(r => r.id === saveData.heroRelics[hid]);
+        const rl = eqR ? ((saveData.relicLevels && saveData.relicLevels[eqR.id]) || 1) : 1;
+        const isMatch = !!(eqR && eqR.matchHeroes && eqR.matchHeroes.includes(hid));
+        return `<button data-intro-relic="${hid}" class="px-2 py-1 rounded-lg border ${isMatch ? 'border-amber-400/80 bg-amber-950/50 text-amber-200' : 'border-indigo-500/45 bg-stone-900/90 text-sky-200'} font-semibold hover:brightness-110 transition flex items-center gap-1">
+          <span>${eqR ? eqR.icon : '🗡️'}</span>
+          <span>${hObj.name}:</span>
+          <strong class="${isMatch ? 'text-amber-300' : 'text-indigo-200'}">${eqR ? `${eqR.name} (C${rl})${isMatch ? ' ✨' : ''}` : 'Chọn Bảo Vật'}</strong>
+        </button>`;
+      }).join('');
+      rSlotsEl.querySelectorAll('[data-intro-relic]').forEach(b => b.addEventListener('click', () => {
+        showRelicPickerModal(b.dataset.introRelic, 'home');
+      }));
+    }
   }
 
   function showHeroDetailModal(heroId, backTo = 'heroes') {
@@ -12371,29 +12399,7 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">❤️ Máu Tối Đa</div><div class="font-bold text-emerald-300 text-sm">${curHp} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.maxHp})</span></div></div>
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">⚔️ Công Lực</div><div class="font-bold text-amber-300 text-sm">${curAtk} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.atk})</span></div></div>
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🎯 Tầm / Tốc Đánh</div><div class="font-bold text-sky-300 text-sm">${h.range} • ${h.atkSpeed}/s</div></div>
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">👟 Tốc Chạy</div><div class="font-bold text-stone-200 text-sm">${h.speed}</div></div>
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🗡️ Vũ Khí</div><div class="font-bold text-stone-200 text-sm">${weaponNames[h.weapon] || h.weapon}</div></div>
-          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🐎 Hình Thái</div><div class="font-bold text-stone-200 text-sm">${mountTxt}</div></div>
-        </div>
-
-        <div class="space-y-2">
-          <div class="p-2.5 rounded-xl bg-sky-950/40 border border-sky-500/40">
-            <div class="flex justify-between font-bold text-sky-300 mb-0.5"><span>⚡ Kỹ Năng: ${h.skill1.name}</span><span class="text-[11px] text-sky-200">⏱️ ${cd1}s • ⚡ ${h.skill1.cost} NL</span></div>
-            <div class="text-stone-200">${h.skill1.desc}</div>
-          </div>
-          <div class="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40">
-            <div class="flex justify-between font-bold text-rose-300 mb-0.5"><span>🔥 Tuyệt Kỹ: ${h.ultimate.name}</span><span class="text-[11px] text-rose-200">⏱️ ${cdUlt}s • ⚡ ${h.ultimate.cost} NL</span></div>
-            <div class="text-stone-200">${h.ultimate.desc}</div>
-          </div>
-          ${h.bossCounter ? `<div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40">
-            <div class="font-bold text-emerald-300 mb-0.5">⚔️ Đặc Điểm Khắc Chế Boss: ${h.bossCounter.bossLabel} (+${Math.round(h.bossCounter.dmgBonus * 100)}% Sát Thương)</div>
-            <div class="text-emerald-100">${h.bossCounter.effectDesc}</div>
-          </div>` : ''}
-          ${(() => {
+${(() => {
             const matched = !!(relic && Array.isArray(relic.matchHeroes) && relic.matchHeroes.includes(h.id));
             const synHeroNames = relic && relic.matchHeroes ? relic.matchHeroes.map(hid => HEROES_LIST.find(x => x.id === hid)?.name).filter(Boolean).join(', ') : '';
             const sugRelics = RELICS.filter(r => r.matchHeroes && r.matchHeroes.includes(h.id)).map(r => `${r.icon} ${r.name}`).join(' • ');
@@ -12420,6 +12426,29 @@
               ` : `<div class="text-stone-400">Chưa trang bị vật phẩm truyền thuyết.${sugRelics ? ` <span class="text-amber-300">Gợi ý hợp tướng: ${sugRelics}</span>` : ''}</div>`}
             </div>`;
           })()}
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">❤️ Máu Tối Đa</div><div class="font-bold text-emerald-300 text-sm">${curHp} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.maxHp})</span></div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">⚔️ Công Lực</div><div class="font-bold text-amber-300 text-sm">${curAtk} <span class="text-[10px] text-stone-400 font-normal">(gốc ${h.atk})</span></div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🎯 Tầm / Tốc Đánh</div><div class="font-bold text-sky-300 text-sm">${h.range} • ${h.atkSpeed}/s</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">👟 Tốc Chạy</div><div class="font-bold text-stone-200 text-sm">${h.speed}</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🗡️ Vũ Khí</div><div class="font-bold text-stone-200 text-sm">${weaponNames[h.weapon] || h.weapon}</div></div>
+          <div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700"><div class="text-[10px] text-stone-400">🐎 Hình Thái</div><div class="font-bold text-stone-200 text-sm">${mountTxt}</div></div>
+        </div>
+
+        <div class="space-y-2">
+          <div class="p-2.5 rounded-xl bg-sky-950/40 border border-sky-500/40">
+            <div class="flex justify-between font-bold text-sky-300 mb-0.5"><span>⚡ Kỹ Năng: ${h.skill1.name}</span><span class="text-[11px] text-sky-200">⏱️ ${cd1}s • ⚡ ${h.skill1.cost} NL</span></div>
+            <div class="text-stone-200">${h.skill1.desc}</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40">
+            <div class="flex justify-between font-bold text-rose-300 mb-0.5"><span>🔥 Tuyệt Kỹ: ${h.ultimate.name}</span><span class="text-[11px] text-rose-200">⏱️ ${cdUlt}s • ⚡ ${h.ultimate.cost} NL</span></div>
+            <div class="text-stone-200">${h.ultimate.desc}</div>
+          </div>
+          ${h.bossCounter ? `<div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40">
+            <div class="font-bold text-emerald-300 mb-0.5">⚔️ Đặc Điểm Khắc Chế Boss: ${h.bossCounter.bossLabel} (+${Math.round(h.bossCounter.dmgBonus * 100)}% Sát Thương)</div>
+            <div class="text-emerald-100">${h.bossCounter.effectDesc}</div>
+          </div>` : ''}
+
         </div>
 
         <div class="flex flex-wrap gap-2 justify-between pt-1">
@@ -12502,7 +12531,8 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${listHtml}</div>
       </div>`);
     document.getElementById('btn-rp-back')?.addEventListener('click', () => {
-      if (backTo === 'detail') showHeroDetailModal(h.id, 'heroes');
+      if (backTo === 'home') { closeModal(); renderIntroMapsAndHeroes(); }
+      else if (backTo === 'detail') showHeroDetailModal(h.id, 'heroes');
       else showHeroesModal();
     });
     document.querySelectorAll('[data-equip-relic]').forEach(b => b.addEventListener('click', () => {
@@ -12513,6 +12543,7 @@
       const rObj = RELICS.find(x => x.id === rid);
       const isMatch = rObj && rObj.matchHeroes && rObj.matchHeroes.includes(h.id) && saveData.heroRelics[h.id] === rid;
       showToast(saveData.heroRelics[h.id] ? (isMatch ? `✨ Kích hoạt ${rObj.synergyName}!` : `🗡️ Đã trang bị ${rObj.name}`) : 'Đã tháo bảo vật');
+      renderIntroMapsAndHeroes();
       if (backTo === 'detail') showHeroDetailModal(h.id, 'heroes');
       else showRelicPickerModal(h.id, backTo);
     }));
@@ -12564,7 +12595,7 @@
                 <button data-relic-hero="${h.id}" class="flex items-center gap-1.5 text-left min-w-0 flex-1">
                   <span class="w-6 h-6 rounded bg-stone-900 border ${isMatch ? 'border-amber-400/60' : 'border-stone-700'} flex items-center justify-center text-xs shrink-0">${eqR ? eqR.icon : '🗡️'}</span>
                   <div class="min-w-0 flex-1">
-                    <div class="text-[10px] font-bold ${isMatch ? 'text-amber-300' : 'text-sky-200'} truncate">${eqR ? `${eqR.name} (C${rl})` : 'Ô Vật Phẩm Truyền Thuyết'}</div>
+                    <div class="text-[10px] font-bold ${isMatch ? 'text-amber-300' : 'text-sky-200'} truncate">🗡️ Ô Vật Phẩm: ${eqR ? `${eqR.name} (C${rl})` : 'Trống — Chạm để chọn'}</div>
                     <div class="text-[9px] ${isMatch ? 'text-amber-200' : 'text-stone-400'} truncate">${eqR ? (isMatch ? `✨ ${eqR.synergyName}: ${eqR.synergyDesc}` : eqR.bonus) : 'Chạm để chọn bảo vật & xem Kỳ Tích'}</div>
                   </div>
                 </button>
@@ -12875,9 +12906,10 @@
       <div class="space-y-3 text-xs text-stone-300">
         <div class="grid grid-cols-2 gap-2">
           ${state.started ? `<button id="btn-settings-restart" class="btn-gold px-3 py-2.5 rounded-xl text-xs font-bold">🔄 Chơi Lại Trận</button>
-          <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>` : ''}
-          <button id="btn-settings-mute" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.muted ? '🔇 Đang Tắt Tiếng' : '🔊 Âm Thanh: Bật'}</button>
-          <button id="btn-settings-music" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.musicEnabled ? '🎵 Nhạc Nền: Bật' : '🎵 Nhạc Nền: Tắt'}</button>
+          <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>
+          <button id="btn-settings-hud-hide" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${state.hudHidden ? '👁️ Hiện Lại HUD' : '👁️ Thu Gọn HUD'}</button>` : ''}
+          <button id="btn-settings-mute" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.muted ? '🔇 Âm Thanh: Tắt' : '🔊 Âm Thanh: Bật'}</button>
+          <button id="btn-settings-fullscreen" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">⛶ Toàn Màn Hình</button>
           <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold">${coolMode ? '❄️ Mát Máy (24 FPS)' : '🔥 Đồ Họa Cao (60 FPS)'}</button>
           <button id="btn-settings-lang" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${(saveData.lang || 'vi') === 'en' ? '🌐 Language: English' : '🌐 Ngôn Ngữ: Tiếng Việt'}</button>
         </div>
@@ -12903,11 +12935,7 @@
           </div>
         </div>
         <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2">
-          <div class="flex items-center justify-between gap-2 text-[11px] text-amber-200 pb-1 border-b border-stone-800"><span>🎼 Đang phát:</span><span class="font-bold truncate max-w-[180px]">${SFX.getActiveTrack().name}</span></div>
-          <div class="flex items-center justify-between gap-2"><span>🎶 Chọn Nhạc Nền:</span><select id="sel-music-track" class="w-44 rounded-lg bg-stone-950 border border-amber-500/40 px-2 py-1 text-[11px] text-amber-100"><option value="auto" ${SFX.musicTrackMode==='auto'?'selected':''}>✨ Tự động theo Thời Đại & Boss</option>${SFX.EPIC_TRACKS.map(t => `<option value="${t.id}" ${SFX.musicTrackMode===t.id?'selected':''}>${t.name}</option>`).join('')}</select></div>
-          <div class="flex items-center justify-between gap-2"><span>🎵 Âm lượng Nhạc:</span><input id="rng-music-vol" type="range" min="0" max="100" value="${Math.round(SFX.musicVol*100)}" class="w-40 accent-amber-400" /></div>
-          <div class="flex items-center justify-between gap-2"><span>⚔️ Âm lượng SFX:</span><input id="rng-sfx-vol" type="range" min="0" max="100" value="${Math.round(SFX.sfxVol*100)}" class="w-40 accent-amber-400" /></div>
-          <div class="flex flex-wrap gap-1.5 pt-1">
+          <div class="flex flex-wrap gap-1.5">
             <button id="btn-slot-1" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${activeSlot === 1 ? 'border-amber-400 bg-amber-950 text-amber-200' : 'border-stone-600 bg-stone-800'}">💾 Ô Lưu 1</button>
             <button id="btn-slot-2" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${activeSlot === 2 ? 'border-amber-400 bg-amber-950 text-amber-200' : 'border-stone-600 bg-stone-800'}">💾 Ô Lưu 2</button>
             <button id="btn-restore-backup" class="px-2.5 py-1 rounded-lg bg-stone-800 border border-amber-500/40 text-amber-200 text-xs font-bold">♻️ Khôi Phục Backup</button>
@@ -12956,9 +12984,9 @@
       else { renderIntroMapsAndHeroes(); showToast(`🗺️ Đã chọn Ải ${m.num}: ${m.name}!`); }
     });
     document.getElementById('btn-settings-home')?.addEventListener('click', () => { closeModal(); returnToHome(); });
-    document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); SFX.savePrefs(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
-    document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; SFX.init(); SFX.syncGains(); SFX.savePrefs(); showHelpModal(); });
-    document.getElementById('sel-music-track')?.addEventListener('change', e => { SFX.musicTrackMode = e.target.value; SFX.init(); SFX.step = 0; SFX.savePrefs(); showToast('🎼 Đã chuyển: ' + SFX.getActiveTrack().name); showHelpModal(); });
+    document.getElementById('btn-settings-hud-hide')?.addEventListener('click', () => { state.hudHidden = !state.hudHidden; document.getElementById('hud-footer')?.classList.toggle('opacity-20', state.hudHidden); showHelpModal(); });
+    document.getElementById('btn-settings-fullscreen')?.addEventListener('click', () => { toggleFullscreen(); });
+    document.getElementById('btn-settings-mute')?.addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); SFX.savePrefs(); showHelpModal(); });
     document.getElementById('btn-settings-lang')?.addEventListener('click', () => {
       saveData.lang = (saveData.lang === 'en') ? 'vi' : 'en';
       persistSave(); applyLang();
@@ -12968,7 +12996,6 @@
     document.getElementById('sel-sound-mode')?.addEventListener('change', e => {
       SFX.soundMode = e.target.value; SFX.muted = (SFX.soundMode === 'mute');
       SFX.syncGains(); SFX.savePrefs();
-      const bm = document.getElementById('btn-mute'); if (bm) bm.textContent = SFX.muted ? '🔇' : '🔊';
       showHelpModal();
     });
     document.getElementById('btn-settings-cool')?.addEventListener('click', () => {
@@ -12976,8 +13003,7 @@
       showToast(coolMode ? '❄️ Đã bật Chế độ Mát Máy (giảm nóng & hao pin)!' : '🔥 Đã bật Đồ Họa Cao (60 FPS)!');
       showHelpModal();
     });
-    document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; SFX.syncGains(); SFX.savePrefs(); });
-    document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; SFX.syncGains(); SFX.savePrefs(); });
+
     document.getElementById('btn-slot-1').addEventListener('click', () => { loadSlot(1); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-slot-2').addEventListener('click', () => { loadSlot(2); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-restore-backup')?.addEventListener('click', () => {
@@ -13293,7 +13319,6 @@ NOTIFY pgrst, 'reload schema';`;
   document.addEventListener('fullscreenchange', handleRotateOrResize);
   document.addEventListener('webkitfullscreenchange', handleRotateOrResize);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', syncViewportSize);
-  document.getElementById('btn-fullscreen').addEventListener('click', toggleFullscreen);
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
 
@@ -13315,10 +13340,8 @@ NOTIFY pgrst, 'reload schema';`;
     document.getElementById('btn-place-stakes').addEventListener('click', () => { state.placeStakesMode = !state.placeStakesMode; showToast('🪵 Chạm đường đi để đặt Cọc Gỗ (45🪙)!'); });
     document.getElementById('btn-lore-modal')?.addEventListener('click', showLoreModal);
     document.getElementById('btn-intro-lore')?.addEventListener('click', showLoreModal);
-    document.getElementById('btn-hud-hide').addEventListener('click', () => { state.hudHidden = !state.hudHidden; document.getElementById('hud-footer').classList.toggle('opacity-20', state.hudHidden); });
     document.getElementById('btn-skip-tut').addEventListener('click', () => { saveData.tutorialDone = true; persistSave(); document.getElementById('tutorial-box').classList.add('hidden'); });
     document.getElementById('btn-pause').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️'; showToast(state.paused ? '⏸️ Tạm Dừng Chiến Thuật (vẫn xây & nâng cấp trụ được!)' : '▶️ Tiếp Tục Chiến Đấu!'); });
-    document.getElementById('btn-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; });
     document.getElementById('btn-zoom-in').addEventListener('click', () => { view.scale += 0.22; clampView(); });
     document.getElementById('btn-zoom-out').addEventListener('click', () => { view.scale -= 0.22; clampView(); });
     document.getElementById('btn-zoom-reset').addEventListener('click', resetCameraDefault);
@@ -13331,8 +13354,7 @@ NOTIFY pgrst, 'reload schema';`;
     document.getElementById('btn-help-modal')?.addEventListener('click', showHelpModal);
     document.getElementById('btn-intro-tech')?.addEventListener('click', showTechModal);
     document.getElementById('btn-intro-achieve')?.addEventListener('click', showAchieveModal);
-    document.getElementById('btn-intro-army')?.addEventListener('click', showArmyModal);
-    document.getElementById('btn-battle-home')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} returnToHome(); });
+    document.getElementById('btn-battle-settings')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} showHelpModal(); });
     document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
     document.addEventListener('selectstart', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
     document.getElementById('modal-close').addEventListener('click', closeModal);
