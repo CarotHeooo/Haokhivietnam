@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hkdv-offline-v1';
+const CACHE_NAME = 'hkdv-offline-v2';
 const CORE_URLS = ['/', '/index.html', '/manifest.json', '/icon-512.png', '/og-cover.jpg'];
 
 self.addEventListener('install', e => {
@@ -15,6 +15,7 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== location.origin) return;
+  if (url.pathname.startsWith('/api/')) return;
   if (url.pathname.startsWith('/assets/')) {
     e.respondWith(caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
       if (res.ok) { const copy = res.clone(); caches.open(CACHE_NAME).then(c => c.put(e.request, copy)); }

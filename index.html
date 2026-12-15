@@ -442,6 +442,27 @@
         leadType: 'plucked', drumStyle: 'bronze', gongOnBar: false
       }
     ],
+    savePrefs() {
+      try {
+        localStorage.setItem('hkdv_audio_prefs', JSON.stringify({
+          muted: this.muted, musicEnabled: this.musicEnabled, voiceEnabled: this.voiceEnabled,
+          musicVol: this.musicVol, sfxVol: this.sfxVol, musicTrackMode: this.musicTrackMode
+        }));
+      } catch (e) {}
+    },
+    loadPrefs() {
+      try {
+        const p = JSON.parse(localStorage.getItem('hkdv_audio_prefs') || 'null');
+        if (p && typeof p === 'object') {
+          if (typeof p.muted === 'boolean') this.muted = p.muted;
+          if (typeof p.musicEnabled === 'boolean') this.musicEnabled = p.musicEnabled;
+          if (typeof p.voiceEnabled === 'boolean') this.voiceEnabled = p.voiceEnabled;
+          if (typeof p.musicVol === 'number') this.musicVol = p.musicVol;
+          if (typeof p.sfxVol === 'number') this.sfxVol = p.sfxVol;
+          if (typeof p.musicTrackMode === 'string') this.musicTrackMode = p.musicTrackMode;
+        }
+      } catch (e) {}
+    },
     syncGains() {
       if (!this.ctx) return;
       const now = this.ctx.currentTime;
@@ -772,6 +793,7 @@
       else if (kind === 'levelup') { [587, 740, 880].forEach((f, i) => setTimeout(() => this.tone(f, 0.15, 'sine', 0.09), i * 60)); }
     }
   };
+  SFX.loadPrefs();
   SFX.setupUnlockListeners();
 
   /* =========================================================
@@ -11800,8 +11822,8 @@
     openModal('Cài Đặt & Hướng Dẫn', `
       <div class="space-y-3 text-xs text-stone-300">
         <div class="grid grid-cols-2 gap-2">
-          <button id="btn-settings-restart" class="btn-gold px-3 py-2.5 rounded-xl text-xs font-bold">🔄 Chơi Lại Trận</button>
-          <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>
+          ${state.started ? `<button id="btn-settings-restart" class="btn-gold px-3 py-2.5 rounded-xl text-xs font-bold">🔄 Chơi Lại Trận</button>
+          <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>` : ''}
           <button id="btn-settings-mute" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.muted ? '🔇 Đang Tắt Tiếng' : '🔊 Âm Thanh: Bật'}</button>
           <button id="btn-settings-music" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.musicEnabled ? '🎵 Nhạc Nền: Bật' : '🎵 Nhạc Nền: Tắt'}</button>
           <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold col-span-2">${coolMode ? '❄️ Chế độ Mát Máy (iPhone/Pin): BẬT (36 FPS • 1.5x)' : '🔥 Chế độ Đồ Họa Cao: BẬT (60 FPS • 2x)'}</button>
@@ -11849,19 +11871,19 @@
           <button id="btn-reset-save" class="px-3 py-1.5 rounded-lg bg-stone-800 hover:bg-red-900/60 border border-red-500/40 text-red-300 text-xs font-semibold">Xóa Dữ Liệu Lưu</button>
         </div>
       </div>`);
-    document.getElementById('btn-settings-restart').addEventListener('click', () => { closeModal(); resetBattle(); showToast('🔄 Đã bắt đầu lại trận đấu!'); });
-    document.getElementById('btn-settings-home').addEventListener('click', () => { closeModal(); returnToHome(); });
-    document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
-    document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; SFX.init(); SFX.syncGains(); showHelpModal(); });
-    document.getElementById('sel-music-track')?.addEventListener('change', e => { SFX.musicTrackMode = e.target.value; SFX.init(); SFX.step = 0; showToast('🎼 Đã chuyển: ' + SFX.getActiveTrack().name); showHelpModal(); });
+    document.getElementById('btn-settings-restart')?.addEventListener('click', () => { closeModal(); resetBattle(); showToast('🔄 Đã bắt đầu lại trận đấu!'); });
+    document.getElementById('btn-settings-home')?.addEventListener('click', () => { closeModal(); returnToHome(); });
+    document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); SFX.savePrefs(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
+    document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; SFX.init(); SFX.syncGains(); SFX.savePrefs(); showHelpModal(); });
+    document.getElementById('sel-music-track')?.addEventListener('change', e => { SFX.musicTrackMode = e.target.value; SFX.init(); SFX.step = 0; SFX.savePrefs(); showToast('🎼 Đã chuyển: ' + SFX.getActiveTrack().name); showHelpModal(); });
     document.getElementById('btn-settings-cool')?.addEventListener('click', () => {
       setCoolMode(!coolMode);
       showToast(coolMode ? '❄️ Đã bật Chế độ Mát Máy (giảm nóng & hao pin)!' : '🔥 Đã bật Đồ Họa Cao (60 FPS)!');
       showHelpModal();
     });
     document.getElementById('btn-settings-voice').addEventListener('click', () => { SFX.voiceEnabled = !SFX.voiceEnabled; showHelpModal(); });
-    document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; SFX.syncGains(); });
-    document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; SFX.syncGains(); });
+    document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; SFX.syncGains(); SFX.savePrefs(); });
+    document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; SFX.syncGains(); SFX.savePrefs(); });
     document.getElementById('btn-slot-1').addEventListener('click', () => { loadSlot(1); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-slot-2').addEventListener('click', () => { loadSlot(2); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-restore-backup')?.addEventListener('click', () => {
