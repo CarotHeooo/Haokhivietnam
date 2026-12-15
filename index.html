@@ -127,8 +127,7 @@
 </head>
 <body class="relative w-full h-full overflow-hidden text-stone-100">
   <div id="canvas-wrap" class="absolute inset-0 w-full h-full">
-    <canvas id="bgCanvas" class="w-full h-full block absolute inset-0 pointer-events-none"></canvas>
-    <canvas id="gameCanvas" class="w-full h-full block relative z-[1]"></canvas>
+    <canvas id="gameCanvas"></canvas>
   </div>
 
   <!-- Top HUD -->
@@ -8092,7 +8091,6 @@
   loadSlot(activeSlot);
 
   function persistSave() {
-    try { localStorage.setItem('hkdv_backup_save', JSON.stringify(saveData)); } catch (e) {}
     try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {}
     if (window.CloudSync && CloudSync.isConfigured()) CloudSync.scheduleAutoSync();
   }
@@ -8293,11 +8291,8 @@
   /* =========================================================
      5. CAMERA & CANVAS SETUP
      ========================================================= */
-  const bgCanvas = document.getElementById('bgCanvas');
-  const bgCtx = bgCanvas ? bgCanvas.getContext('2d', { alpha: false }) : null;
   const canvas = document.getElementById('gameCanvas');
   let ctx = canvas.getContext('2d');
-  let _lastBgLayerKey = '';
   let view = { x: 0, y: 0, scale: 1, minScale: 1, maxScale: 2.2 };
   let isDragging = false, dragStart = { x: 0, y: 0 }, dragMoved = false, pinchDist = 0;
 
@@ -8393,43 +8388,6 @@
      6. BATTLE INITIALIZATION & ACTIONS
      ========================================================= */
   
-  
-  const STAGE_BOSSES = {
-    1: 'Bộ Lạc Thù Địch', 2: 'Thạch Linh Ân Tướng', 3: 'Chủ Soái Giặc Ân', 4: 'Thủy Tinh', 5: 'Triệu Đà Tiên Phong',
-    6: 'Thái Thú Tô Định', 7: 'Phục Ba Tướng Quân Mã Viện', 8: 'Thứ Sử Lục Dận', 9: 'Tiêu Tư', 10: 'Trần Bá Tiên',
-    11: 'Dương Tư Húc', 12: 'Cao Chính Bình', 13: 'Lưu Hoằng Tháo', 14: 'Đô Đốc Nam Hán', 15: 'Đỗ Cảnh Thạc',
-    16: 'Hầu Nhân Bảo', 17: 'Lưu Trừng', 18: 'Tướng Giữ Thành Đồ Bàn', 19: 'Kinh Lược Sứ Bắc', 20: 'Lưu Kỷ (Ung Châu)',
-    21: 'Thủy Đô Đốc Tống', 22: 'Yến Đạt', 23: 'Quách Quỳ', 24: 'Triệu Tiết', 25: 'Ngột Lương Hợp Thai',
-    26: 'Nguyên Soái Mông Cổ', 27: 'Trấn Nam Vương Thoát Hoan', 28: 'Toa Đô Tiên Phong', 29: 'Đô Đốc Toa Đô', 30: 'A Lý Hải Nha',
-    31: 'Trương Văn Hổ', 32: 'Ô Mã Nhi', 33: 'Mã Kỳ', 34: 'Hoàng Phúc', 35: 'Vương Thông',
-    36: 'An Viễn Hầu Liễu Thăng', 37: 'Thái Bảo Mộc Thạnh', 38: 'Tổng Binh Vương Thông', 39: 'Tống Phước Hiệp', 40: 'Chiêu Tăng (Quân Xiêm)',
-    41: 'Phạm Ngô Cầu', 42: 'Tôn Vĩnh Thanh', 43: 'Hứa Thế Hanh', 44: 'Đô Đốc Tôn Sĩ Nghị', 45: 'Sầm Nghi Đống',
-    46: 'Tổng Đốc Biên Ải', 47: 'Đề Đốc Lạng Sơn', 48: 'Thiết Kỵ Đông Bắc', 49: 'Hạm Trưởng Hải Tặc', 50: 'Đại Đô Đốc Hải Cảng'
-  };
-  const STAGE_QUOTES = {
-    1: 'Con Rồng Cháu Tiên chung sức dựng nền Văn Lang.',
-    2: 'Thánh Gióng vươn vai: Thề quét sạch giặc Ân khỏi bờ cõi!',
-    4: 'Nước dâng cao bao nhiêu, núi đồi dâng cao bấy nhiêu!',
-    5: 'Thành ốc Cổ Loa vững như bàn thạch, Nỏ Thần bảo vệ Âu Lạc.',
-    6: 'Một xin rửa sạch nước thù, hai xin đem lại nghiệp xưa họ Hùng!',
-    8: 'Tôi muốn cưỡi cơn gió mạnh, đạp luồng sóng dữ, chém cá kình ở biển Đông!',
-    13: 'Dòng Bạch Đằng cuộn sóng chôn vùi mộng xâm lăng Nam Hán.',
-    16: 'Tiền Lê giữ vững Ải Chi Lăng, chém giặc giữa khe núi.',
-    23: 'Nam quốc sơn hà Nam đế cư, tiệt nhiên định phận tại thiên thư!',
-    27: 'Đầu thần chưa rơi xuống đất, xin bệ hạ đừng lo!',
-    32: 'Bạch Đằng giang sóng dậy, khóa chặt đường về của giặc Nguyên!',
-    36: 'Đem đại nghĩa để thắng hung tàn, lấy chí nhân để thay cường bạo.',
-    40: 'Sông Tiền nổi lửa, đánh tan 5 vạn thủy quân xâm lược!',
-    44: 'Đánh cho để dài tóc! Đánh cho để đen răng! Đánh cho sử tri Nam quốc anh hùng chi hữu chủ!',
-    50: 'Biển đảo quê hương bất khả xâm phạm!'
-  };
-  function getStageQuote(m) {
-    return STAGE_QUOTES[m.num] || `Hào khí ${m.era} — Quyết tử cho Tổ quốc quyết sinh!`;
-  }
-  function isTacticalRestStage(mNum) {
-    return mNum > 1 && mNum % 5 === 4; // 4, 9, 14, 19, 24, 29, 34, 39, 44, 49
-  }
-
   const HERO_SYNERGIES = [
     { ids: ['trung_trac', 'trung_nhi'], name: 'Song Trưng Hợp Bích', desc: '+18% Công & +15% Tốc Đánh', atkMult: 1.18, spdMult: 1.15 },
     { ids: ['lac_long_quan', 'au_co'], name: 'Con Rồng Cháu Tiên', desc: '+20% Công & +25% Hồi Nộ', atkMult: 1.20, energyMult: 1.25 },
@@ -8495,7 +8453,7 @@
     state.hp = state.maxHp;
     state.mode = document.getElementById('mode-select')?.value || 'campaign';
     state.maxWaves = state.mode === 'endless' ? 999 : 10;
-    state.gold = 485 + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0) + (isTacticalRestStage(currentMap().num) ? 140 : 0);
+    state.gold = 485 + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0);
     state.reviveUsed = false;
     state.comboCd = 0; state.oilCd = 0; state.barrageCd = 0;
     state.dropTroopType = null; state.placeStakesMode = false; state.moveTowerId = null;
@@ -8778,8 +8736,6 @@
     const armor = Math.min(0.75, +(base.armor + (mods.armorBonus || 0)).toFixed(2));
     const resist = { ...(base.resist || {}) };
     if (base.isBoss) {
-      const mObj = currentMap();
-      const bossRealName = STAGE_BOSSES[mObj.num] || base.name;
       const mNum = currentMap().num;
       if (mNum % 3 === 0) { resist.fire = 0.50; resist.bow = -0.20; }
       else if (mNum % 3 === 1) { resist.lightning = 0.45; resist.fire = -0.25; }
@@ -8789,7 +8745,7 @@
       const weakLabel = Object.entries(resist).filter(([,v]) => v <= -0.15).map(([k]) => rNames[k] || k).join('/');
       const bw = document.getElementById('boss-warn-banner');
       if (bw) {
-        document.getElementById('boss-warn-text').textContent = `☠️ ${bossRealName.toUpperCase()}! (Kháng: ${resLabel || 'Giáp'} • Sợ: ${weakLabel || 'Tổng Lực'})`;
+        document.getElementById('boss-warn-text').textContent = `☠️ ${base.name.toUpperCase()}! (Kháng: ${resLabel || 'Giáp'} • Sợ: ${weakLabel || 'Tổng Lực'})`;
         bw.classList.remove('hidden');
         clearTimeout(spawnEnemy._bw);
         spawnEnemy._bw = setTimeout(() => bw.classList.add('hidden'), 3200);
@@ -8797,7 +8753,7 @@
       state.shakeTimer = 0.35; triggerHaptic([30, 35, 50]);
     }
     state.enemies.push({
-      id: 'en_' + Date.now() + '_' + Math.random(), key: typeKey, ...base, name: base.isBoss ? (STAGE_BOSSES[currentMap().num] || base.name) : base.name, resist, hp, maxHp: hp, atk, speed, armor,
+      id: 'en_' + Date.now() + '_' + Math.random(), key: typeKey, ...base, resist, hp, maxHp: hp, atk, speed, armor,
       lane, x: p0.x, y: p0.y + (Math.random() - 0.5) * 18, wpIdx: 1,
       atkTimer: 0, slowTimer: 0, slowFactor: 0, stunTimer: 0, burnTimer: 0, healTimer: 0, bossSkillTimer: 6,
       facing: 1, animTime: Math.random() * 5, revealed: !base.stealth
@@ -9338,29 +9294,16 @@
 
   function render() {
     const dpr = getEffectiveDpr();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     const map = currentMap();
+    const bgCanvas = getCachedBackdrop(map, canvas.width, canvas.height);
+    ctx.drawImage(bgCanvas, 0, 0);
+
     const { s, ox, oy } = getCameraTransform();
     const shkX = state.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
     const shkY = state.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
+    ctx.setTransform(s * dpr, 0, 0, s * dpr, (ox + shkX) * dpr, (oy + shkY) * dpr);
 
-    if (bgCanvas && bgCtx) {
-      const bgLayerKey = `${map.id}|${bgCanvas.width}x${bgCanvas.height}|${s.toFixed(4)}|${ox.toFixed(1)}|${oy.toFixed(1)}|${ART.towers.enemy_gate?.complete ? 1 : 0}`;
-      if (_lastBgLayerKey !== bgLayerKey) {
-        bgCtx.setTransform(1, 0, 0, 1, 0, 0);
-        bgCtx.drawImage(getCachedBackdrop(map, bgCanvas.width, bgCanvas.height), 0, 0);
-        bgCtx.setTransform(s * dpr, 0, 0, s * dpr, ox * dpr, oy * dpr);
-        bgCtx.drawImage(getStaticTerrainCanvas(map), 0, 0);
-        _lastBgLayerKey = bgLayerKey;
-      }
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      ctx.setTransform(s * dpr, 0, 0, s * dpr, (ox + shkX) * dpr, (oy + shkY) * dpr);
-    } else {
-      ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(getCachedBackdrop(map, canvas.width, canvas.height), 0, 0);
-      ctx.setTransform(s * dpr, 0, 0, s * dpr, (ox + shkX) * dpr, (oy + shkY) * dpr);
-      ctx.drawImage(getStaticTerrainCanvas(map), 0, 0);
-    }
     drawMapTerrain(map);
     drawCloudShadows();
     drawTowerPads(map);
@@ -9427,6 +9370,7 @@
   }
 
   function drawMapTerrain(map) {
+    ctx.drawImage(getStaticTerrainCanvas(map), 0, 0);
     // Dynamic river ripples & boats + live Citadel
     if (map.features.riverX > 0) {
       const rx = map.features.riverX;
@@ -10326,9 +10270,7 @@
     const m = currentMap();
     const doc = getStageDoctrine(m.num);
     const counters = HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === m.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ');
-    const restTag = isTacticalRestStage(m.num) ? ' <span class="text-amber-300 font-bold">[🎯 Màn Thử Nghiệm: +140🪙 đầu trận]</span>' : '';
-    const quoteTxt = getStageQuote(m);
-    document.getElementById('intro-stage-brief').innerHTML = `<strong class="text-amber-300">${m.name} (${m.era}):</strong> ${m.brief} <span class="text-rose-300">[Lối đánh địch: ${doc.title} — ${doc.hint}]</span> <span class="text-emerald-300">[Nhiệm vụ: ${m.mission}]</span>${restTag}${counters ? ` <span class="text-sky-300">[⚔️ Khắc chế ${STAGE_BOSSES[m.num] || 'Boss'}: ${counters}]</span>` : ''} <span class="block italic text-amber-200/80 mt-0.5">“${quoteTxt}”</span>`;
+    document.getElementById('intro-stage-brief').innerHTML = `<strong class="text-amber-300">${m.name} (${m.era}):</strong> ${m.brief} <span class="text-rose-300">[Lối đánh địch: ${doc.title} — ${doc.hint}]</span> <span class="text-emerald-300">[Nhiệm vụ: ${m.mission}]</span>${counters ? ` <span class="text-sky-300">[⚔️ Tướng khắc chế Boss: ${counters}]</span>` : ''}`;
     const _syn = getActiveSynergy(saveData.activeHeroes);
     document.getElementById('intro-heroes-label').innerHTML = saveData.activeHeroes.map(id => HEROES_LIST.find(h => h.id === id)?.name).join(' & ') + (_syn ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-900/80 border border-emerald-400/50 text-[10px] text-emerald-200">✨ ${_syn.name} (${_syn.desc})</span>` : '');
     const lockNote = document.getElementById('intro-lock-note'); if (lockNote) lockNote.textContent = `🔓 Đã mở ${Math.min(saveData.unlockedStage || 1, STAGES.length)}/${STAGES.length} ải`;
@@ -10452,22 +10394,9 @@
 
   function returnToHome() { resetBattle(); state.started = false; state.paused = true; renderIntroMapsAndHeroes(); document.getElementById('intro-screen').classList.remove('hidden'); }
 
-  function showLoreModal(tab = 'history') {
-    const histHeroes = HEROES_LIST.filter(h => !h.isMythic);
-    const mythHeroes = HEROES_LIST.filter(h => h.isMythic);
-    const list = tab === 'myth' ? mythHeroes : histHeroes;
-    const note = tab === 'myth'
-      ? '⚡ <strong>Truyền Thuyết & Thần Tướng 6★:</strong> Các nhân vật mang yếu tố huyền thoại dân gian (Hồng Bàng, Tứ Bất Tử), được tách riêng với chính sử.'
-      : '📜 <strong>Chính Sử Đại Việt (32 Danh Tướng):</strong> Các anh hùng dân tộc có thật trong sử sách từ thời Hai Bà Trưng đến Tây Sơn.';
-    openModal('Bách Khoa Toàn Thư Sử Việt', `
-      <div class="flex gap-2 mb-2.5">
-        <button id="lore-tab-hist" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${tab === 'history' ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">📜 Chính Sử (${histHeroes.length})</button>
-        <button id="lore-tab-myth" class="px-3 py-1.5 rounded-lg text-xs font-bold border ${tab === 'myth' ? 'bg-yellow-500/25 border-yellow-400 text-yellow-200' : 'bg-stone-900 border-stone-700 text-stone-300'}">⚡ Truyền Thuyết 6★ (${mythHeroes.length})</button>
-      </div>
-      <div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 text-[11px] text-stone-300 mb-2.5">${note}</div>
-      <div class="space-y-2">${list.map(h => `<div class="p-2.5 rounded-xl bg-stone-900/80 border ${h.isMythic ? 'border-yellow-500/50' : 'border-amber-500/30'} flex gap-2.5 items-start"><img src="${ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao}" class="w-12 h-14 rounded-lg object-cover border border-amber-400/50 shrink-0" /><div><div class="font-bold text-amber-300 text-xs">${h.icon} ${h.name} (${h.era}) <span class="ml-1 px-1 py-0.5 rounded text-[9px] ${h.isMythic ? 'bg-yellow-950 text-yellow-300' : 'bg-emerald-950 text-emerald-300'}">${h.isMythic ? 'Truyền Thuyết' : 'Chính Sử'}</span></div><div class="text-xs text-stone-300">${h.bio}</div></div></div>`).join('')}</div>`);
-    document.getElementById('lore-tab-hist')?.addEventListener('click', () => showLoreModal('history'));
-    document.getElementById('lore-tab-myth')?.addEventListener('click', () => showLoreModal('myth'));
+  function showLoreModal() {
+    const hHtml = HEROES_LIST.map(h => `<div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 flex gap-2 items-center"><img src="${ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao}" class="w-10 h-12 rounded-lg object-cover shrink-0" /><div class="min-w-0"><div class="text-xs font-bold text-amber-300">${h.name} (${h.era})</div><div class="text-[10px] text-stone-300">${h.bio}</div></div></div>`).join('');
+    openModal('📖 Từ Điển Sử Việt (20 Danh Tướng • 25 Chiến Trường)', `<div class="space-y-2"><div class="text-xs text-amber-200 font-bold">Danh Tướng Đại Việt:</div><div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${hHtml}</div></div>`);
   }
 
   
@@ -10503,7 +10432,6 @@
           <div class="flex flex-wrap gap-1.5 pt-1">
             <button id="btn-slot-1" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${activeSlot === 1 ? 'border-amber-400 bg-amber-950 text-amber-200' : 'border-stone-600 bg-stone-800'}">💾 Ô Lưu 1</button>
             <button id="btn-slot-2" class="px-2.5 py-1 rounded-lg border text-xs font-bold ${activeSlot === 2 ? 'border-amber-400 bg-amber-950 text-amber-200' : 'border-stone-600 bg-stone-800'}">💾 Ô Lưu 2</button>
-            <button id="btn-restore-backup" class="px-2.5 py-1 rounded-lg bg-stone-800 border border-amber-500/40 text-amber-200 text-xs font-bold">♻️ Khôi Phục Backup</button>
             <button id="btn-export-save" class="px-2.5 py-1 rounded-lg bg-stone-800 border border-sky-500/40 text-sky-200 text-xs font-bold">📤 Xuất Mã Lưu</button>
             <button id="btn-import-save" class="px-2.5 py-1 rounded-lg bg-stone-800 border border-emerald-500/40 text-emerald-200 text-xs font-bold">📥 Nhập Mã Lưu</button>
           </div>
@@ -10551,15 +10479,6 @@
     document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; });
     document.getElementById('btn-slot-1').addEventListener('click', () => { loadSlot(1); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-slot-2').addEventListener('click', () => { loadSlot(2); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
-    document.getElementById('btn-restore-backup')?.addEventListener('click', () => {
-      try {
-        const raw = localStorage.getItem('hkdv_backup_save');
-        if (!raw) { showToast('Chưa có bản sao lưu cục bộ!'); return; }
-        saveData = Object.assign(defaultSave(), JSON.parse(raw));
-        persistSave(); renderIntroMapsAndHeroes(); updateHUD();
-        showToast('♻️ Đã khôi phục tiến trình từ bản sao lưu gần nhất!');
-      } catch (e) { showToast('Lỗi khôi phục backup!'); }
-    });
     document.getElementById('btn-export-save').addEventListener('click', () => { document.getElementById('save-json-box').value = JSON.stringify(saveData); showToast('📤 Đã xuất mã lưu vào ô bên dưới!'); });
     document.getElementById('btn-import-save').addEventListener('click', () => {
       try { const p = JSON.parse(document.getElementById('save-json-box').value); saveData = { ...defaultSave(), ...p }; persistSave(); updateHUD(); renderIntroMapsAndHeroes(); showToast('✅ Đã nhập dữ liệu lưu!'); }
@@ -10599,8 +10518,7 @@
   function triggerVictory() {
     state.victory = true; state.paused = true;
     const stars = state.hp >= Math.round(state.maxHp * 0.85) ? 3 : (state.hp >= Math.round(state.maxHp * 0.5) ? 2 : 1);
-    saveData.victories++; saveData.winStreak = (saveData.winStreak || 0) + 1; const perfectBonus = (state.hp >= state.maxHp) ? 30 : 0;
-    saveData.gems += (state.mode === 'hardcore' ? 210 : 120) + perfectBonus;
+    saveData.victories++; saveData.winStreak = (saveData.winStreak || 0) + 1; saveData.gems += (state.mode === 'hardcore' ? 210 : 120);
     const m = currentMap();
     saveData.mapStars[m.id] = Math.max(saveData.mapStars[m.id] || 0, stars);
     const nextStage = STAGES.find(s => s.num === m.num + 1) || null;
@@ -10619,14 +10537,14 @@
     }
     const nextDoc = nextStage ? getStageDoctrine(nextStage.num) : null;
     const nextCounters = nextStage ? HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === nextStage.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ') : '';
-    persistSave(); try { if (CloudSync.isConfigured()) CloudSync.push?.(); } catch (e) {} SFX.play('victory'); triggerHaptic([40, 30, 75]); triggerHeroDialogue('win');
+    persistSave(); SFX.play('victory'); triggerHaptic([40, 30, 75]); triggerHeroDialogue('win');
     openModal('🏆 ĐẠI THẮNG NON SÔNG!', `
       <div class="text-center space-y-2.5">
         <div class="text-3xl">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
         <p class="text-sm text-amber-200 font-semibold">Đã bảo vệ vững chắc ${m.name} (${m.era})!</p>
         ${eraBonusInfo ? `<p class="text-xs text-yellow-300 font-bold bg-amber-950/70 border border-amber-400/50 rounded-xl py-1.5 px-2">🏆 Hoàn Thành Giai Đoạn ${eraBonusInfo.title}: +${eraBonusInfo.reward} 💎!</p>` : ''}
         ${justUnlockedNext ? `<p class="text-xs text-emerald-300 font-bold">🔓 Đã mở khóa Màn ${justUnlockedNext.num}: ${justUnlockedNext.name}!</p>` : ''}
-        <p class="text-xs text-stone-300">Thưởng: <strong>+${state.mode === 'hardcore' ? 210 : 120} 💎</strong>${perfectBonus ? ` <span class="text-emerald-300 font-bold">(+${perfectBonus}💎 Hoàn Hảo 100% Máu!)</span>` : ''} • Chuỗi thắng: ${saveData.winStreak}🔥!</p>
+        <p class="text-xs text-stone-300">Thưởng: <strong>+${state.mode === 'hardcore' ? 210 : 120} 💎</strong> • Chuỗi thắng: ${saveData.winStreak}🔥!</p>
         <div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 text-[11px] text-stone-300">📊 Sát thương: Tháp <strong>${Math.round(state.dps.towers)}</strong> • Tướng <strong>${Math.round(state.dps.heroes)}</strong> • Lính <strong>${Math.round(state.dps.troops)}</strong> • Thành <strong>${Math.round(state.dps.citadel)}</strong></div>
         ${nextStage ? `
         <div class="p-2.5 rounded-xl bg-stone-900/95 border border-amber-500/45 text-left space-y-1 text-[11px]">
@@ -10663,12 +10581,6 @@
       <div class="text-center space-y-3">
         <p class="text-sm text-red-300">Quân địch đã tràn qua cổng thành ở Đợt ${state.wave}.</p>
         <div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 text-[11px] text-stone-300">📊 Sát thương: Tháp <strong>${Math.round(state.dps.towers)}</strong> • Tướng <strong>${Math.round(state.dps.heroes)}</strong> • Lính <strong>${Math.round(state.dps.troops)}</strong></div>
-        <div class="p-2 rounded-xl bg-amber-950/60 border border-amber-500/40 text-[11px] text-amber-200 text-left">💡 <strong>Gợi ý chiến thuật:</strong> ${(() => {
-          const m = currentMap();
-          const weakTip = (m.num % 3 === 0) ? 'Boss kháng Lửa 50%, hãy ưu tiên <strong>Tháp Cung/Nỏ</strong>.' : ((m.num % 3 === 1) ? 'Boss kháng Sét 45%, hãy ưu tiên <strong>Tháp Hỏa Công</strong>.' : 'Boss kháng Cung 55%, hãy ưu tiên <strong>Tháp Sét & Kiếm</strong>.');
-          const cHeroes = HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === m.num).map(h => h.name).join(', ');
-          return weakTip + (cHeroes ? ` Tướng khắc chế: <strong>${cHeroes}</strong>.` : '');
-        })()}</div>
         <div class="flex gap-2 justify-center">
           <button id="btn-retry" class="btn-gold px-5 py-2.5 rounded-xl text-sm">🔄 Tái Chiến Ngay</button>
           <button id="btn-def-home" class="px-5 py-2.5 rounded-xl bg-stone-800 border border-amber-500/40 text-sm font-bold">🏠 Về Trang Chủ</button>
@@ -10683,11 +10595,7 @@
      ========================================================= */
   function resizeCanvas() {
     const wrap = document.getElementById('canvas-wrap'), dpr = getEffectiveDpr();
-    const cw = Math.round(wrap.clientWidth * dpr), ch = Math.round(wrap.clientHeight * dpr);
-    canvas.width = cw; canvas.height = ch;
-    if (bgCanvas) { bgCanvas.width = cw; bgCanvas.height = ch; }
-    _lastBgLayerKey = '';
-    clampView();
+    canvas.width = wrap.clientWidth * dpr; canvas.height = wrap.clientHeight * dpr; clampView();
   }
   let lastTs = 0, lastFrameTs = 0;
   function loop(ts) {
@@ -10716,10 +10624,7 @@
     if (isPortraitMobile && !rotateTipDismissed) el.classList.remove('hidden');
     else el.classList.add('hidden');
   }
-  document.getElementById('btn-dismiss-rotate-tip')?.addEventListener('click', () => { rotateTipDismissed = true; updateRotateTip();
-    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    } });
+  document.getElementById('btn-dismiss-rotate-tip')?.addEventListener('click', () => { rotateTipDismissed = true; updateRotateTip(); });
 
   function syncViewportSize() {
     const vh = (window.visualViewport && window.visualViewport.height) || window.innerHeight;
