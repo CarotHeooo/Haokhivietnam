@@ -10562,9 +10562,14 @@
     document.getElementById('btn-next-stage')?.addEventListener('click', () => {
       if (!nextStage) return;
       state.mapId = nextStage.id;
+      document.getElementById('intro-screen')?.classList.add('hidden');
+      state.started = true;
       closeModal();
       resetBattle();
       handleRotateOrResize();
+      try { SFX.init(); } catch (e) {}
+      startNextWave();
+      showToast(`⚔️ Bắt đầu Màn ${nextStage.num}: ${nextStage.name}!`);
     });
     document.getElementById('btn-replay').addEventListener('click', () => { closeModal(); resetBattle(); });
     document.getElementById('btn-vic-home').addEventListener('click', () => { closeModal(); returnToHome(); });
