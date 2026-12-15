@@ -290,6 +290,7 @@
         <span id="intro-heroes-label" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-300 font-semibold">Trần Hưng Đạo & Lý Thường Kiệt</span>
         <button id="btn-intro-pick-heroes" class="px-2.5 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-200 font-bold">👑 Đổi Tướng (36)</button>
         <button id="btn-ios-pwa-guide" class="px-2.5 py-1 rounded-lg bg-sky-900/70 hover:bg-sky-800 border border-sky-400/50 text-sky-200 font-bold">📲 Cài App Fullscreen</button>
+        <button id="btn-intro-settings" class="px-2.5 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/50 text-amber-100 font-bold">⚙️ Cài Đặt</button>
         <span id="intro-lock-note" class="px-2.5 py-1 rounded-lg bg-stone-900/90 border border-stone-700 text-stone-300 font-semibold">🔒 Vượt ải trước để mở ải sau</span>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 justify-center">
@@ -465,16 +466,31 @@
       const era = Math.max(1, Math.min(8, (mapObj && mapObj.eraGroup) ? mapObj.eraGroup : 1));
       return this.EPIC_TRACKS[era - 1] || this.EPIC_TRACKS[0];
     },
+    unlockSync() {
+      this.init();
+      if (!this.ctx) return;
+      try {
+        if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        const buf = this.ctx.createBuffer(1, 1, 22050);
+        const src = this.ctx.createBufferSource();
+        src.buffer = buf;
+        src.connect(this.ctx.destination);
+        src.start(0);
+      } catch (e) {}
+      this._lastTick = 0;
+      this.syncGains();
+    },
     setupUnlockListeners() {
       if (this._unlocked) return;
       this._unlocked = true;
+      const evs = ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'];
       const unlock = () => {
-        this.init();
-        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        this.unlockSync();
+        if (this.ctx && this.ctx.state === 'running') {
+          evs.forEach(ev => window.removeEventListener(ev, unlock, true));
+        }
       };
-      ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
-        window.addEventListener(ev, unlock, { once: true, passive: true });
-      });
+      evs.forEach(ev => window.addEventListener(ev, unlock, { capture: true, passive: true }));
     },
     init() {
       if (!this.ctx) {
@@ -12117,15 +12133,15 @@ CREATE POLICY "Public leaderboard & save" ON public.player_saves FOR ALL USING (
   document.addEventListener('gesturestart', e => e.preventDefault(), { passive: false });
   document.addEventListener('gesturechange', e => e.preventDefault(), { passive: false });
 
-  window.addEventListener('pointerdown', () => SFX.init(), { once: true });
   document.addEventListener('DOMContentLoaded', () => {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     resizeCanvas(); renderIntroMapsAndHeroes(); resetBattle(); state.paused = true; requestAnimationFrame(loop);
-    document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.init(); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); handleRotateOrResize(); });
+    document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.unlockSync(); SFX.play('skill'); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); handleRotateOrResize(); });
     document.getElementById('btn-intro-pick-heroes').addEventListener('click', showHeroesModal);
     document.getElementById('btn-ios-pwa-guide')?.addEventListener('click', showPwaInstallModal);
+    document.getElementById('btn-intro-settings')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} showHelpModal(); });
     
     document.getElementById('btn-next-wave').addEventListener('click', startNextWave);
     document.getElementById('btn-speed').addEventListener('click', () => { state.speed = state.speed === 1 ? 2 : (state.speed === 2 ? 3 : 1); document.getElementById('btn-speed').textContent = state.speed + 'x'; });
