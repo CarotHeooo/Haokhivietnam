@@ -52,6 +52,11 @@
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
     }
+    body.cool-mode .hud-card {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      background: rgba(18, 13, 9, 0.93) !important;
+    }
     #troop-bar {
       mask-image: linear-gradient(90deg, #000 0%, #000 94%, rgba(0,0,0,0.45) 100%);
       -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 94%, rgba(0,0,0,0.45) 100%);
@@ -9679,7 +9684,7 @@
   const bgCtx = bgCanvas ? bgCanvas.getContext('2d', { alpha: false }) : null;
   const canvas = document.getElementById('gameCanvas');
   let ctx = canvas.getContext('2d');
-  let _lastBgLayerKey = '';
+  let _lastBgLayerKey = ''; _introRendered = false;
   let view = { x: 0, y: 0, scale: 1, minScale: 1, maxScale: 2.2 };
   let isDragging = false, dragStart = { x: 0, y: 0 }, dragMoved = false, pinchDist = 0;
 
@@ -10757,15 +10762,32 @@
   const IS_MOBILE = IS_IOS || /Android/i.test(navigator.userAgent);
   let coolMode = localStorage.getItem('hkdv_cool_mode');
   coolMode = (coolMode === null) ? IS_MOBILE : (coolMode === '1');
+  if (coolMode) document.body.classList.add('cool-mode');
   function setCoolMode(on) {
     coolMode = !!on;
+    document.body.classList.toggle('cool-mode', coolMode);
     localStorage.setItem('hkdv_cool_mode', coolMode ? '1' : '0');
     _bgCacheKey = '';
     resizeCanvas();
   }
   function getEffectiveDpr() {
     const raw = window.devicePixelRatio || 1;
-    return coolMode ? Math.min(raw, 1.5) : Math.min(raw, 2);
+    return coolMode ? Math.min(raw, 1.35) : Math.min(raw, 2);
+  }
+  const _glowCache = {};
+  function getGlowSprite(kind) {
+    if (_glowCache[kind]) return _glowCache[kind];
+    const c = document.createElement('canvas'); c.width = 96; c.height = 96;
+    const gctx = c.getContext('2d');
+    const g = gctx.createRadialGradient(48, 48, 3, 48, 48, 48);
+    if (kind === 'cyan') {
+      g.addColorStop(0, 'rgba(125, 211, 252, 0.6)'); g.addColorStop(1, 'rgba(14, 165, 233, 0)');
+    } else {
+      g.addColorStop(0, 'rgba(253, 224, 71, 0.42)'); g.addColorStop(0.45, 'rgba(249, 115, 22, 0.22)'); g.addColorStop(1, 'rgba(249, 115, 22, 0)');
+    }
+    gctx.fillStyle = g; gctx.fillRect(0, 0, 96, 96);
+    _glowCache[kind] = c;
+    return c;
   }
   let _bgCacheCanvas = null, _bgCacheKey = '';
   function getCachedBackdrop(map, w, h) {
@@ -11189,15 +11211,12 @@
       ctx.fillRect(0, 0, WORLD_W, WORLD_H);
 
       const t = performance.now() * 0.006;
+      const torchSpr = getGlowSprite('torch');
       const drawTorchGlow = (gx, gy, rad, intensity = 1) => {
-        const flick = 0.92 + Math.sin(t * 2.7 + gx * 0.05) * 0.08;
+        const flick = 0.94 + Math.sin(t * 2.5 + gx * 0.05) * 0.06;
         const r = rad * flick;
-        const g = ctx.createRadialGradient(gx, gy, 4, gx, gy, r);
-        g.addColorStop(0, `rgba(253, 224, 71, ${0.34 * intensity})`);
-        g.addColorStop(0.42, `rgba(249, 115, 22, ${0.20 * intensity})`);
-        g.addColorStop(1, 'rgba(249, 115, 22, 0)');
-        ctx.fillStyle = g;
-        ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.fill();
+        ctx.globalAlpha = Math.min(1, 0.85 * intensity);
+        ctx.drawImage(torchSpr, gx - r, gy - r, r * 2, r * 2);
       };
 
       const drawTorchPost = (tx, ty) => {
@@ -11229,7 +11248,7 @@
     if (map.weather === 'drizzle' || getStageWeather(map).id === 'rain') {
       ctx.save();
       ctx.strokeStyle = night ? 'rgba(147, 197, 253, 0.28)' : 'rgba(186, 230, 253, 0.22)'; ctx.lineWidth = 1.2;
-      for (let i = 0; i < 42; i++) {
+      const rainCnt = coolMode ? 22 : 42; for (let i = 0; i < rainCnt; i++) {
         const rx = ((i * 97 + state.time * 240) % WORLD_W), ry = ((i * 61 + state.time * 480) % WORLD_H);
         ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 14); ctx.stroke();
       }
@@ -11487,9 +11506,11 @@
         const sw = Math.sin(h.animTime * 18);
         ctx.rotate(sw * 0.08);
       }
-      if (h.hitFlash > 0) ctx.filter = 'brightness(1.85)';
       ctx.drawImage(spr, -sz / 2 + lunge, -sz + 10 - breath, sz, sz);
-      ctx.filter = 'none';
+      if (h.hitFlash > 0) {
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+        ctx.beginPath(); ctx.arc(0, -sz * 0.45, sz * 0.34, 0, Math.PI * 2); ctx.fill();
+      }
       if (h.animState === 'attack') {
         const p = (h.animTime * 5) % 1;
         if (h.weapon === 'bow') {
@@ -11616,11 +11637,7 @@
     state.projectiles.forEach(p => {
       ctx.save();
       if (p.type === 'fire') {
-        if (night) {
-          const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 28);
-          g.addColorStop(0, 'rgba(253, 224, 71, 0.55)'); g.addColorStop(1, 'rgba(249, 115, 22, 0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 28, 0, Math.PI * 2); ctx.fill();
-        }
+        if (night) { ctx.drawImage(getGlowSprite('torch'), p.x - 28, p.y - 28, 56, 56); }
         ctx.fillStyle = 'rgba(249, 115, 22, 0.42)'; ctx.beginPath(); ctx.arc(p.prevX, p.prevY, 5.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2); ctx.fill();
@@ -11628,12 +11645,7 @@
         ctx.fillStyle = '#84cc16'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
       } else {
         const col = p.type === 'sword' ? '#38bdf8' : (p.type === 'crossbow' ? '#2dd4bf' : '#fef08a');
-        if (night) {
-          const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 18);
-          g.addColorStop(0, p.type === 'sword' ? 'rgba(56, 189, 248, 0.5)' : 'rgba(254, 240, 138, 0.5)');
-          g.addColorStop(1, 'rgba(0,0,0,0)');
-          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.fill();
-        }
+        if (night) { ctx.drawImage(getGlowSprite(p.type === 'sword' ? 'cyan' : 'torch'), p.x - 18, p.y - 18, 36, 36); }
         const ang = Math.atan2(p.ty - p.y, p.tx - p.x);
         if (p.type === 'sword') {
           ctx.translate(p.x, p.y); ctx.rotate(ang);
@@ -12580,10 +12592,25 @@ NOTIFY pgrst, 'reload schema';`;
     clampView();
   }
   let lastTs = 0, lastFrameTs = 0;
+  var _introRendered = false;
+  document.addEventListener('visibilitychange', () => {
+    try {
+      if (document.hidden) SFX.ctx?.suspend?.();
+      else if (SFX.unlocked) SFX.ctx?.resume?.();
+    } catch {}
+  });
   function loop(ts) {
     requestAnimationFrame(loop);
     if (document.hidden) { lastTs = ts; return; }
-    const targetMs = (!state.started || state.paused) ? 66 : (coolMode ? 28 : 16);
+    if (!state.started) {
+      if (_introRendered) { lastTs = ts; return; }
+      _introRendered = true;
+      render();
+      lastTs = ts;
+      return;
+    }
+    _introRendered = false;
+    const targetMs = state.paused ? 120 : (coolMode ? 32 : 16);
     if (lastFrameTs && (ts - lastFrameTs) < targetMs) return;
     lastFrameTs = ts;
     const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
