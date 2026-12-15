@@ -11593,7 +11593,33 @@
           : '<p class="text-xs text-stone-400">Chưa có dữ liệu xếp hạng. Hãy bấm "☁️ Lưu Lên Mây" để ghi danh đầu tiên!</p>';
         openModal('🏆 Bảng Xếp Hạng Đại Việt', body);
       } catch (e) {
-        openModal('🏆 Bảng Xếp Hạng Đại Việt', `<p class="text-xs text-red-300">Không tải được bảng xếp hạng: ${e.message}</p>`);
+        const myStars = Object.values(saveData.mapStars || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+        const sqlSetup = `CREATE TABLE IF NOT EXISTS public.player_saves (
+  player_code TEXT PRIMARY KEY,
+  player_name TEXT NOT NULL DEFAULT 'Đại Tướng',
+  save_data JSONB NOT NULL,
+  best_wave INT NOT NULL DEFAULT 0,
+  total_stars INT NOT NULL DEFAULT 0,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+ALTER TABLE public.player_saves ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public leaderboard & save" ON public.player_saves FOR ALL USING (true) WITH CHECK (true);`;
+        openModal('🏆 Bảng Xếp Hạng Đại Việt', `
+          <div class="space-y-2.5 text-xs">
+            <div class="p-2.5 rounded-xl bg-amber-950/50 border border-amber-400/50 flex items-center justify-between">
+              <div><div class="font-bold text-amber-200">👤 ${CloudSync.getPlayerName()} <span class="text-stone-400 font-mono">(${CloudSync.getPlayerCode()})</span></div><div class="text-stone-300">Ải mở: ${saveData.unlockedStage || 1}/50 • Thắng: ${saveData.victories || 0} • Diệt: ${saveData.totalKills || 0}</div></div>
+              <div class="text-right font-bold text-amber-300">⭐ ${myStars}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-200 space-y-1.5">
+              <div class="font-bold">⚠️ Chưa tìm thấy bảng dữ liệu trên Supabase (${e.message})</div>
+              <div class="text-[11px] text-stone-300">Nếu bạn là chủ dự án Supabase, hãy vào <strong>Supabase → SQL Editor</strong> và chạy đoạn SQL tạo bảng <code>player_saves</code> bên dưới:</div>
+              <pre id="supa-sql-box" class="p-2 rounded-lg bg-stone-950 border border-stone-700 text-[10px] font-mono text-emerald-300 overflow-x-auto whitespace-pre-wrap">${sqlSetup}</pre>
+              <button id="btn-copy-sql" class="btn-gold px-3 py-1.5 rounded-lg text-[11px] font-bold">📋 Copy SQL Tạo Bảng</button>
+            </div>
+          </div>`);
+        document.getElementById('btn-copy-sql')?.addEventListener('click', () => {
+          navigator.clipboard?.writeText(sqlSetup).then(() => showToast('📋 Đã copy SQL tạo bảng Supabase!')).catch(() => showToast('Hãy bôi đen đoạn SQL để copy!'));
+        });
       }
     });
   }
