@@ -151,6 +151,7 @@
     <div class="flex flex-col items-center gap-1 pointer-events-none shrink-0">
       <div class="hud-card rounded-2xl px-1.5 lg:px-2 py-0.5 flex items-center gap-1 pointer-events-auto shrink-0">
         <span id="hud-wave" class="font-display font-extrabold text-[10px] lg:text-sm text-amber-200 text-outline whitespace-nowrap">ĐỢT 0/20</span>
+        <span id="hud-weather" class="hidden sm:inline-block px-1.5 py-0.5 rounded-md bg-stone-950/80 border border-amber-500/30 text-[10px] text-sky-200 whitespace-nowrap" title="Thời tiết chiến trường">☀️ Quang Đãng</span>
         <button id="btn-next-wave" class="btn-gold px-2 py-0.5 rounded-xl text-[11px] lg:text-xs min-h-[28px] lg:min-h-[32px] whitespace-nowrap">
           <span id="btn-wave-label">⚔️ Xuất Quân</span>
         </button>
@@ -295,10 +296,14 @@
       </div>
       <div class="flex flex-col sm:flex-row gap-2 justify-center">
         <button id="btn-start-game" class="btn-gold px-8 py-2.5 rounded-xl text-sm sm:text-base w-full sm:w-auto shadow-lg">⚔️ Xuất Trận Ngay</button>
-        <select id="difficulty-select" class="bg-stone-900 border border-amber-500/50 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-amber-100 w-full sm:w-auto">
+        <select id="mode-select" class="bg-stone-900 border border-amber-500/50 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-amber-100 w-full sm:w-auto">
+          <option value="campaign">⚔️ Chiến Dịch (20 Đợt)</option>
+          <option value="endless">♾️ Vô Tận (Đua Top)</option>
+        </select>
+        <select id="difficulty-select" class="bg-stone-900 border border-amber-500/50 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-amber-100 w-full sm:w-auto">
           <option value="normal">Bình Thường</option>
           <option value="hard">Hào Kiệt (Khó)</option>
-          <option value="legend">Đại Chiến Sử Thi (Cực Khó)</option>
+          <option value="legend">👑 Huyền Thoại (+45% Máu Địch • +35% 💎)</option>
         </select>
       </div>
     </div>
@@ -9381,11 +9386,14 @@
   const defaultSave = () => ({
     gems: 298, victories: 0, totalKills: 0, winStreak: 0, bestEndlessWave: 0,
     unlockedStage: 1, freePlayUnlocked: false, tutorialDone: false,
+    heroSlot3Unlocked: false,
     mapStars: {}, heroLevels: { tran_hung_dao: 1, ly_thuong_kiet: 1 },
     heroStars: { tran_hung_dao: 5, ly_thuong_kiet: 5 },
     heroRelics: {},
     techs: { towerDmg: 0, towerRange: 0, wallHp: 0, startGold: 0 },
     dailyClaims: {}, eraMilestonesClaimed: {},
+    streakDay: 0, lastStreakDate: '',
+    dailyQuestDate: '', dailyQuestProgress: { kills: 0, wins: 0, builds: 0 }, dailyQuestClaimed: {},
     activeHeroes: ['tran_hung_dao', 'ly_thuong_kiet']
   });
   let saveData = defaultSave();
@@ -9554,7 +9562,7 @@
     async function fetchLeaderboard() {
       await cfgPromise;
       if (!isConfigured()) throw new Error('NOT_CONFIGURED');
-      const res = await fetch(`${cfg.url}/rest/v1/player_saves?select=player_name,total_stars,best_wave,updated_at&order=total_stars.desc,best_wave.desc&limit=15`, {
+      const res = await fetch(`${cfg.url}/rest/v1/player_saves?select=player_name,total_stars,best_wave,updated_at,save_data&order=total_stars.desc,best_wave.desc&limit=15`, {
         headers: headers()
       });
       if (!res.ok) {
@@ -9575,12 +9583,43 @@
   })();
   window.CloudSync = CloudSync;
 
+
+  function isNavalStage(map) {
+    if (!map) return false;
+    if (map.features && map.features.stakes) return true;
+    return /bach_dang|rach_gam|van_don|dong_bo_dau|bach_long_vy|nhat_le/i.test(map.id || '');
+  }
+  function getStageWeather(map) {
+    if (!map) return { id: 'clear', label: '☀️ Quang Đãng', desc: 'Thời tiết thuận lợi', speedMult: 1, rangeMult: 1, fireMult: 1, lightMult: 1, heroMult: 1 };
+    if (isNavalStage(map) || map.eraGroup === 3) {
+      return { id: 'rain', label: '🌧️ Mưa Bão', desc: 'Địch -6% tốc • Sấm Sét +14% ST', speedMult: 0.94, rangeMult: 1, fireMult: 0.95, lightMult: 1.14, heroMult: 1 };
+    }
+    if (map.eraGroup === 2 || map.eraGroup === 6) {
+      return { id: 'fog', label: '🌫️ Sương Mù', desc: 'Tầm tháp -6% • Tướng/Lính +10% ST', speedMult: 1, rangeMult: 0.94, fireMult: 1, lightMult: 1, heroMult: 1.10 };
+    }
+    if (map.eraGroup === 4 || map.eraGroup === 8) {
+      return { id: 'frost', label: '❄️ Sương Giá', desc: 'Biên ải giá rét: Địch -7% tốc', speedMult: 0.93, rangeMult: 1, fireMult: 1, lightMult: 1, heroMult: 1 };
+    }
+    if (map.eraGroup === 5 || map.eraGroup === 7) {
+      return { id: 'embers', label: '🔥 Tro Lửa', desc: 'Khói lửa chiến trường: Tháp Lửa +12% ST', speedMult: 1, rangeMult: 1, fireMult: 1.12, lightMult: 1, heroMult: 1 };
+    }
+    return { id: 'clear', label: '☀️ Quang Đãng', desc: 'Thời tiết thuận lợi', speedMult: 1, rangeMult: 1, fireMult: 1, lightMult: 1, heroMult: 1 };
+  }
+  function getMilitaryRank(stars) {
+    if (stars >= 120) return '👑 Thống Soái Đại Việt';
+    if (stars >= 85) return '🐉 Quốc Công';
+    if (stars >= 55) return '⚔️ Đại Tướng';
+    if (stars >= 30) return '🚩 Đô Đốc';
+    if (stars >= 12) return '🛡️ Hiệu Úy';
+    return '🎖️ Tân Binh';
+  }
+
   const state = {
     started: false, paused: true, speed: 1, difficulty: 'normal', mode: 'campaign', mapId: 'phong_chau',
     autoWave: false, autoHero: true, hudHidden: false,
     buffGold: false, buffRevive: false, reviveUsed: false,
     dropTroopType: null, placeStakesMode: false, moveTowerId: null,
-    traps: [], roadStakes: [], chests: [],
+    traps: [], roadStakes: [], chests: [], obstacles: {}, weatherParticles: [],
     dps: { towers: 0, heroes: 0, troops: 0, citadel: 0 },
     comboCd: 0, oilCd: 0, barrageCd: 0, tutStep: 0,
     gameOver: false, victory: false,
@@ -9713,10 +9752,11 @@
     if (!arr.length) return;
     const chosen = arr[Math.floor(Math.random() * arr.length)];
     state.speechCooldown = 2;
-    const dlg = document.getElementById('hero-dialogue');
+    const dlg = document.getElementById('dialogue-banner');
     if (dlg) {
-      document.getElementById('dlg-hero-icon').textContent = h.icon;
-      document.getElementById('dlg-hero-name').textContent = `${h.name}:`;
+      const pot = document.getElementById('dlg-portrait');
+      if (pot) pot.src = (ART_DATA.heroes && ART_DATA.heroes[h.id]) || (ART_DATA.heroes && ART_DATA.heroes.tran_hung_dao) || '';
+      document.getElementById('dlg-hero-name').textContent = `${h.name}`;
       document.getElementById('dlg-text').textContent = chosen.replace(/^[“"]|[”"]$/g, '');
       dlg.classList.remove('hidden');
       clearTimeout(triggerHeroDialogue._t);
@@ -9797,7 +9837,7 @@
   function initHeroesOnField() {
     state.heroes = [];
     const posList = currentMap().heroPos;
-    let ids = (saveData.activeHeroes && saveData.activeHeroes.length === 2) ? saveData.activeHeroes : ['tran_hung_dao', 'ly_thuong_kiet'];
+    let ids = (Array.isArray(saveData.activeHeroes) && saveData.activeHeroes.length >= 2) ? saveData.activeHeroes.slice(0, 3) : ['tran_hung_dao', 'ly_thuong_kiet'];
     if (state.mode === 'hardcore') ids = [ids[0]];
     ids.forEach((id, idx) => {
       const base = HEROES_LIST.find(h => h.id === id) || HEROES_LIST[idx];
@@ -9807,7 +9847,7 @@
       const mult = (1 + (lvl - 1) * 0.16) * starBonus;
       const atkMult = mult * (relic ? relic.atkMult : 1);
       const hpMult = mult * (relic ? relic.hpMult : 1);
-      const pos = posList[idx];
+      const pos = posList[idx] || { x: Math.round((posList[0].x + posList[1].x) / 2), y: Math.round((posList[0].y + posList[1].y) / 2) };
       state.heroes.push({
         ...base, level: lvl, battleLevel: 1, xp: 0, nextXp: 100,
         x: pos.x, y: pos.y, targetX: null, targetY: null,
@@ -9834,7 +9874,14 @@
     state.reviveUsed = false;
     state.comboCd = 0; state.oilCd = 0; state.barrageCd = 0;
     state.dropTroopType = null; state.placeStakesMode = false; state.moveTowerId = null;
-    state.roadStakes = []; state.chests = [];
+    state.roadStakes = []; state.chests = []; state.obstacles = {}; state.weatherParticles = [];
+    const curPads = currentMap().pads || [];
+    [2, 7, 12].forEach((pi, idx) => {
+      if (curPads[pi]) state.obstacles[curPads[pi].id] = { type: idx % 2 === 0 ? 'rock' : 'bush', cost: idx % 2 === 0 ? 55 : 40, cleared: false };
+    });
+    const wObj = getStageWeather(currentMap());
+    const hwEl = document.getElementById('hud-weather');
+    if (hwEl) { hwEl.textContent = wObj.label; hwEl.title = wObj.desc; }
     state.dps = { towers: 0, heroes: 0, troops: 0, citadel: 0 };
     const midRoad = currentMap().paths[0][Math.min(2, currentMap().paths[0].length - 1)];
     state.traps = [{ id: 'trap1', x: midRoad.x - 45, y: midRoad.y - 36, usedWave: 0 }];
@@ -9850,7 +9897,7 @@
     updateHUD();
     renderHeroHUD();
     renderTroopBar();
-    document.getElementById('hero-dialogue')?.classList.add('hidden');
+    document.getElementById('dialogue-banner')?.classList.add('hidden');
     if (state.started) { if (!saveData.tutorialDone && currentMap().num === 1) { state.tutStep = 1; document.getElementById('tutorial-box').classList.remove('hidden'); } }
   }
 
@@ -9905,6 +9952,16 @@
     else if (t.spec === 'storm_core') { st.antiArmor = 1.45; }
     else if (t.spec === 'mud_trap') { st.slow = 0.65; }
     else if (t.spec === 'iron_caltrops') { st.bleed = true; }
+    if (t.tier4) {
+      if (st.dmg) st.dmg = Math.round(st.dmg * 1.42);
+      if (st.hp) st.hp = Math.round(st.hp * 1.42);
+      st.range = Math.round((st.range || 150) * 1.18);
+      if (st.name) st.name = st.name.replace(/\sIII$/, ' IV');
+    }
+    const w = getStageWeather(currentMap());
+    if (t.type === 'fire' && st.dmg) st.dmg = Math.round(st.dmg * w.fireMult);
+    if (t.type === 'lightning' && st.dmg) st.dmg = Math.round(st.dmg * w.lightMult);
+    if ((t.type === 'bow' || t.type === 'fire') && w.rangeMult !== 1) st.range = Math.round(st.range * w.rangeMult);
     return st;
   }
 
@@ -9939,6 +9996,7 @@
       targetMode: 'first', x: pad.x, y: pad.y, cooldown: 0.15,
       rallyX: nearestRoadPoint(pad.x, pad.y).x, rallyY: nearestRoadPoint(pad.x, pad.y).y, spent: cost
     });
+    trackDailyQuest('builds', 1);
     SFX.play('build');
     spawnParticles(pad.x, pad.y - 12, '#fde047', 16, 85);
     state.effects.push({ type: 'ring', x: pad.x, y: pad.y, r: 8, maxR: 52, color: '#facc15', life: 0.45 });
@@ -9946,15 +10004,44 @@
     updateHUD();
   }
 
-  function upgradeTower(tower, specKey = null) {
+  function trackDailyQuest(key, amt = 1) {
+    const td = new Date().toISOString().slice(0, 10);
+    if (saveData.dailyQuestDate !== td) {
+      saveData.dailyQuestDate = td;
+      saveData.dailyQuestProgress = { kills: 0, wins: 0, builds: 0 };
+      saveData.dailyQuestClaimed = {};
+    }
+    if (!saveData.dailyQuestProgress) saveData.dailyQuestProgress = { kills: 0, wins: 0, builds: 0 };
+    saveData.dailyQuestProgress[key] = (saveData.dailyQuestProgress[key] || 0) + amt;
+  }
+
+  function upgradeTower(tower, specKey = null, isTier4 = false, isSwitch = false) {
     const def = GAME_DATA.TOWERS[tower.type];
-    if (tower.tier >= 2 && (!specKey || tower.spec)) return;
-    const nextTier = Math.min(2, tower.tier + 1);
-    const cost = specKey ? 210 : def.tiers[nextTier].cost;
-    if (state.gold < cost) { showToast('Không đủ vàng nâng cấp!'); return; }
-    state.gold -= cost; tower.spent += cost;
-    if (specKey) { tower.spec = specKey; addFloatText(tower.x, tower.y - 45, `✨ ${def.specs.find(s => s.key === specKey).name}!`, '#fde047'); }
-    else { tower.tier = nextTier; addFloatText(tower.x, tower.y - 42, `Cấp ${tower.tier + 1}!`, '#fde047'); }
+    if (isTier4) {
+      if (!tower.spec || tower.tier4) return;
+      const cost4 = 280;
+      if (state.gold < cost4) { showToast('Cần 280 Vàng để Thăng Hoa Cấp 4!'); return; }
+      state.gold -= cost4; tower.spent += cost4; tower.tier4 = true;
+      addFloatText(tower.x, tower.y - 48, '👑 THĂNG HOA CẤP 4!', '#fde047');
+    } else if (isSwitch && specKey) {
+      if (!tower.spec || tower.spec === specKey) return;
+      if (state.gold < 60) { showToast('Cần 60 Vàng để Đổi Nhánh!'); return; }
+      state.gold -= 60; tower.spent += 60; tower.spec = specKey;
+      addFloatText(tower.x, tower.y - 45, `🔄 ${def.specs.find(s => s.key === specKey).name}!`, '#38bdf8');
+    } else {
+      if (tower.tier >= 2 && (!specKey || tower.spec)) return;
+      const nextTier = Math.min(2, tower.tier + 1);
+      const cost = specKey ? 210 : def.tiers[nextTier].cost;
+      if (state.gold < cost) { showToast('Không đủ vàng nâng cấp!'); return; }
+      state.gold -= cost; tower.spent += cost;
+      if (specKey) { tower.spec = specKey; addFloatText(tower.x, tower.y - 45, `✨ ${def.specs.find(s => s.key === specKey).name}!`, '#fde047'); }
+      else { tower.tier = nextTier; addFloatText(tower.x, tower.y - 42, `Cấp ${tower.tier + 1}!`, '#fde047'); }
+    }
+    if (tower.type === 'shield') {
+      state.troops = state.troops.filter(u => u.towerId !== tower.id);
+      tower.cooldown = 0.05;
+    }
+    trackDailyQuest('builds', 1);
     SFX.play('upgrade');
     spawnParticles(tower.x, tower.y - 16, '#fef08a', 22, 115);
     state.effects.push({ type: 'ring', x: tower.x, y: tower.y, r: 10, maxR: 68, color: '#fde047', life: 0.5 });
@@ -9987,19 +10074,25 @@
   }
 
   function triggerHeroCombo() {
-    if (state.heroes.length < 2) { showToast('Cần 2 Tướng xuất trận để Hợp Kích!'); return; }
+    const alive = state.heroes.filter(h => h.deadTimer <= 0);
+    if (alive.length < 2) { showToast('Cần ít nhất 2 Tướng còn sống để Hợp Kích!'); return; }
     if (state.comboCd > 0) { showToast(`Hợp Kích hồi sau ${Math.ceil(state.comboCd)}s!`); return; }
-    const [h1, h2] = state.heroes;
-    if (h1.deadTimer > 0 || h2.deadTimer > 0) { showToast('Cả 2 Tướng phải còn sống!'); return; }
+    const [h1, h2] = alive;
     state.comboCd = 24;
     const cx = (h1.x + h2.x) / 2, cy = (h1.y + h2.y) / 2;
-    spawnSlash(cx, cy, -1, 125, '#f97316', '#fef08a', false);
-    state.effects.push({ type: 'shockwave', x: cx, y: cy, r: 15, maxR: 165, color: '#fde047', life: 0.55 });
-    state.enemies.forEach(e => { if (dist(e, { x: cx, y: cy }) <= 185) { damageEnemy(e, 260, true, true, 'heroes'); e.stunTimer = 2.5; } });
-    h1.hp = Math.min(h1.maxHp, h1.hp + h1.maxHp * 0.25);
-    h2.hp = Math.min(h2.maxHp, h2.hp + h2.maxHp * 0.25);
-    addFloatText(cx, cy - 55, '🔥 HỢP KÍCH ĐẠI VIỆT!', '#fde047');
-    SFX.play('ult'); state.shakeTimer = 0.3;
+    const syn = getActiveSynergy(alive.map(h => h.id));
+    const isPairClose = !!syn && dist(h1, h2) <= 240;
+    const dmg = isPairClose ? 360 : 260;
+    const stun = isPairClose ? 3.2 : 2.5;
+    const rad = isPairClose ? 225 : 185;
+    const title = isPairClose ? `⚡ ${syn.name.toUpperCase()}!` : '🔥 HỢP KÍCH ĐẠI VIỆT!';
+    spawnSlash(cx, cy, -1, isPairClose ? 155 : 125, isPairClose ? '#facc15' : '#f97316', '#fef08a', false);
+    state.effects.push({ type: 'shockwave', x: cx, y: cy, r: 15, maxR: rad, color: '#fde047', life: 0.65 });
+    if (isPairClose) state.effects.push({ type: 'ring', x: cx, y: cy, r: 25, maxR: rad + 20, color: '#fb923c', life: 0.55 });
+    state.enemies.forEach(e => { if (dist(e, { x: cx, y: cy }) <= rad) { damageEnemy(e, dmg, true, true, 'heroes'); e.stunTimer = Math.max(e.stunTimer || 0, stun); } });
+    alive.forEach(h => { h.hp = Math.min(h.maxHp, h.hp + h.maxHp * (isPairClose ? 0.35 : 0.25)); });
+    addFloatText(cx, cy - 55, title, '#fde047');
+    SFX.play('ult'); state.shakeTimer = isPairClose ? 0.42 : 0.3;
   }
 
   function castCitadelOil() {
@@ -10158,7 +10251,7 @@
     else if (dmg >= 38) addFloatText(e.x, e.y - 22, `-${dmg}`, '#fef08a');
 
     if (e.hp <= 0) {
-      state.gold += e.rewardGold; state.kills++; saveData.totalKills++;
+      state.gold += e.rewardGold; state.kills++; saveData.totalKills++; trackDailyQuest('kills', 1);
       if (e.isBoss) { saveData.gems += 30; state.chests.push({ id: 'ch_' + Date.now() + Math.random(), x: e.x, y: e.y, gold: 45, gems: 15, life: 12 }); }
       addFloatText(e.x, e.y - 30, `+${e.rewardGold}🪙`, '#fde047');
       spawnParticles(e.x, e.y - 10, '#fde047', e.isBoss ? 30 : 10, e.isBoss ? 130 : 75);
@@ -10189,6 +10282,7 @@
     const dt = Math.min(0.05, rawDt) * (state.paused || !state.started || state.gameOver ? 0 : state.speed);
     state.time += dt;
     if (dt <= 0) return;
+    const map = currentMap();
 
     if (state.globalBuffTimer > 0) state.globalBuffTimer = Math.max(0, state.globalBuffTimer - dt);
     if (state.namQuocTimer > 0) state.namQuocTimer = Math.max(0, state.namQuocTimer - dt);
@@ -10204,6 +10298,20 @@
       if (sk.cd <= 0) {
         const hit = state.enemies.find(e => e.hp > 0 && dist(e, sk) <= 32);
         if (hit) { sk.cd = 0.7; sk.hp--; damageEnemy(hit, 28, true, false, 'towers'); hit.slowTimer = 1.5; hit.slowFactor = 0.4; if (sk.hp <= 0) state.roadStakes.splice(i, 1); }
+      }
+    }
+    // Citadel Level 4+ Moat Spikes (Hào Chông Cổng Thành)
+    if (state.citadel.level >= 4) {
+      state.citadel.moatCd = (state.citadel.moatCd || 0) - dt;
+      if (state.citadel.moatCd <= 0) {
+        state.citadel.moatCd = 0.85;
+        const endPtM = map.paths[0][map.paths[0].length - 1];
+        state.enemies.forEach(e => {
+          if (e.hp > 0 && dist(e, endPtM) <= 135) {
+            damageEnemy(e, 24, true, false, 'citadel');
+            e.slowTimer = Math.max(e.slowTimer || 0, 1.0); e.slowFactor = Math.max(e.slowFactor || 0, 0.28);
+          }
+        });
       }
     }
     // Citadel Side Turrets
@@ -10240,7 +10348,6 @@
       if (sp.life <= 0) state.speeches.splice(i, 1);
     }
 
-    const map = currentMap();
     if (map.features.stakes && map.features.riverX) {
       state.stakeCooldown -= dt;
       if (state.stakeCooldown <= 0) {
@@ -11067,6 +11174,17 @@
     const pulse = 0.75 + Math.sin(state.time * 3.2) * 0.25;
     map.pads.forEach(p => {
       if (state.towers.some(t => t.padId === p.id)) return;
+      const obs = state.obstacles && state.obstacles[p.id];
+      if (obs && !obs.cleared) {
+        ctx.save();
+        ctx.fillStyle = obs.type === 'rock' ? '#57534e' : '#14532d';
+        ctx.beginPath(); ctx.ellipse(p.x, p.y, 26, 17, 0, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.font = '20px sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillText(obs.type === 'rock' ? '🪨' : '🌿', p.x, p.y - 2);
+        ctx.restore();
+        return;
+      }
       const sel = state.selectedPadId === p.id;
       ctx.save();
       // Ambient ground shadow
@@ -11089,7 +11207,7 @@
   }
 
   function drawDetailedTower(t) {
-    const st = getTowerStats(t), ts = 1 + t.tier * 0.11 + (t.spec ? 0.09 : 0);
+    const st = getTowerStats(t), ts = 1 + t.tier * 0.11 + (t.spec ? 0.09 : 0) + (t.tier4 ? 0.1 : 0);
     ctx.save(); ctx.translate(t.x, t.y);
     if (state.selectedPadId === t.padId && st.range) {
       ctx.fillStyle = 'rgba(250, 204, 21, 0.12)'; ctx.strokeStyle = 'rgba(254, 240, 138, 0.72)'; ctx.lineWidth = 2;
@@ -11104,7 +11222,7 @@
     let sprKey = 'watchtower';
     if (t.type === 'fire') sprKey = 'cannon';
     else if (t.type === 'shield') sprKey = 'wall_gate';
-    else if (t.type === 'archer' && t.tier >= 1) sprKey = 'archer';
+    else if (t.type === 'bow' && t.tier >= 1) sprKey = 'archer';
     else if (t.type === 'lightning' || t.type === 'sword') sprKey = t.tier >= 1 ? 'archer' : 'watchtower';
     const spr = ART.towers[sprKey];
 
@@ -11121,13 +11239,17 @@
     }
 
     // Floating characteristic icon badge
-    const iconMap = { archer: 'w_bow', fire: 'w_fire_arrow', sword: 'w_sword', lightning: 's_binh_phap', slow: 's_hoa_cong', shield: 's_chien_y' };
+    const iconMap = { bow: 'w_bow', fire: 'w_fire_arrow', sword: 'w_sword', lightning: 's_binh_phap', slow: 's_hoa_cong', shield: 's_chien_y' };
     const ic = ART.icons[iconMap[t.type]];
     if (ic && ic.complete && ic.naturalWidth) {
       ctx.drawImage(ic, -12, -16 * ts, 24, 24);
     }
     ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#000'; ctx.lineWidth = 2.8; ctx.font = 'bold 11px Inter'; ctx.textAlign = 'center';
-    const stars = t.spec ? '★★★✦' : '★'.repeat(t.tier + 1);
+    if (t.tier4) {
+      ctx.save(); ctx.strokeStyle = 'rgba(250, 204, 21, 0.75)'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.ellipse(0, 12 * ts, 32 * ts, 14 * ts, 0, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    }
+    const stars = t.tier4 ? '★★★★👑' : (t.spec ? '★★★✦' : '★'.repeat(t.tier + 1));
     ctx.strokeText(stars, 0, 22 * ts); ctx.fillText(stars, 0, 22 * ts);
     ctx.restore();
   }
@@ -11389,7 +11511,7 @@
     }
     if (state.moveTowerId) {
       const tw = state.towers.find(t => t.id === state.moveTowerId); state.moveTowerId = null;
-      const targetPad = currentMap().pads.find(p => dist(pt, p) <= 38 && !state.towers.some(o => o.padId === p.id));
+      const targetPad = currentMap().pads.find(p => dist(pt, p) <= 38 && !state.towers.some(o => o.padId === p.id) && !(state.obstacles && state.obstacles[p.id] && !state.obstacles[p.id].cleared));
       if (tw && targetPad && state.gold >= 25) {
         const rp = nearestRoadPoint(targetPad.x, targetPad.y); state.gold -= 25; tw.padId = targetPad.id; tw.x = targetPad.x; tw.y = targetPad.y; tw.rallyX = rp.x; tw.rallyY = rp.y; state.troops.filter(u => u.towerId === tw.id).forEach((u, idx) => { const off = (idx - 1) * 16; u.homeX = rp.x + rp.tx * off; u.homeY = rp.y + rp.ty * off; });
         SFX.play('build'); updateHUD(); showToast('🚚 Đã di dời Tháp!');
@@ -11419,12 +11541,14 @@
         const existingTw = state.towers.find(t => t.padId === pad.id);
         if (existingTw && window._lastPadTap && window._lastPadTap.id === pad.id && (nowTs - window._lastPadTap.ts) < 380) {
           window._lastPadTap = null;
-          const upgCost = Math.round(GAME_DATA.TOWERS[existingTw.type].cost * 0.72 * existingTw.level);
-          if (existingTw.level < 4 && state.gold >= upgCost) {
-            state.gold -= upgCost; existingTw.level++;
-            SFX.play('build'); triggerHaptic(14);
-            addFloatText(existingTw.x, existingTw.y - 40, `⬆️ Cấp ${existingTw.level}!`, '#fde047');
-            updateHUD(); openTowerPanel(pad.id); return;
+          if (existingTw.tier < 2) {
+            upgradeTower(existingTw);
+            triggerHaptic(14);
+            return;
+          } else if (existingTw.spec && !existingTw.tier4) {
+            upgradeTower(existingTw, null, true, false);
+            triggerHaptic(14);
+            return;
           }
         }
         window._lastPadTap = { id: pad.id, ts: nowTs };
@@ -11537,16 +11661,34 @@
     panel.style.left = `${clamp(sp.x - pw / 2, 10, window.innerWidth - pw - 10)}px`;
     panel.style.top = `${sp.y > window.innerHeight * 0.55 ? Math.max(64, sp.y - 195) : Math.min(window.innerHeight - 210, sp.y + 30)}px`;
     const existing = state.towers.find(t => t.padId === padId), titleEl = document.getElementById('tp-title'), descEl = document.getElementById('tp-desc'), opts = document.getElementById('tp-options');
-    if (!existing) {
+    const obs = state.obstacles && state.obstacles[padId];
+    if (!existing && obs && !obs.cleared) {
+      titleEl.textContent = obs.type === 'rock' ? '🪨 Đá Tảng Chắn Ô' : '🌿 Bụi Rậm Hoang Dại';
+      descEl.textContent = 'Dọn sạch vật cản để mở khóa ô xây tháp (+5💎 thưởng)!';
+      opts.className = 'grid grid-cols-1 gap-2';
+      opts.innerHTML = `<button id="tp-clear-obs" class="btn-gold p-2.5 rounded-xl text-xs font-bold">⛏️ Dọn Sạch (${obs.cost}🪙) • +5💎</button>`;
+      document.getElementById('tp-clear-obs')?.addEventListener('click', () => {
+        if (state.gold < obs.cost) { showToast(`Cần ${obs.cost} Vàng để dọn vật cản!`); return; }
+        state.gold -= obs.cost; obs.cleared = true; saveData.gems += 5; persistSave();
+        SFX.play('build'); spawnParticles(pad.x, pad.y, '#fbbf24', 18, 95);
+        addFloatText(pad.x, pad.y - 25, '+5💎 Mở Ô Trụ!', '#fde047');
+        updateHUD(); openTowerPanel(padId);
+      });
+    } else if (!existing) {
       titleEl.textContent = 'Xây Tháp Quanh Ô'; descEl.textContent = 'Chọn 1 trong 6 tháp phòng thủ:'; opts.className = 'grid grid-cols-3 gap-1.5';
       opts.innerHTML = Object.values(GAME_DATA.TOWERS).map(t => `<button data-build="${t.id}" class="p-1.5 rounded-xl bg-stone-900 hover:bg-amber-950/60 border border-amber-500/40 text-left"><div class="flex justify-between text-xs font-bold text-amber-200"><span>${t.icon}</span><span>${t.tiers[0].cost}🪙</span></div><div class="text-[10px] font-semibold text-stone-200 truncate">${t.name}</div></button>`).join('');
       opts.querySelectorAll('[data-build]').forEach(b => b.addEventListener('click', () => buildTower(padId, b.dataset.build)));
     } else {
       const def = GAME_DATA.TOWERS[existing.type], st = getTowerStats(existing), modes = { first: 'Gần Thành', strong: 'Máu Nhiều', fast: 'Chạy Nhanh' };
-      titleEl.textContent = `${def.icon} ${st.name}`; descEl.textContent = `ST: ${st.dmg || '-'} • Tầm: ${st.range}`; opts.className = 'grid grid-cols-2 gap-1.5';
+      titleEl.textContent = `${def.icon} ${st.name}${existing.tier4 ? ' 👑' : ''}`; descEl.textContent = `ST: ${st.dmg || '-'} • Tầm: ${st.range}`; opts.className = 'grid grid-cols-2 gap-1.5';
       let html = '';
       if (existing.tier < 2) html += `<button id="tp-upg" class="btn-gold p-2 rounded-xl text-xs">⬆️ Nâng Cấp (${def.tiers[existing.tier + 1].cost}🪙)</button>`;
       else if (!existing.spec) html += def.specs.map(spItem => `<button data-spec="${spItem.key}" class="btn-gold p-1.5 rounded-xl text-[10px] text-left">✦ ${spItem.name} (210🪙)<div class="font-normal text-[9px] text-stone-900">${spItem.desc}</div></button>`).join('');
+      else {
+        const otherSpec = def.specs.find(s => s.key !== existing.spec);
+        if (!existing.tier4) html += `<button id="tp-tier4" class="btn-gold p-2 rounded-xl text-xs">👑 Cấp 4 (280🪙)</button>`;
+        if (otherSpec) html += `<button data-switch-spec="${otherSpec.key}" class="p-2 rounded-xl bg-sky-950/80 border border-sky-400/50 text-sky-200 text-[11px] font-bold">🔄 Đổi ${otherSpec.name} (60🪙)</button>`;
+      }
       html += `<button id="tp-mode" class="p-2 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-bold">🎯 ${modes[existing.targetMode]}</button>`;
       if (existing.type === 'shield') html += `<button id="tp-rally" class="p-2 rounded-xl bg-emerald-900/70 border border-emerald-400/50 text-xs font-bold">🚩 Điểm Tập Kết</button>`;
       html += `<button id="tp-move" class="p-2 rounded-xl bg-stone-800 border border-amber-500/40 text-xs font-bold">🚚 Di Dời (25🪙)</button>`;
@@ -11554,12 +11696,18 @@
       opts.innerHTML = html;
       document.getElementById('tp-upg')?.addEventListener('click', () => upgradeTower(existing));
       opts.querySelectorAll('[data-spec]').forEach(b => b.addEventListener('click', () => upgradeTower(existing, b.dataset.spec)));
+      document.getElementById('tp-tier4')?.addEventListener('click', () => upgradeTower(existing, null, true, false));
+      opts.querySelectorAll('[data-switch-spec]').forEach(b => b.addEventListener('click', () => upgradeTower(existing, b.dataset.switchSpec, false, true)));
       document.getElementById('tp-mode')?.addEventListener('click', () => { const o = ['first', 'strong', 'fast']; existing.targetMode = o[(o.indexOf(existing.targetMode) + 1) % o.length]; openTowerPanel(padId); });
       document.getElementById('tp-rally')?.addEventListener('click', () => { state.rallyTowerId = existing.id; closeTowerPanel(); showToast('Chạm mặt đất trong tầm tháp!'); });
       document.getElementById('tp-move')?.addEventListener('click', () => { state.moveTowerId = existing.id; closeTowerPanel(); showToast('Chạm vào ô (+) trống để dời tháp!'); });
       document.getElementById('tp-sell').addEventListener('click', () => sellTower(existing));
     }
     panel.classList.remove('hidden');
+    const ph = panel.offsetHeight || 220;
+    const maxTop = Math.max(64, window.innerHeight - ph - 76);
+    const curTop = parseFloat(panel.style.top) || 64;
+    panel.style.top = `${clamp(curTop, 64, maxTop)}px`;
   }
   function upgradeCitadel() {
     if (state.citadel.level >= CITADEL_TIERS.length) return;
@@ -11706,7 +11854,17 @@
           </div>
         </div>`;
     }).join('');
-    openModal(`${HEROES_LIST.length} Danh Tướng & Thần Tướng (${unlockedCount}/${HEROES_LIST.length} Mở • 💎 ${saveData.gems})`, `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div>`);
+    const slot3Open = !!(saveData.heroSlot3Unlocked || (saveData.unlockedStage || 1) >= 15);
+    const slotBanner = `<div class="p-2.5 mb-2 rounded-xl bg-amber-950/50 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <span>⚔️ Đội hình hiện tại: <strong class="text-amber-200">${saveData.activeHeroes.length}/${slot3Open ? 3 : 2} Tướng</strong></span>
+      ${slot3Open ? '<span class="text-emerald-300 font-bold">✅ Đã mở Ô Tướng Thứ 3</span>' : `<button id="btn-unlock-slot3" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] font-bold" ${saveData.gems < 300 ? 'disabled' : ''}>🔓 Mở Ô Tướng 3 (300💎 hoặc qua Ải 15)</button>`}
+    </div>`;
+    openModal(`${HEROES_LIST.length} Danh Tướng & Thần Tướng (${unlockedCount}/${HEROES_LIST.length} Mở • 💎 ${saveData.gems})`, `${slotBanner}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div>`);
+    document.getElementById('btn-unlock-slot3')?.addEventListener('click', () => {
+      if (saveData.gems < 300) return;
+      saveData.gems -= 300; saveData.heroSlot3Unlocked = true; persistSave(); updateHUD();
+      showToast('🎉 Đã mở khóa Ô Tướng Thứ 3!'); showHeroesModal();
+    });
     document.querySelectorAll('[data-unlock-hero]').forEach(btn => btn.addEventListener('click', () => {
       const id = btn.dataset.unlockHero, cost = Number(btn.dataset.cost || 150);
       if (saveData.gems < cost) return;
@@ -11733,8 +11891,18 @@
       persistSave(); initHeroesOnField(); showHeroesModal();
     }));
     document.querySelectorAll('[data-pick-hero]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.pickHero; if (saveData.activeHeroes.includes(id)) return;
-      saveData.activeHeroes = [saveData.activeHeroes[1], id]; persistSave(); initHeroesOnField(); renderHeroHUD(); renderIntroMapsAndHeroes(); showHeroesModal();
+      const id = btn.dataset.pickHero;
+      const maxSlots = (saveData.heroSlot3Unlocked || (saveData.unlockedStage || 1) >= 15) ? 3 : 2;
+      if (saveData.activeHeroes.includes(id)) {
+        if (saveData.activeHeroes.length > 1) {
+          saveData.activeHeroes = saveData.activeHeroes.filter(x => x !== id);
+        }
+      } else if (saveData.activeHeroes.length < maxSlots) {
+        saveData.activeHeroes = [...saveData.activeHeroes, id];
+      } else {
+        saveData.activeHeroes = [...saveData.activeHeroes.slice(1), id];
+      }
+      persistSave(); initHeroesOnField(); renderHeroHUD(); renderIntroMapsAndHeroes(); showHeroesModal();
     }));
   }
 
@@ -11759,11 +11927,41 @@
       { t: 'Bách Chiến Bách Thắng', d: 'Thắng 15 trận chiến dịch', ok: saveData.victories >= 15 }
     ];
     const today = new Date().toISOString().slice(0, 10);
-    const claimedToday = !!saveData.dailyClaims[today];
-    openModal('Thành Tích & Nhiệm Vụ Ngày', `
-      <div class="p-3 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs flex items-center justify-between gap-2">
-        <div><strong class="text-amber-300">Nhiệm Vụ Ngày & Chuỗi Thắng (${saveData.winStreak || 0}🔥):</strong> Hoàn thành trận để nhận thưởng.</div>
-        <button id="btn-claim-daily" class="btn-gold px-3 py-1.5 rounded-lg text-xs shrink-0" ${claimedToday ? 'disabled' : ''}>${claimedToday ? '✅ Đã Nhận' : '🎁 Nhận +60💎'}</button>
+    if (saveData.dailyQuestDate !== today) {
+      saveData.dailyQuestDate = today;
+      saveData.dailyQuestProgress = { kills: 0, wins: 0, builds: 0 };
+      saveData.dailyQuestClaimed = {};
+    }
+    const dq = saveData.dailyQuestProgress || { kills: 0, wins: 0, builds: 0 };
+    const dqc = saveData.dailyQuestClaimed || {};
+    const streakRewards = [40, 55, 70, 90, 110, 140, 200];
+    const sDay = saveData.streakDay || 0;
+    const canClaimStreak = saveData.lastStreakDate !== today;
+    const nextStreakIdx = canClaimStreak ? (sDay % 7) : Math.max(0, (sDay - 1) % 7);
+    const dailyQuestsList = [
+      { key: 'kills', title: 'Diệt 200 Quân Xâm Lược', goal: 200, reward: 45 },
+      { key: 'wins', title: 'Thắng 2 Trận Chiến Dịch', goal: 2, reward: 60 },
+      { key: 'builds', title: 'Xây/Nâng 10 Trụ Phòng Thủ', goal: 10, reward: 40 }
+    ];
+    openModal('Thành Tích, Điểm Danh 7 Ngày & Nhiệm Vụ', `
+      <div class="p-2.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div><strong class="text-amber-300">📅 Chuỗi Điểm Danh 7 Ngày (${sDay} ngày):</strong></div>
+          <button id="btn-claim-daily" class="btn-gold px-3 py-1.5 rounded-lg text-xs shrink-0" ${!canClaimStreak ? 'disabled' : ''}>${!canClaimStreak ? '✅ Đã Điểm Danh' : `🎁 Ngày ${nextStreakIdx + 1} (+${streakRewards[nextStreakIdx]}💎)`}</button>
+        </div>
+        <div class="grid grid-cols-7 gap-1 text-center text-[10px]">
+          ${streakRewards.map((rw, idx) => `<div class="p-1 rounded border ${idx < (sDay % 7 || (sDay > 0 && !canClaimStreak ? 7 : 0)) ? 'border-emerald-400 bg-emerald-950/50 text-emerald-200' : 'border-stone-700 bg-stone-900/70 text-stone-300'}"><div class="font-bold">N${idx+1}</div><div>+${rw}💎</div></div>`).join('')}
+        </div>
+      </div>
+      <div class="p-2.5 rounded-xl bg-stone-900/80 border border-sky-500/30 text-xs space-y-1.5">
+        <div class="font-bold text-sky-300">📋 3 Nhiệm Vụ Hôm Nay</div>
+        ${dailyQuestsList.map(q => {
+          const cur = Math.min(q.goal, dq[q.key] || 0), done = cur >= q.goal, cl = !!dqc[q.key];
+          return `<div class="flex items-center justify-between gap-2 p-1.5 rounded-lg bg-stone-950/70 border border-stone-800">
+            <div><div class="font-semibold text-stone-200">${q.title}</div><div class="text-[10px] text-stone-400">Tiến độ: ${cur}/${q.goal}</div></div>
+            <button data-claim-dq="${q.key}" data-reward="${q.reward}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${cl ? 'bg-stone-800 text-stone-400' : (done ? 'btn-gold' : 'bg-stone-800 text-stone-500')}" ${(!done || cl) ? 'disabled' : ''}>${cl ? '✅ Đã Nhận' : `🎁 +${q.reward}💎`}</button>
+          </div>`;
+        }).join('')}
       </div>
       <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 text-xs"><strong class="text-amber-300">Nhiệm vụ màn (${currentMap().name}):</strong> ${currentMap().mission}</div>
       <div class="p-2.5 rounded-xl bg-stone-900/80 border border-amber-500/30 text-xs">
@@ -11781,8 +11979,19 @@
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${list.map(a => `<div class="p-2.5 rounded-xl border ${a.ok ? 'border-emerald-400 bg-emerald-950/40' : 'border-stone-700 bg-stone-900/70'} text-xs"><div class="font-bold text-amber-200">${a.ok ? '✅' : '⬜'} ${a.t}</div><div class="text-stone-400">${a.d}</div></div>`).join('')}</div>`);
     document.getElementById('btn-claim-daily')?.addEventListener('click', () => {
       const td = new Date().toISOString().slice(0, 10);
-      if (!saveData.dailyClaims[td]) { saveData.dailyClaims[td] = true; saveData.gems += 60; persistSave(); updateHUD(); showAchieveModal(); }
+      if (saveData.lastStreakDate !== td) {
+        const idx = (saveData.streakDay || 0) % 7;
+        const rw = [40, 55, 70, 90, 110, 140, 200][idx];
+        saveData.lastStreakDate = td; saveData.streakDay = (saveData.streakDay || 0) + 1;
+        saveData.gems += rw; persistSave(); updateHUD(); showToast(`🎁 Điểm danh Ngày ${idx + 1}: +${rw}💎!`); showAchieveModal();
+      }
     });
+    document.querySelectorAll('[data-claim-dq]').forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.claimDq, rw = Number(b.dataset.reward || 40);
+      if (!saveData.dailyQuestClaimed) saveData.dailyQuestClaimed = {};
+      if (saveData.dailyQuestClaimed[k]) return;
+      saveData.dailyQuestClaimed[k] = true; saveData.gems += rw; persistSave(); updateHUD(); showToast(`🎉 Hoàn thành nhiệm vụ: +${rw}💎!`); showAchieveModal();
+    }));
   }
   function showArmyModal() {
     const icons = { spearman: '🔱', swordsman: '⚔️', shield: '🛡️', archer: '🏹', crossbow: '🎯', cavalry: '🐎', medic: '🩺', elephant: '🐘', pyro: '🔥', scout: '🗡️' };
@@ -11931,7 +12140,14 @@
       try {
         const rows = await CloudSync.fetchLeaderboard();
         const listHtml = rows.length
-          ? `<div class="space-y-1.5 text-xs">${rows.map((r, i) => `<div class="flex items-center justify-between p-2 rounded-lg bg-stone-900/80 border border-stone-700"><span><strong>#${i+1}</strong> ${String(r.player_name||'Đại Tướng').replace(/</g,'&lt;')}</span><span class="text-amber-300 font-bold">⭐ ${r.total_stars||0} • 🌊 Đợt ${r.best_wave||0}</span></div>`).join('')}</div>`
+          ? `<div class="space-y-1.5 text-xs">${rows.map((r, i) => {
+              const sd = r.save_data || {};
+              const teamNames = Array.isArray(sd.activeHeroes) ? sd.activeHeroes.map(hid => (HEROES_LIST.find(x => x.id === hid)?.name || hid)).join(', ') : '';
+              return `<div class="flex items-center justify-between gap-2 p-2 rounded-lg bg-stone-900/80 border border-stone-700">
+                <div class="min-w-0"><div><strong>#${i+1}</strong> ${String(r.player_name||'Đại Tướng').replace(/</g,'&lt;')} <span class="text-[10px] text-emerald-300">${getMilitaryRank(r.total_stars||0)}</span></div>${teamNames ? `<div class="text-[10px] text-stone-400 truncate">⚔️ ${teamNames}</div>` : ''}</div>
+                <span class="text-amber-300 font-bold shrink-0">⭐ ${r.total_stars||0} • 🌊 ${r.best_wave||0}</span>
+              </div>`;
+            }).join('')}</div>`
           : `<div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2 text-xs">
               <p class="text-stone-300">Bảng xếp hạng đã kết nối thành công nhưng chưa có ai ghi danh.</p>
               <button id="btn-lb-push-now" class="btn-gold px-3 py-1.5 rounded-lg text-xs font-bold">☁️ Ghi Danh Lên Bảng Xếp Hạng Ngay</button>
@@ -11989,7 +12205,7 @@ NOTIFY pgrst, 'reload schema';`;
   function triggerVictory() {
     state.victory = true; state.paused = true;
     const stars = state.hp >= Math.round(state.maxHp * 0.85) ? 3 : (state.hp >= Math.round(state.maxHp * 0.5) ? 2 : 1);
-    saveData.victories++; saveData.winStreak = (saveData.winStreak || 0) + 1; const perfectBonus = (state.hp >= state.maxHp) ? 30 : 0;
+    saveData.victories++; trackDailyQuest('wins', 1); saveData.winStreak = (saveData.winStreak || 0) + 1; const perfectBonus = (state.hp >= state.maxHp) ? 30 : 0;
     saveData.gems += (state.mode === 'hardcore' ? 210 : 120) + perfectBonus;
     const m = currentMap();
     saveData.mapStars[m.id] = Math.max(saveData.mapStars[m.id] || 0, stars);
@@ -12009,7 +12225,7 @@ NOTIFY pgrst, 'reload schema';`;
     }
     const nextDoc = nextStage ? getStageDoctrine(nextStage.num) : null;
     const nextCounters = nextStage ? HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === nextStage.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ') : '';
-    persistSave(); try { if (CloudSync.isConfigured()) CloudSync.push?.(); } catch (e) {} SFX.play('victory'); triggerHaptic([40, 30, 75]);
+    persistSave(); try { if (CloudSync.isConfigured()) CloudSync.pushSave(true); } catch (e) {} SFX.play('victory'); triggerHaptic([40, 30, 75]);
     openModal('🏆 ĐẠI THẮNG NON SÔNG!', `
       <div class="text-center space-y-2.5">
         <div class="text-3xl">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
