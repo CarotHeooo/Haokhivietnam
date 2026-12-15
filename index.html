@@ -123,6 +123,11 @@
     #hero-hud img { width: 2.25rem; height: 2.25rem; object-fit: cover; border-radius: 0.5rem; flex-shrink: 0; }
     #troop-bar { display: flex; align-items: center; gap: 0.25rem; flex-shrink: 0; }
     #gameCanvas { display: block; width: 100%; height: 100%; }
+    #hero-hud > div { min-width: 148px; flex-shrink: 0; }
+    @media (min-width: 640px) {
+      #hud-hero-wrap { max-width: 55% !important; }
+      #hud-troop-wrap { max-width: 43% !important; }
+    }
   </style>
 </head>
 <body class="relative w-full h-full overflow-hidden text-stone-100">
@@ -248,14 +253,14 @@
 
   <!-- Bottom HUD -->
   <footer id="hud-footer" class="hud-stop safe-bottom absolute bottom-0 left-0 right-0 z-20 pointer-events-none flex flex-col sm:flex-row items-stretch sm:items-end justify-between gap-1.5 transition-opacity duration-200">
-    <div class="hud-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto w-full sm:w-auto sm:max-w-[49%]">
+    <div id="hud-hero-wrap" class="hud-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto overflow-x-auto scroll-thin w-full sm:w-auto sm:max-w-[55%]">
       <div class="flex flex-col gap-0.5 shrink-0">
         <button id="btn-auto-hero" class="w-6 h-5 rounded-md bg-amber-800 border border-amber-400/70 text-[10px] flex items-center justify-center" title="Tướng tự động đánh & tung chiêu">🤖</button>
         <button id="btn-hero-combo" class="w-6 h-5 rounded-md bg-red-900/80 border border-amber-400/70 text-[10px] flex items-center justify-center" title="Hợp Kích 2 Tướng">🔥</button>
       </div>
       <div id="hero-hud" class="flex items-center gap-1.5 flex-1 min-w-0"></div>
     </div>
-    <div class="hud-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto overflow-x-auto scroll-thin w-full sm:w-auto sm:max-w-[49%]">
+    <div id="hud-troop-wrap" class="hud-card rounded-2xl p-1 flex items-center gap-1 pointer-events-auto overflow-x-auto scroll-thin w-full sm:w-auto sm:max-w-[43%]">
       <button id="btn-place-stakes" class="px-2 py-1 rounded-xl whitespace-nowrap bg-amber-950/90 hover:bg-amber-900 border border-amber-500/50 text-amber-200 text-[10px] font-bold shrink-0 min-h-[42px]" title="Đặt Cọc Gỗ / Hào Chông (45🪙)">🪵45</button>
       <div id="troop-bar" class="flex items-center gap-1"></div>
     </div>
@@ -11847,7 +11852,7 @@
       const sel = state.selectedHeroId === h.id;
       const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
       return `
-      <div class="flex items-center gap-1 px-1.5 py-1 rounded-xl border ${sel ? 'border-amber-400 bg-amber-950/60' : 'border-stone-700 bg-stone-900/80'} flex-1 min-w-0">
+      <div class="flex items-center gap-1 px-1.5 py-1 rounded-xl border ${sel ? 'border-amber-400 bg-amber-950/60' : 'border-stone-700 bg-stone-900/80'} flex-1 min-w-[144px] sm:min-w-[152px] shrink-0">
         <button data-select-hero="${h.id}" class="flex items-center gap-1.5 text-left min-w-0 flex-1">
           <img src="${pSrc}" alt="${h.name}" class="w-7 h-8 sm:w-8 sm:h-9 rounded-lg object-cover shrink-0 border ${sel ? 'border-amber-300' : 'border-amber-600/60'}" />
           <div class="min-w-0 flex-1">
@@ -11857,8 +11862,8 @@
             <div id="hstatus-${h.id}" class="text-[9px] text-amber-200/80 leading-none">${h.deadTimer > 0 ? `Hồi: ${Math.ceil(h.deadTimer)}s` : `Cấp ${h.battleLevel}`}</div>
           </div>
         </button>
-        <button data-skill1="${h.id}" class="relative w-7 h-7 rounded-full bg-sky-950 hover:bg-sky-900 border border-sky-400/70 flex items-center justify-center shrink-0 overflow-hidden" title="${h.skill1.name}"><img src="${ART_DATA.icons.s_binh_phap}" class="w-6 h-6 object-contain" /><span id="cd1-${h.id}" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white text-outline"></span></button>
-        <button data-ult="${h.id}" class="relative w-7 h-7 rounded-full bg-amber-950 hover:bg-amber-900 border border-amber-300/80 flex items-center justify-center shrink-0 overflow-hidden" title="${h.ultimate.name}"><img src="${ART_DATA.icons.s_hoa_cong}" class="w-6 h-6 object-contain" /><span id="cdu-${h.id}" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white text-outline"></span></button>
+        <button data-skill1="${h.id}" class="p-0 relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-sky-950 hover:bg-sky-900 border border-sky-400/70 flex items-center justify-center shrink-0 overflow-hidden" title="${h.skill1.name}"><img src="${ART_DATA.icons.s_binh_phap}" class="w-full h-full object-cover object-center block pointer-events-none" /><span id="cd1-${h.id}" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white text-outline"></span></button>
+        <button data-ult="${h.id}" class="p-0 relative w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-amber-950 hover:bg-amber-900 border border-amber-300/80 flex items-center justify-center shrink-0 overflow-hidden" title="${h.ultimate.name}"><img src="${ART_DATA.icons.s_hoa_cong}" class="w-full h-full object-cover object-center block pointer-events-none" /><span id="cdu-${h.id}" class="absolute inset-0 flex items-center justify-center text-[10px] font-black text-white text-outline"></span></button>
       </div>`;
     }).join('');
     container.querySelectorAll('[data-select-hero]').forEach(b => b.addEventListener('click', () => { state.selectedHeroId = b.dataset.selectHero; renderHeroHUD(); }));
