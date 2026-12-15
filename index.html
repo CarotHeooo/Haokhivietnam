@@ -9881,9 +9881,9 @@
     [2, 7, 12].forEach((pi, idx) => {
       if (curPads[pi]) state.obstacles[curPads[pi].id] = { type: idx % 2 === 0 ? 'rock' : 'bush', cost: idx % 2 === 0 ? 55 : 40, cleared: false };
     });
-    const wObj = getStageWeather(currentMap());
+    const cm = currentMap(), wObj = getStageWeather(cm), ng = isNightStage(cm);
     const hwEl = document.getElementById('hud-weather');
-    if (hwEl) { hwEl.textContent = wObj.label; hwEl.title = wObj.desc; }
+    if (hwEl) { hwEl.textContent = `${ng ? '🌙 Đêm • ' : ''}${wObj.label}`; hwEl.title = (ng ? 'Chiến trường ban đêm: Ánh đuốc bập bùng & đạn phát sáng • ' : '') + wObj.desc; }
     state.dps = { towers: 0, heroes: 0, troops: 0, citadel: 0 };
     const midRoad = currentMap().paths[0][Math.min(2, currentMap().paths[0].length - 1)];
     state.traps = [{ id: 'trap1', x: midRoad.x - 45, y: midRoad.y - 36, usedWave: 0 }];
@@ -10510,6 +10510,9 @@
 
     state.heroes.forEach(h => {
       h.animTime += dt; if (h.hitFlash > 0) h.hitFlash = Math.max(0, h.hitFlash - dt);
+      if (h.deadTimer <= 0 && h.animState === 'walk' && state.particles.length < 180 && Math.random() < dt * (h.mount === 'horse' || h.mount === 'elephant' ? 10 : 5)) {
+        state.particles.push({ x: h.x + (Math.random() - 0.5) * 14, y: h.y + 4, vx: -h.facing * (12 + Math.random() * 14), vy: -6 - Math.random() * 10, r: 2.2 + Math.random() * 2, color: 'rgba(214, 199, 169, 0.7)', life: 0.34 });
+      }
       if (h.deadTimer > 0) {
         h.deadTimer -= dt;
         if (h.deadTimer <= 0) { h.hp = h.maxHp; h.energy = h.maxEnergy * 0.6; addFloatText(h.x, h.y - 30, 'Hồi Sinh!', '#4ade80'); }
@@ -11167,11 +11170,61 @@
     ctx.restore();
   }
 
+  function isNightStage(map) {
+    if (!map) return false;
+    if (map.num % 4 === 0) return true;
+    const nm = (map.name || '').toLowerCase();
+    return /ngọc hồi|đống đa|hà hồi|tốt động|vân đồn|tây kết|chi lăng|đêm|phục kích/.test(nm);
+  }
   function drawWeatherAndDayNight(map) {
-    if (map.weather === 'drizzle') {
+    const night = isNightStage(map);
+    if (night) {
       ctx.save();
-      ctx.strokeStyle = 'rgba(186, 230, 253, 0.22)'; ctx.lineWidth = 1.2;
-      for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = 'rgba(7, 13, 36, 0.44)';
+      ctx.fillRect(0, 0, WORLD_W, WORLD_H);
+
+      const t = performance.now() * 0.006;
+      const drawTorchGlow = (gx, gy, rad, intensity = 1) => {
+        const flick = 0.92 + Math.sin(t * 2.7 + gx * 0.05) * 0.08;
+        const r = rad * flick;
+        const g = ctx.createRadialGradient(gx, gy, 4, gx, gy, r);
+        g.addColorStop(0, `rgba(253, 224, 71, ${0.34 * intensity})`);
+        g.addColorStop(0.42, `rgba(249, 115, 22, ${0.20 * intensity})`);
+        g.addColorStop(1, 'rgba(249, 115, 22, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath(); ctx.arc(gx, gy, r, 0, Math.PI * 2); ctx.fill();
+      };
+
+      const drawTorchPost = (tx, ty) => {
+        ctx.fillStyle = '#451a03'; ctx.fillRect(tx - 2, ty - 20, 4, 20);
+        const fl = 5 + Math.sin(t * 3.1 + tx) * 2;
+        ctx.fillStyle = '#f97316';
+        ctx.beginPath(); ctx.arc(tx, ty - 22, fl * 0.9, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a';
+        ctx.beginPath(); ctx.arc(tx, ty - 23, fl * 0.45, 0, Math.PI * 2); ctx.fill();
+      };
+
+      ctx.globalCompositeOperation = 'screen';
+      const endPt = map.paths[0][map.paths[0].length - 1];
+      drawTorchGlow(endPt.x + 15, endPt.y - 24, 155, 1.25);
+      drawTorchGlow(endPt.x - 24, endPt.y + 12, 95, 1.0);
+      if (map.paths[0][0]) drawTorchGlow(map.paths[0][0].x, map.paths[0][0].y - 10, 110, 0.9);
+      state.towers.forEach(tw => {
+        drawTorchGlow(tw.x, tw.y - 22, tw.type === 'fire' ? 125 : (tw.tier4 ? 115 : 88), tw.type === 'fire' ? 1.15 : 0.85);
+      });
+      state.heroes.forEach(h => {
+        if (h.deadTimer <= 0) drawTorchGlow(h.x, h.y - 16, 75, 0.75);
+      });
+      ctx.globalCompositeOperation = 'source-over';
+      drawTorchPost(endPt.x - 28, endPt.y + 18);
+      drawTorchPost(endPt.x + 48, endPt.y + 18);
+      if (map.paths[0][0]) drawTorchPost(map.paths[0][0].x + 22, map.paths[0][0].y + 12);
+      ctx.restore();
+    }
+    if (map.weather === 'drizzle' || getStageWeather(map).id === 'rain') {
+      ctx.save();
+      ctx.strokeStyle = night ? 'rgba(147, 197, 253, 0.28)' : 'rgba(186, 230, 253, 0.22)'; ctx.lineWidth = 1.2;
+      for (let i = 0; i < 42; i++) {
         const rx = ((i * 97 + state.time * 240) % WORLD_W), ry = ((i * 61 + state.time * 480) % WORLD_H);
         ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 6, ry + 14); ctx.stroke();
       }
@@ -11425,9 +11478,23 @@
       const sz = isElephant ? 88 : (isMounted ? 74 : 62);
       ctx.save();
       ctx.scale(f, 1);
+      if (h.animState === 'attack') {
+        const sw = Math.sin(h.animTime * 18);
+        ctx.rotate(sw * 0.08);
+      }
       if (h.hitFlash > 0) ctx.filter = 'brightness(1.85)';
       ctx.drawImage(spr, -sz / 2 + lunge, -sz + 10 - breath, sz, sz);
       ctx.filter = 'none';
+      if (h.animState === 'attack') {
+        const p = (h.animTime * 5) % 1;
+        if (h.weapon === 'bow') {
+          ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.arc(18, -sz * 0.55, 11, -0.9, 0.9); ctx.stroke();
+        } else {
+          ctx.strokeStyle = `rgba(254, 240, 138, ${0.88 - p * 0.6})`; ctx.lineWidth = 3.2;
+          ctx.beginPath(); ctx.arc(10, -sz * 0.45, sz * 0.44, -1.0 + p * 0.8, 0.5 + p * 0.8); ctx.stroke();
+        }
+      }
       ctx.restore();
     }
 
@@ -11490,6 +11557,14 @@
       const sw = u.swingTimer > 0 ? Math.sin((u.swingTimer / 0.22) * Math.PI) : 0;
       if (sw > 0) { ctx.translate(sw * 7, -sw * 2); ctx.rotate(sw * 0.16); }
       ctx.drawImage(spr, -drawSz / 2 + lunge, -drawSz + 8 - bob, drawSz, drawSz);
+      if (sw > 0.15) {
+        ctx.strokeStyle = isAlly ? 'rgba(254, 240, 138, 0.82)' : 'rgba(248, 113, 113, 0.82)';
+        ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.arc(8, -drawSz * 0.46, drawSz * 0.36, -0.9, 0.85); ctx.stroke();
+      } else if (u.animState === 'attack' && (kind === 'archer' || kind === 'crossbow')) {
+        ctx.strokeStyle = 'rgba(45, 212, 191, 0.78)'; ctx.lineWidth = 1.8;
+        ctx.beginPath(); ctx.arc(12, -drawSz * 0.5, 9, -0.8, 0.8); ctx.stroke();
+      }
       if (u.hitFlash > 0) {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.35)';
         ctx.beginPath(); ctx.arc(0, -drawSz * 0.45, drawSz * 0.34, 0, Math.PI * 2); ctx.fill();
@@ -11532,18 +11607,38 @@
   }
 
   function drawProjectiles() {
+    const night = isNightStage(currentMap());
     state.projectiles.forEach(p => {
       ctx.save();
       if (p.type === 'fire') {
-        ctx.fillStyle = 'rgba(249, 115, 22, 0.35)'; ctx.beginPath(); ctx.arc(p.prevX, p.prevY, 5, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(p.x, p.y, 7, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2); ctx.fill();
+        if (night) {
+          const g = ctx.createRadialGradient(p.x, p.y, 2, p.x, p.y, 28);
+          g.addColorStop(0, 'rgba(253, 224, 71, 0.55)'); g.addColorStop(1, 'rgba(249, 115, 22, 0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 28, 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.fillStyle = 'rgba(249, 115, 22, 0.42)'; ctx.beginPath(); ctx.arc(p.prevX, p.prevY, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#f97316'; ctx.beginPath(); ctx.arc(p.x, p.y, 7.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(p.x, p.y, 3.8, 0, Math.PI * 2); ctx.fill();
       } else if (p.type === 'slow') {
         ctx.fillStyle = '#84cc16'; ctx.beginPath(); ctx.arc(p.x, p.y, 6, 0, Math.PI * 2); ctx.fill();
       } else {
-        ctx.strokeStyle = p.type === 'sword' ? '#38bdf8' : (p.type === 'crossbow' ? '#2dd4bf' : '#fef08a'); ctx.lineWidth = 3;
+        const col = p.type === 'sword' ? '#38bdf8' : (p.type === 'crossbow' ? '#2dd4bf' : '#fef08a');
+        if (night) {
+          const g = ctx.createRadialGradient(p.x, p.y, 1, p.x, p.y, 18);
+          g.addColorStop(0, p.type === 'sword' ? 'rgba(56, 189, 248, 0.5)' : 'rgba(254, 240, 138, 0.5)');
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, 18, 0, Math.PI * 2); ctx.fill();
+        }
         const ang = Math.atan2(p.ty - p.y, p.tx - p.x);
-        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - Math.cos(ang) * 16, p.y - Math.sin(ang) * 16); ctx.stroke();
+        if (p.type === 'sword') {
+          ctx.translate(p.x, p.y); ctx.rotate(ang);
+          ctx.strokeStyle = '#7dd3fc'; ctx.lineWidth = 3.5;
+          ctx.beginPath(); ctx.arc(0, 0, 10, -1.1, 1.1); ctx.stroke();
+        } else {
+          ctx.strokeStyle = col; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - Math.cos(ang) * 18, p.y - Math.sin(ang) * 18); ctx.stroke();
+          ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.arc(p.x, p.y, 2, 0, Math.PI * 2); ctx.fill();
+        }
       }
       ctx.restore();
     });
@@ -11926,6 +12021,14 @@
   function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
 
   let activeEraFilter = 0; // 0 = All, 1..8 = Era Group
+  let introMapView = 'scroll'; // 'scroll' (Sử Đồ Đại Việt) | 'grid' (Lưới Ải)
+  function getScrollMapCoord(num, total) {
+    // S-curve along Vietnam geography from North (x: 10%..92% horizontal scroll)
+    const t = total <= 1 ? 0.5 : (num - 1) / (total - 1);
+    const xPct = 6 + t * 88;
+    const yPct = 50 + Math.sin(t * Math.PI * 3.2) * 26 + (num % 2 === 0 ? -7 : 7);
+    return { xPct: +xPct.toFixed(2), yPct: +Math.max(16, Math.min(84, yPct)).toFixed(2) };
+  }
   function renderIntroMapsAndHeroes() {
     const eraTabsEl = document.getElementById('intro-era-tabs');
     if (eraTabsEl) {
@@ -11935,25 +12038,56 @@
         const countInEra = t.num === 0 ? STAGES.length : STAGES.filter(s => s.eraGroup === t.num).length;
         const unlockedInEra = (t.num === 0 ? STAGES : STAGES.filter(s => s.eraGroup === t.num)).filter(isStageUnlocked).length;
         return `<button data-era-tab="${t.num}" class="px-2 py-1 rounded-lg border font-semibold transition ${active ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-stone-900/85 border-stone-700 text-stone-300 hover:border-amber-500/50'}">${t.title} <span class="opacity-75">(${unlockedInEra}/${countInEra})</span></button>`;
-      }).join('');
+      }).join('') + `<button id="btn-toggle-map-view" class="px-2 py-1 rounded-lg border font-bold transition bg-amber-950/80 border-amber-400/60 text-amber-200 hover:bg-amber-900">${introMapView === 'scroll' ? '📋 Xem Dạng Lưới' : '🗺️ Xem Sử Đồ'}</button>`;
       eraTabsEl.querySelectorAll('[data-era-tab]').forEach(btn => btn.addEventListener('click', () => {
         activeEraFilter = Number(btn.dataset.eraTab || 0);
         renderIntroMapsAndHeroes();
       }));
+      document.getElementById('btn-toggle-map-view')?.addEventListener('click', () => {
+        introMapView = introMapView === 'scroll' ? 'grid' : 'scroll';
+        renderIntroMapsAndHeroes();
+      });
     }
     const visibleStages = activeEraFilter === 0 ? STAGES : STAGES.filter(s => s.eraGroup === activeEraFilter);
-    document.getElementById('intro-maps').innerHTML = visibleStages.map(m => {
-      const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0;
-      const thumb = ART_DATA.bgs[getStageBgKey(m)];
-      return `
-        <button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} class="relative overflow-hidden rounded-xl border text-left transition min-h-[58px] ${sel ? 'border-amber-400 ring-2 ring-amber-400/50' : (unlocked ? 'border-stone-700 hover:border-amber-500/60' : 'border-stone-800 opacity-50 cursor-not-allowed')}">
-          <img src="${thumb}" class="absolute inset-0 w-full h-full object-cover opacity-45" />
-          <div class="relative z-10 p-2 bg-gradient-to-t from-black/85 via-black/45 to-black/30 h-full flex flex-col justify-between">
-            <div class="flex justify-between items-center text-[11px] font-bold text-amber-200 text-outline"><span>${m.num}. ${m.name}</span><span>${unlocked ? (stars ? '⭐'.repeat(stars) : '') : '🔒'}</span></div>
-            <div class="text-[9px] text-stone-200 truncate text-outline">${m.era}</div>
-          </div>
-        </button>`;
-    }).join('');
+    const mapsEl = document.getElementById('intro-maps');
+    if (introMapView === 'scroll') {
+      mapsEl.className = 'w-full overflow-x-auto overflow-y-hidden scroll-thin rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner';
+      const canvasW = Math.max(760, visibleStages.length * 92);
+      const pts = visibleStages.map((m, i) => ({ m, ...getScrollMapCoord(i + 1, visibleStages.length) }));
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * canvasW).toFixed(1)} ${(p.yPct / 100 * 210).toFixed(1)}`).join(' ');
+      mapsEl.innerHTML = `
+        <div class="relative h-[210px] select-none" style="width:${canvasW}px;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
+          <svg viewBox="0 0 ${canvasW} 210" class="absolute inset-0 w-full h-full pointer-events-none">
+            <defs><pattern id="scrollGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(120,53,15,0.08)" stroke-width="1"/></pattern></defs>
+            <rect width="100%" height="100%" fill="url(#scrollGrid)"/>
+            <path d="M 0 18 Q ${canvasW*0.25} 40 ${canvasW*0.5} 22 T ${canvasW} 35" fill="none" stroke="rgba(14,116,144,0.22)" stroke-width="14"/>
+            <path d="M 0 185 Q ${canvasW*0.35} 165 ${canvasW*0.7} 188 T ${canvasW} 170" fill="none" stroke="rgba(14,116,144,0.2)" stroke-width="18"/>
+            <path d="${pathD}" fill="none" stroke="#991b1b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
+            <text x="16" y="24" fill="#78350f" font-size="11" font-weight="800" font-family="serif">📜 SỬ ĐỒ ĐẠI VIỆT — BẮC VÀO NAM (${visibleStages.length} ẢI)</text>
+          </svg>
+          ${pts.map(({ m, xPct, yPct }) => {
+            const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
+            return `<button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} style="left:${xPct}%;top:${yPct}%;transform:translate(-50%,-50%)" class="absolute z-10 group flex flex-col items-center ${unlocked ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed'}">
+              <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-black shadow-md transition ${sel ? 'bg-amber-400 border-red-800 text-red-950 scale-110 ring-4 ring-amber-400/50' : (unlocked ? 'bg-red-900 border-amber-300 text-amber-100 group-hover:scale-110' : 'bg-stone-700 border-stone-500 text-stone-300')}">${unlocked ? m.num : '🔒'}</div>
+              <div class="mt-0.5 px-1.5 py-0.5 rounded bg-stone-950/85 border border-amber-500/40 text-[9px] font-bold text-amber-100 whitespace-nowrap shadow">${ng ? '🌙' : ''}${m.name}${stars ? ' ' + '⭐'.repeat(stars) : ''}</div>
+            </button>`;
+          }).join('')}
+        </div>`;
+    } else {
+      mapsEl.className = 'grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 text-left overflow-y-auto scroll-thin pr-1 max-h-[42dvh]';
+      mapsEl.innerHTML = visibleStages.map(m => {
+        const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
+        const thumb = ART_DATA.bgs[getStageBgKey(m)];
+        return `
+          <button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} class="relative overflow-hidden rounded-xl border text-left transition min-h-[58px] ${sel ? 'border-amber-400 ring-2 ring-amber-400/50' : (unlocked ? 'border-stone-700 hover:border-amber-500/60' : 'border-stone-800 opacity-50 cursor-not-allowed')}">
+            <img src="${thumb}" class="absolute inset-0 w-full h-full object-cover opacity-45" />
+            <div class="relative z-10 p-2 bg-gradient-to-t from-black/85 via-black/45 to-black/30 h-full flex flex-col justify-between">
+              <div class="flex justify-between items-center text-[11px] font-bold text-amber-200 text-outline"><span>${m.num}. ${ng ? '🌙' : ''}${m.name}</span><span>${unlocked ? (stars ? '⭐'.repeat(stars) : '') : '🔒'}</span></div>
+              <div class="text-[9px] text-stone-200 truncate text-outline">${m.era}</div>
+            </div>
+          </button>`;
+      }).join('');
+    }
     document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
     const m = currentMap();
     const doc = getStageDoctrine(m.num);
