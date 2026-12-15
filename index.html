@@ -112,14 +112,12 @@
     #intro-screen { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 0.5rem; }
     #intro-screen.hidden { display: none !important; }
     #intro-card { max-height: 94dvh; width: 100%; max-width: 56rem; display: flex; flex-direction: column; overflow-y: auto; margin: auto; }
-    #intro-maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.375rem; max-height: 38dvh; overflow-y: auto; }
-    @media (min-width: 640px) { #intro-maps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    @media (min-width: 768px) { #intro-maps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+    #intro-maps { display: block !important; width: 100%; overflow: hidden !important; border-radius: 1rem; border: 1px solid rgba(245, 158, 11, 0.5); background: #e8d2a6; }
     @media (max-height: 480px) {
       #intro-card { padding: 0.55rem 0.85rem !important; gap: 0.3rem !important; }
       #intro-card > * + * { margin-top: 0.3rem !important; }
       #intro-card h1 { font-size: 1.15rem !important; line-height: 1.2 !important; }
-      #intro-maps { max-height: 28dvh !important; min-height: 82px; }
+      #intro-maps { display: block !important; overflow: hidden !important; }
     }
     #rotate-tip-banner { position: fixed; top: 12.25rem; left: 50%; transform: translateX(-50%); z-index: 45; width: 92vw; max-width: 28rem; }
     @media (min-width: 640px) { #rotate-tip-banner { top: 4.5rem; } }
@@ -291,9 +289,8 @@
         <p id="intro-stage-brief" class="text-[11px] sm:text-xs text-stone-300 mt-1 max-w-2xl mx-auto"></p>
       </div>
 
-      <!-- 8 Historical Era Tabs + 50 Campaign Stages Grid -->
-      <div id="intro-era-tabs" class="flex flex-wrap items-center justify-center gap-1 text-[10px] sm:text-[11px]"></div>
-      <div id="intro-maps" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-1.5 text-left overflow-y-auto scroll-thin pr-1 max-h-[42dvh]"></div>
+      <!-- Fixed Sử Đồ Đại Việt (1 Era at a time, zero scroll) -->
+      <div id="intro-maps" class="w-full overflow-hidden rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner"></div>
 
       <!-- Heroes + Unlock Toggle + Difficulty -->
       <div class="flex flex-wrap items-center justify-center gap-2 text-xs pt-1">
@@ -12066,53 +12063,56 @@
   function openModal(title, html) { document.getElementById('modal-title').textContent = title; document.getElementById('modal-body').innerHTML = html; document.getElementById('modal-backdrop').classList.remove('hidden'); }
   function closeModal() { document.getElementById('modal-backdrop').classList.add('hidden'); }
 
-  let activeEraFilter = 0; // 0 = All, 1..8 = Era Group
-  function getScrollMapCoord(num, total) {
-    // S-curve along Vietnam geography from North (x: 10%..92% horizontal scroll)
-    const t = total <= 1 ? 0.5 : (num - 1) / (total - 1);
-    const xPct = 6 + t * 88;
-    const yPct = 50 + Math.sin(t * Math.PI * 3.2) * 26 + (num % 2 === 0 ? -7 : 7);
-    return { xPct: +xPct.toFixed(2), yPct: +Math.max(16, Math.min(84, yPct)).toFixed(2) };
+  let activeEraView = 0; // 1..8, 0 = auto-sync with currentMap().eraGroup
+  function getFixedMapCoord(idx, total) {
+    const t = total <= 1 ? 0.5 : idx / (total - 1);
+    const xPct = 11 + t * 78;
+    const yPct = idx % 2 === 0 ? 31 : 65;
+    return { xPct: +xPct.toFixed(2), yPct };
   }
   function renderIntroMapsAndHeroes() {
-    const eraTabsEl = document.getElementById('intro-era-tabs');
-    if (eraTabsEl) {
-      const tabs = [{ num: 0, title: 'Tất Cả (50)' }, ...ERAS.map(e => ({ num: e.num, title: `${e.num}. ${e.title}` }))];
-      eraTabsEl.innerHTML = tabs.map(t => {
-        const active = activeEraFilter === t.num;
-        const countInEra = t.num === 0 ? STAGES.length : STAGES.filter(s => s.eraGroup === t.num).length;
-        const unlockedInEra = (t.num === 0 ? STAGES : STAGES.filter(s => s.eraGroup === t.num)).filter(isStageUnlocked).length;
-        return `<button data-era-tab="${t.num}" class="px-2 py-1 rounded-lg border font-semibold transition ${active ? 'bg-amber-500/25 border-amber-400 text-amber-200' : 'bg-stone-900/85 border-stone-700 text-stone-300 hover:border-amber-500/50'}">${t.title} <span class="opacity-75">(${unlockedInEra}/${countInEra})</span></button>`;
-      }).join('');
-      eraTabsEl.querySelectorAll('[data-era-tab]').forEach(btn => btn.addEventListener('click', () => {
-        activeEraFilter = Number(btn.dataset.eraTab || 0);
-        renderIntroMapsAndHeroes();
-      }));
-    }
-    const visibleStages = activeEraFilter === 0 ? STAGES : STAGES.filter(s => s.eraGroup === activeEraFilter);
+    if (!activeEraView) activeEraView = currentMap().eraGroup || 1;
+    const eraObj = ERAS.find(e => e.num === activeEraView) || ERAS[0];
+    const visibleStages = STAGES.filter(s => s.eraGroup === eraObj.num);
+    const unlockedInEra = visibleStages.filter(isStageUnlocked).length;
     const mapsEl = document.getElementById('intro-maps');
-    mapsEl.className = 'w-full overflow-x-auto overflow-y-hidden scroll-thin rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner';
-    const canvasW = Math.max(760, visibleStages.length * 92);
-    const pts = visibleStages.map((m, i) => ({ m, ...getScrollMapCoord(i + 1, visibleStages.length) }));
-    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * canvasW).toFixed(1)} ${(p.yPct / 100 * 210).toFixed(1)}`).join(' ');
+    mapsEl.className = 'w-full overflow-hidden rounded-2xl border border-amber-500/50 bg-[#e8d2a6] shadow-inner';
+    const pts = visibleStages.map((m, i) => ({ m, ...getFixedMapCoord(i, visibleStages.length) }));
+    const svgW = 600, svgH = 168;
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${(p.xPct / 100 * svgW).toFixed(1)} ${(p.yPct / 100 * svgH).toFixed(1)}`).join(' ');
     mapsEl.innerHTML = `
-      <div class="relative h-[210px] select-none" style="width:${canvasW}px;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
-        <svg viewBox="0 0 ${canvasW} 210" class="absolute inset-0 w-full h-full pointer-events-none">
-          <defs><pattern id="scrollGrid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M 48 0 L 0 0 0 48" fill="none" stroke="rgba(120,53,15,0.08)" stroke-width="1"/></pattern></defs>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:rgba(12,10,9,0.92);border-bottom:1px solid rgba(245,158,11,0.4);" class="text-[11px] sm:text-xs">
+        <button id="btn-era-prev" style="padding:3px 8px;border-radius:8px;background:#292524;border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-weight:700;flex-shrink:0;">◀ Trước</button>
+        <div style="font-weight:700;color:#fcd34d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;">📜 Giai Đoạn ${eraObj.num}/${ERAS.length}: ${eraObj.title} <span style="color:#d6d3d1;font-weight:400;">(${unlockedInEra}/${visibleStages.length})</span></div>
+        <button id="btn-era-next" style="padding:3px 8px;border-radius:8px;background:#292524;border:1px solid rgba(245,158,11,0.45);color:#fde68a;font-weight:700;flex-shrink:0;">Sau ▶</button>
+      </div>
+      <div style="position:relative;width:100%;height:172px;user-select:none;background:radial-gradient(circle at 25% 30%, #f5e6c4 0%, #e4ca96 55%, #d3b277 100%);">
+        <svg viewBox="0 0 ${svgW} ${svgH}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">
+          <defs><pattern id="scrollGrid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(120,53,15,0.08)" stroke-width="1"/></pattern></defs>
           <rect width="100%" height="100%" fill="url(#scrollGrid)"/>
-          <path d="M 0 18 Q ${canvasW*0.25} 40 ${canvasW*0.5} 22 T ${canvasW} 35" fill="none" stroke="rgba(14,116,144,0.22)" stroke-width="14"/>
-          <path d="M 0 185 Q ${canvasW*0.35} 165 ${canvasW*0.7} 188 T ${canvasW} 170" fill="none" stroke="rgba(14,116,144,0.2)" stroke-width="18"/>
-          <path d="${pathD}" fill="none" stroke="#991b1b" stroke-width="3.5" stroke-dasharray="7 6" stroke-linecap="round"/>
-          <text x="16" y="24" fill="#78350f" font-size="11" font-weight="800" font-family="serif">📜 SỬ ĐỒ ĐẠI VIỆT — BẮC VÀO NAM (${visibleStages.length} ẢI)</text>
+          <path d="M 0 14 Q ${svgW*0.25} 28 ${svgW*0.5} 16 T ${svgW} 24" fill="none" stroke="rgba(14,116,144,0.20)" stroke-width="10"/>
+          <path d="M 0 152 Q ${svgW*0.35} 138 ${svgW*0.7} 154 T ${svgW} 142" fill="none" stroke="rgba(14,116,144,0.18)" stroke-width="12"/>
+          <path d="${pathD}" fill="none" stroke="#991b1b" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/>
         </svg>
         ${pts.map(({ m, xPct, yPct }) => {
           const sel = state.mapId === m.id, unlocked = isStageUnlocked(m), stars = saveData.mapStars[m.id] || 0, ng = isNightStage(m);
-          return `<button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} style="left:${xPct}%;top:${yPct}%;transform:translate(-50%,-50%)" class="absolute z-10 group flex flex-col items-center ${unlocked ? 'cursor-pointer' : 'opacity-55 cursor-not-allowed'}">
-            <div class="w-9 h-9 rounded-full border-2 flex items-center justify-center text-xs font-black shadow-md transition ${sel ? 'bg-amber-400 border-red-800 text-red-950 scale-110 ring-4 ring-amber-400/50' : (unlocked ? 'bg-red-900 border-amber-300 text-amber-100 group-hover:scale-110' : 'bg-stone-700 border-stone-500 text-stone-300')}">${unlocked ? m.num : '🔒'}</div>
-            <div class="mt-0.5 px-1.5 py-0.5 rounded bg-stone-950/85 border border-amber-500/40 text-[9px] font-bold text-amber-100 whitespace-nowrap shadow">${ng ? '🌙' : ''}${m.name}${stars ? ' ' + '⭐'.repeat(stars) : ''}</div>
+          const circleBg = sel ? '#fbbf24' : (unlocked ? '#7f1d1d' : '#44403c');
+          const circleBd = sel ? '#991b1b' : (unlocked ? '#fcd34d' : '#78716c');
+          const circleTxt = sel ? '#450a0a' : (unlocked ? '#fef3c7' : '#d6d3d1');
+          return `<button data-pick-map="${m.id}" ${unlocked ? '' : 'disabled'} style="position:absolute;left:${xPct}%;top:${yPct}%;transform:translate(-50%,-50%);z-index:10;display:flex;flex-direction:column;align-items:center;background:transparent;border:none;padding:0;${unlocked ? 'cursor:pointer;' : 'opacity:0.65;cursor:not-allowed;'}">
+            <div style="width:32px;height:32px;border-radius:9999px;border:2px solid ${circleBd};background:${circleBg};color:${circleTxt};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;box-shadow:0 3px 6px rgba(0,0,0,0.35);${sel ? 'transform:scale(1.12);box-shadow:0 0 0 4px rgba(251,191,36,0.45);' : ''}">${unlocked ? m.num : '🔒'}</div>
+            <div style="margin-top:3px;padding:2px 5px;border-radius:5px;background:rgba(12,10,9,0.9);border:1px solid rgba(245,158,11,0.45);font-size:9px;font-weight:700;color:#fef3c7;max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,0.4);">${ng ? '🌙' : ''}${m.name}${stars ? ' ' + '⭐'.repeat(stars) : ''}</div>
           </button>`;
         }).join('')}
       </div>`;
+    document.getElementById('btn-era-prev')?.addEventListener('click', () => {
+      activeEraView = activeEraView <= 1 ? ERAS.length : activeEraView - 1;
+      renderIntroMapsAndHeroes();
+    });
+    document.getElementById('btn-era-next')?.addEventListener('click', () => {
+      activeEraView = activeEraView >= ERAS.length ? 1 : activeEraView + 1;
+      renderIntroMapsAndHeroes();
+    });
     document.querySelectorAll('[data-pick-map]').forEach(b => b.addEventListener('click', () => { state.mapId = b.dataset.pickMap; renderIntroMapsAndHeroes(); }));
     const m = currentMap();
     const doc = getStageDoctrine(m.num);
@@ -12447,7 +12447,7 @@
       const nextId = sel?.value;
       const m = STAGES.find(x => x.id === nextId);
       if (!m || !isStageUnlocked(m)) { showToast('🔒 Màn chơi này chưa mở khóa!'); return; }
-      state.mapId = m.id;
+      state.mapId = m.id; activeEraView = m.eraGroup || 1;
       closeModal();
       if (state.started) { resetBattle(); showToast(`🗺️ Đã chuyển sang Ải ${m.num}: ${m.name}!`); }
       else { renderIntroMapsAndHeroes(); showToast(`🗺️ Đã chọn Ải ${m.num}: ${m.name}!`); }
