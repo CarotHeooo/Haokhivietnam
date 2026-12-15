@@ -10,12 +10,12 @@
   <meta name="theme-color" content="#141a10" />
   <link rel="manifest" href="/manifest.json" />
   <title>Hào Khí Đại Việt — Thủ Thành Sử Thi</title>
-  <meta name="description" content="Game thủ thành chiến thuật lịch sử Việt Nam — 25 chiến trường hào hùng, 20 danh tướng từ Hai Bà Trưng đến Quang Trung, chơi mượt trên iPhone, iPad và PC." />
+  <meta name="description" content="Game thủ thành chiến thuật lịch sử Việt Nam — 25 chiến trường hào hùng, 36 danh tướng & thần tướng từ Hai Bà Trưng đến Quang Trung, chơi mượt trên iPhone, iPad và PC." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://haokhivietnam.vercel.app/" />
   <meta property="og:site_name" content="Hào Khí Đại Việt" />
   <meta property="og:title" content="Hào Khí Đại Việt — Thủ Thành Sử Thi" />
-  <meta property="og:description" content="25 chiến trường lịch sử • 20 danh tướng (Trần Hưng Đạo, Lý Thường Kiệt, Quang Trung...) • 4 chế độ chơi cực cuốn!" />
+  <meta property="og:description" content="50 chiến trường lịch sử (8 giai đoạn) • 36 danh tướng & thần tướng (Trần Hưng Đạo, Lý Thường Kiệt, Quang Trung...) • 4 chế độ chơi cực cuốn!" />
   <meta property="og:image" content="https://haokhivietnam.vercel.app/og-cover.jpg" />
   <meta property="og:image:secure_url" content="https://haokhivietnam.vercel.app/og-cover.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Hào Khí Đại Việt — Thủ Thành Sử Thi" />
-  <meta name="twitter:description" content="25 chiến trường lịch sử • 20 danh tướng • 4 chế độ chơi!" />
+  <meta name="twitter:description" content="50 chiến trường lịch sử (8 giai đoạn) • 36 danh tướng & thần tướng • 4 chế độ chơi!" />
   <meta name="twitter:image" content="https://haokhivietnam.vercel.app/og-cover.jpg" />
   <link rel="apple-touch-icon" href="/icon-512.png" />
   <link rel="icon" type="image/png" href="/icon-512.png" />
@@ -289,17 +289,6 @@
         <span id="intro-heroes-label" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-300 font-semibold">Trần Hưng Đạo & Lý Thường Kiệt</span>
         <button id="btn-intro-pick-heroes" class="px-2.5 py-1 rounded-lg bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-200 font-bold">👑 Đổi Tướng (36)</button>
         <span id="intro-lock-note" class="px-2.5 py-1 rounded-lg bg-stone-900/90 border border-stone-700 text-stone-300 font-semibold">🔒 Vượt ải trước để mở ải sau</span>
-      </div>
-
-      <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px]">
-        <select id="mode-select" class="bg-stone-900 border border-amber-500/50 rounded-xl px-3 py-1.5 text-amber-200 font-bold">
-          <option value="campaign">🗺️ Chiến Dịch (50 Màn)</option>
-          <option value="endless">♾️ Vô Tận (Endless)</option>
-          <option value="hardcore">💀 Thử Thách (1 Tướng)</option>
-          <option value="boss_rush">👹 Đấu Boss Liên Hoàn</option>
-        </select>
-        <button id="btn-buff-gold" class="px-2.5 py-1.5 rounded-xl bg-stone-900 border border-amber-500/40 text-amber-200 font-semibold">🪙 +200 Vàng (20💎)</button>
-        <button id="btn-buff-revive" class="px-2.5 py-1.5 rounded-xl bg-stone-900 border border-emerald-500/40 text-emerald-200 font-semibold">❤️ Hồi Sinh Thành (30💎)</button>
       </div>
       <div class="flex flex-col sm:flex-row gap-2 justify-center">
         <button id="btn-start-game" class="btn-gold px-8 py-2.5 rounded-xl text-sm sm:text-base w-full sm:w-auto shadow-lg">⚔️ Xuất Trận Ngay</button>
@@ -9221,31 +9210,60 @@
      8. REALISTIC HISTORICAL RENDERER (NO CHIBI!)
      ========================================================= */
   const GRASS_TUFTS = Array.from({ length: 65 }, (_, i) => ({ x: (i * 173 + 41) % (WORLD_W - 80) + 40, y: (i * 239 + 55) % (WORLD_H - 120) + 60, s: 0.7 + (i % 4) * 0.18 }));
+  
+  const IS_IPHONE = /iPhone|iPod/i.test(navigator.userAgent);
+  const IS_IOS = IS_IPHONE || (/iPad|Macintosh/i.test(navigator.userAgent) && 'ontouchend' in document);
+  const IS_MOBILE = IS_IOS || /Android/i.test(navigator.userAgent);
+  let coolMode = localStorage.getItem('hkdv_cool_mode');
+  coolMode = (coolMode === null) ? IS_MOBILE : (coolMode === '1');
+  function setCoolMode(on) {
+    coolMode = !!on;
+    localStorage.setItem('hkdv_cool_mode', coolMode ? '1' : '0');
+    _bgCacheKey = '';
+    resizeCanvas();
+  }
+  function getEffectiveDpr() {
+    const raw = window.devicePixelRatio || 1;
+    return coolMode ? Math.min(raw, 1.5) : Math.min(raw, 2);
+  }
+  let _bgCacheCanvas = null, _bgCacheKey = '';
+  function getCachedBackdrop(map, w, h) {
+    const bgKey = getStageBgKey(map);
+    const fullBgImg = ART.bgs[bgKey];
+    const imgReady = !!(fullBgImg && fullBgImg.complete && fullBgImg.naturalWidth);
+    const key = `${map.id}|${w}x${h}|${imgReady ? 1 : 0}`;
+    if (_bgCacheCanvas && _bgCacheKey === key) return _bgCacheCanvas;
+    if (!_bgCacheCanvas) _bgCacheCanvas = document.createElement('canvas');
+    _bgCacheCanvas.width = w; _bgCacheCanvas.height = h;
+    const bctx = _bgCacheCanvas.getContext('2d');
+    const bgFill = bctx.createLinearGradient(0, 0, 0, h);
+    bgFill.addColorStop(0, map.grass1); bgFill.addColorStop(1, map.grass2);
+    bctx.fillStyle = bgFill; bctx.fillRect(0, 0, w, h);
+    if (imgReady) {
+      const iw = fullBgImg.naturalWidth, ih = fullBgImg.naturalHeight;
+      const cov = Math.max(w / iw, h / ih);
+      const dw = iw * cov, dh = ih * cov;
+      bctx.save();
+      bctx.globalAlpha = 0.48;
+      bctx.drawImage(fullBgImg, (w - dw) * 0.5, (h - dh) * 0.5, dw, dh);
+      bctx.restore();
+      const vig = bctx.createRadialGradient(w * 0.5, h * 0.5, Math.min(w, h) * 0.25, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(10,12,8,0.42)');
+      bctx.fillStyle = vig; bctx.fillRect(0, 0, w, h);
+    }
+    _bgCacheKey = key;
+    return _bgCacheCanvas;
+  }
+
   const BAMBOO_POS = [{ x: 115, y: 120 }, { x: 310, y: 115 }, { x: 485, y: 580 }, { x: 765, y: 110 }, { x: 930, y: 135 }, { x: 850, y: 580 }, { x: 165, y: 575 }];
 
   function render() {
-    const dpr = window.devicePixelRatio || 1;
+    const dpr = getEffectiveDpr();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     const map = currentMap();
-    const bgFill = ctx.createLinearGradient(0, 0, 0, canvas.height);
-    bgFill.addColorStop(0, map.grass1); bgFill.addColorStop(1, map.grass2);
-    ctx.fillStyle = bgFill; ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-    // Full-screen edge-to-edge painterly backdrop (zero side/top/bottom bars)
-    const fullBgImg = ART.bgs[getStageBgKey(map)];
-    if (fullBgImg && fullBgImg.complete && fullBgImg.naturalWidth) {
-      const iw = fullBgImg.naturalWidth, ih = fullBgImg.naturalHeight;
-      const cov = Math.max(canvas.width / iw, canvas.height / ih);
-      const dw = iw * cov, dh = ih * cov;
-      ctx.save();
-      ctx.globalAlpha = 0.48;
-      ctx.drawImage(fullBgImg, (canvas.width - dw) * 0.5, (canvas.height - dh) * 0.5, dw, dh);
-      ctx.restore();
-      const vig = ctx.createRadialGradient(canvas.width * 0.5, canvas.height * 0.5, Math.min(canvas.width, canvas.height) * 0.25, canvas.width * 0.5, canvas.height * 0.5, Math.max(canvas.width, canvas.height) * 0.72);
-      vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(10,12,8,0.42)');
-      ctx.fillStyle = vig; ctx.fillRect(0, 0, canvas.width, canvas.height);
-    }
+    const bgCanvas = getCachedBackdrop(map, canvas.width, canvas.height);
+    ctx.drawImage(bgCanvas, 0, 0);
 
     const { s, ox, oy } = getCameraTransform();
     const shkX = state.shakeTimer > 0 ? (Math.random() - 0.5) * 8 : 0;
@@ -10291,6 +10309,7 @@
           <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>
           <button id="btn-settings-mute" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.muted ? '🔇 Đang Tắt Tiếng' : '🔊 Âm Thanh: Bật'}</button>
           <button id="btn-settings-music" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.musicEnabled ? '🎵 Nhạc Nền: Bật' : '🎵 Nhạc Nền: Tắt'}</button>
+          <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold col-span-2">${coolMode ? '❄️ Chế độ Mát Máy (iPhone/Pin): BẬT (36 FPS • 1.5x)' : '🔥 Chế độ Đồ Họa Cao: BẬT (60 FPS • 2x)'}</button>
           <button id="btn-settings-voice" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold col-span-2">${SFX.voiceEnabled ? '🗣️ Giọng Tướng: Bật' : '🗣️ Giọng Tướng: Tắt'}</button>
         </div>
         <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2">
@@ -10336,6 +10355,11 @@
     document.getElementById('btn-settings-home').addEventListener('click', () => { closeModal(); returnToHome(); });
     document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
     document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; showHelpModal(); });
+    document.getElementById('btn-settings-cool')?.addEventListener('click', () => {
+      setCoolMode(!coolMode);
+      showToast(coolMode ? '❄️ Đã bật Chế độ Mát Máy (giảm nóng & hao pin)!' : '🔥 Đã bật Đồ Họa Cao (60 FPS)!');
+      showHelpModal();
+    });
     document.getElementById('btn-settings-voice').addEventListener('click', () => { SFX.voiceEnabled = !SFX.voiceEnabled; showHelpModal(); });
     document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; });
     document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; });
@@ -10421,11 +10445,21 @@
      11. INIT & LOOP
      ========================================================= */
   function resizeCanvas() {
-    const wrap = document.getElementById('canvas-wrap'), dpr = window.devicePixelRatio || 1;
+    const wrap = document.getElementById('canvas-wrap'), dpr = getEffectiveDpr();
     canvas.width = wrap.clientWidth * dpr; canvas.height = wrap.clientHeight * dpr; clampView();
   }
-  let lastTs = 0;
-  function loop(ts) { const dt = lastTs ? (ts - lastTs) / 1000 : 0; lastTs = ts; update(dt); render(); requestAnimationFrame(loop); }
+  let lastTs = 0, lastFrameTs = 0;
+  function loop(ts) {
+    requestAnimationFrame(loop);
+    if (document.hidden) { lastTs = ts; return; }
+    const targetMs = (!state.started || state.paused) ? 66 : (coolMode ? 28 : 16);
+    if (lastFrameTs && (ts - lastFrameTs) < targetMs) return;
+    lastFrameTs = ts;
+    const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
+    lastTs = ts;
+    update(dt);
+    render();
+  }
 
   try {
     if (location.protocol === 'file:' || location.protocol === 'about:' || (window.self !== window.top && !location.hostname.includes('vercel.app'))) {
@@ -10449,7 +10483,15 @@
     resizeCanvas();
     updateRotateTip();
   }
+  let immersiveMode = false, iosFsTipShown = false;
+  function setImmersiveMode(on) {
+    immersiveMode = !!on;
+    document.body.classList.toggle('immersive-fs', immersiveMode);
+    try { window.scrollTo(0, 1); } catch (e) {}
+    setTimeout(() => { syncViewportSize(); resizeCanvas(); }, 80);
+  }
   function enterFullscreenIfSupported() {
+    if (IS_IPHONE) return;
     const el = document.documentElement;
     const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
     if (!req) return;
@@ -10460,14 +10502,37 @@
     } catch (e) {}
   }
   function toggleFullscreen() {
+    const el = document.documentElement;
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    const canNative = !IS_IPHONE && !!(el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen);
     if (fsEl) {
       autoFullscreenPref = false;
       const ex = document.exitFullscreen || document.webkitExitFullscreen;
       if (ex) try { ex.call(document); } catch (e) {}
-    } else {
+      setImmersiveMode(false);
+      return;
+    }
+    if (canNative) {
       autoFullscreenPref = true;
-      enterFullscreenIfSupported();
+      const req = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+      try {
+        const p = req.call(el);
+        if (p && typeof p.catch === 'function') p.catch(() => setImmersiveMode(!immersiveMode));
+      } catch (e) { setImmersiveMode(!immersiveMode); }
+      return;
+    }
+    // iPhone Safari / WebView fallback: Immersive Focus Mode + Add to Home Screen guide
+    setImmersiveMode(!immersiveMode);
+    const isStandalone = window.navigator.standalone || window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches;
+    if (immersiveMode) {
+      if (IS_IOS && !isStandalone && !iosFsTipShown) {
+        iosFsTipShown = true;
+        showToast('📱 Đã thu gọn tối đa! Trên iPhone: bấm Chia sẻ (⬆️) → Thêm vào MH chính để Fullscreen 100%!');
+      } else {
+        showToast('⛶ Đã bật Chế độ Toàn Màn Hình Tập Trung');
+      }
+    } else {
+      showToast('⛶ Đã thoát Chế độ Tập Trung');
     }
   }
   function handleRotateOrResize() {
@@ -10498,8 +10563,6 @@
     document.getElementById('btn-lore-modal').addEventListener('click', showLoreModal);
     document.getElementById('btn-hud-hide').addEventListener('click', () => { state.hudHidden = !state.hudHidden; document.getElementById('hud-footer').classList.toggle('opacity-20', state.hudHidden); });
     document.getElementById('btn-skip-tut').addEventListener('click', () => { saveData.tutorialDone = true; persistSave(); document.getElementById('tutorial-box').classList.add('hidden'); });
-    document.getElementById('btn-buff-gold').addEventListener('click', () => { if (!state.buffGold && saveData.gems >= 20) { saveData.gems -= 20; state.buffGold = true; persistSave(); updateHUD(); showToast('🪙 Đã kích hoạt +200 Vàng đầu trận!'); } });
-    document.getElementById('btn-buff-revive').addEventListener('click', () => { if (!state.buffRevive && saveData.gems >= 30) { saveData.gems -= 30; state.buffRevive = true; persistSave(); updateHUD(); showToast('❤️ Đã kích hoạt Hồi Sinh Thành!'); } });
     document.getElementById('btn-pause').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️'; });
     document.getElementById('btn-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; });
     document.getElementById('btn-zoom-in').addEventListener('click', () => { view.scale += 0.22; clampView(); });
