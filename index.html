@@ -9507,7 +9507,7 @@
     state.spawnQueue = []; state.towers = []; state.troops = []; state.enemies = [];
     state.projectiles = []; state.effects = []; state.particles = []; state.floatTexts = []; state.speeches = [];
     state.selectedPadId = null; state.citadelSelected = false; state.rallyTowerId = null;
-    state.citadel = { level: 1, cooldown: 0, recoil: 0, autoDefend: true, targetMode: 'first' };
+    state.citadel = { level: 1, cooldown: 0, recoil: 0, autoDefend: true, targetMode: 'first', sideTurrets: 0, sideCd: 0 };
     state.globalBuffTimer = 0; state.namQuocTimer = 0; state.stakeCooldown = 0; state.shakeTimer = 0; state.kills = 0; state.speechCooldown = 0;
     initHeroesOnField();
     resetCameraDefault();
