@@ -294,12 +294,13 @@
       <div id="intro-relic-slots" class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px]"></div>
 
       <!-- Kho & Tiện Ích Trang Chủ (Tướng, Công Nghệ, Huy Chương, Sách, Cài Đặt) -->
-      <div class="flex flex-wrap justify-center gap-1.5 text-[11px] sm:text-xs">
-        <button id="btn-intro-pick-heroes" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-100 font-bold truncate">👑 Tướng (36)</button>
-        <button id="btn-intro-tech" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold truncate">⚒️ Công Nghệ</button>
-        <button id="btn-intro-achieve" class="w-[31%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-yellow-200 font-bold truncate">🏅 Huy Chương</button>
-        <button id="btn-intro-lore" class="w-[46%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-sky-500/40 text-sky-200 font-bold truncate">📖 Sách & Vũ Khí</button>
-        <button id="btn-intro-settings" class="w-[46%] sm:w-auto sm:flex-1 px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-500/60 text-stone-100 font-bold truncate">⚙️ Cài Đặt</button>
+      <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 text-[11px] sm:text-xs">
+        <button id="btn-intro-pick-heroes" class="px-2 py-1.5 rounded-xl bg-amber-900/60 hover:bg-amber-800 border border-amber-400/50 text-amber-100 font-bold truncate">👑 Tướng (36)</button>
+        <button id="btn-intro-tech" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-amber-200 font-bold truncate">⚒️ Công Nghệ</button>
+        <button id="btn-intro-achieve" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-amber-500/40 text-yellow-200 font-bold truncate">🏅 Huy Chương</button>
+        <button id="btn-intro-shop" class="px-2 py-1.5 rounded-xl bg-emerald-950/75 hover:bg-emerald-900/80 border border-emerald-400/50 text-emerald-200 font-bold truncate">🛒 Cửa Hàng</button>
+        <button id="btn-intro-lore" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-sky-500/40 text-sky-200 font-bold truncate">📖 Sách & Vũ Khí</button>
+        <button id="btn-intro-settings" class="px-2 py-1.5 rounded-xl bg-stone-800/90 hover:bg-stone-700 border border-stone-500/60 text-stone-100 font-bold truncate">⚙️ Cài Đặt</button>
       </div>
       <div class="flex justify-center">
         <button id="btn-ios-pwa-guide" class="px-3 py-1 rounded-lg bg-sky-900/60 hover:bg-sky-800 border border-sky-400/40 text-sky-200 text-[11px] font-bold">📲 Cài App Fullscreen</button>
@@ -9460,6 +9461,9 @@
     dailyClaims: {}, eraMilestonesClaimed: {},
     streakDay: 0, lastStreakDate: '',
     dailyQuestDate: '', dailyQuestProgress: { kills: 0, wins: 0, builds: 0 }, dailyQuestClaimed: {},
+    shopInv: { gold_crate: 0, wall_kit: 0, hero_fury: 0, oil_pack: 0, tin_bai_an_dong: 0, trong_canh_thinh: 0, thap_dao_thinh: 0 },
+    shopActive: { gold_crate: true, wall_kit: true, hero_fury: true, oil_pack: true, tin_bai_an_dong: true, trong_canh_thinh: true, thap_dao_thinh: true },
+    shopPerms: { perm_gold_aura: false, perm_wall_aura: false, perm_sac_menh: false },
     activeHeroes: ['tran_hung_dao', 'ly_thuong_kiet']
   });
   let saveData = defaultSave();
@@ -9478,6 +9482,9 @@
           heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
+          shopInv: { ...defaultSave().shopInv, ...(p.shopInv || {}) },
+          shopActive: { ...defaultSave().shopActive, ...(p.shopActive || {}) },
+          shopPerms: { ...defaultSave().shopPerms, ...(p.shopPerms || {}) },
           mapStars: { ...(p.mapStars || {}) }
         };
       }
@@ -9613,6 +9620,9 @@
           heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
+          shopInv: { ...defaultSave().shopInv, ...(p.shopInv || {}) },
+          shopActive: { ...defaultSave().shopActive, ...(p.shopActive || {}) },
+          shopPerms: { ...defaultSave().shopPerms, ...(p.shopPerms || {}) },
           mapStars: { ...(p.mapStars || {}) }
         };
         try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {}
@@ -9958,9 +9968,11 @@
       const syn = (relic && Array.isArray(relic.matchHeroes) && relic.matchHeroes.includes(base.id)) ? relic.synergy : null;
       const mult = (1 + (lvl - 1) * 0.16) * starBonus;
       const tHero = saveData.techs.heroAtk || 0;
-      const atkMult = mult * rAtk * (1 + tHero * 0.12) * (1 + (syn?.atkBonus || 0));
+      const furyAtk = state.shopBattleBuffs?.heroFury ? 1.25 : 1;
+      const furyCd = state.shopBattleBuffs?.heroFury ? 0.80 : 1;
+      const atkMult = mult * rAtk * (1 + tHero * 0.12) * (1 + (syn?.atkBonus || 0)) * furyAtk;
       const hpMult = mult * rHp * (1 + tHero * 0.10) * (1 + (syn?.hpBonus || 0));
-      const finalCd = Math.max(0.45, rCd * (1 - (syn?.cdBonus || 0)));
+      const finalCd = Math.max(0.45, rCd * (1 - (syn?.cdBonus || 0)) * furyCd);
       const pos = posList[idx] || { x: Math.round((posList[0].x + posList[1].x) / 2), y: Math.round((posList[0].y + posList[1].y) / 2) };
       state.heroes.push({
         ...base, level: lvl, battleLevel: 1, xp: 0, nextXp: 100,
@@ -9984,12 +9996,13 @@
     const _spBtn = document.getElementById('btn-speed'); if (_spBtn) _spBtn.textContent = '1x';
     const _pBtn = document.getElementById('btn-pause'); if (_pBtn) _pBtn.textContent = '⏸️';
     state.gameOver = false; state.victory = false;
-    state.maxHp = 20 + (saveData.techs.wallHp || 0) * 3;
+    state.shopBattleBuffs = {};
+    state.maxHp = 20 + (saveData.techs.wallHp || 0) * 3 + (saveData.shopPerms?.perm_wall_aura ? 5 : 0);
     state.hp = state.maxHp;
     state.mode = document.getElementById('mode-select')?.value || 'campaign';
     state.maxWaves = state.mode === 'endless' ? 999 : (state.mode === 'boss_rush' ? 10 : (state.mode === 'weekly' ? 12 : 20));
     const modeGold = state.mode === 'boss_rush' ? 350 : (state.mode === 'weekly' ? 200 : 0);
-    state.gold = 485 + modeGold + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0) + (isTacticalRestStage(currentMap().num) ? 140 : 0);
+    state.gold = 485 + modeGold + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0) + (saveData.shopPerms?.perm_gold_aura ? 80 : 0) + (isTacticalRestStage(currentMap().num) ? 140 : 0);
     state.reviveUsed = false;
     state.comboCd = 0; state.oilCd = 0; state.barrageCd = 0;
     state.dropTroopType = null; state.placeStakesMode = false; state.moveTowerId = null;
@@ -10057,9 +10070,9 @@
   function getTowerStats(t) {
     const base = GAME_DATA.TOWERS[t.type];
     const st = { ...base.tiers[t.tier] };
-    st.dmg = Math.round((st.dmg || 0) * (1 + (saveData.techs.towerDmg || 0) * 0.1));
+    st.dmg = Math.round((st.dmg || 0) * (1 + (saveData.techs.towerDmg || 0) * 0.1 + (saveData.shopPerms?.perm_sac_menh ? 0.15 : 0)));
     st.range = Math.round((st.range || 150) * (1 + (saveData.techs.towerRange || 0) * 0.07));
-    if (st.rate) st.rate = +(st.rate / (1 + (saveData.techs.towerRate || 0) * 0.08)).toFixed(3);
+    if (st.rate) st.rate = +(st.rate / (1 + (saveData.techs.towerRate || 0) * 0.08 + (state.shopBattleBuffs?.trongCanhThinh ? 0.20 : 0))).toFixed(3);
     const techCrit = (saveData.techs.critChance || 0) * 0.05;
     if (techCrit > 0) st.crit = (st.crit || 0) + techCrit;
     if (t.spec === 'cannon') { st.dmg = Math.round(st.dmg * 1.35); st.splash = Math.round(st.splash * 1.35); }
@@ -10122,7 +10135,7 @@
     return { x: bx, y: by, tx: btx, ty: bty };
   }
 
-  function getTowerCost(baseCost) { return Math.max(10, Math.round(baseCost * (1 - (saveData.techs.towerBuildDiscount || 0) * 0.04))); }
+  function getTowerCost(baseCost) { return Math.max(10, Math.round(baseCost * (1 - (saveData.techs.towerBuildDiscount || 0) * 0.04) * (state.shopBattleBuffs?.tinBaiAnDong ? 0.85 : 1))); }
   function buildTower(padId, typeKey) {
     const pad = currentMap().pads.find(p => p.id === padId);
     const def = GAME_DATA.TOWERS[typeKey];
@@ -10247,7 +10260,7 @@
 
   function castCitadelOil() {
     if (state.oilCd > 0) { showToast(`Dầu Sôi hồi sau ${Math.ceil(state.oilCd)}s!`); return; }
-    state.oilCd = +(18 * (1 - (saveData.techs.heroCd || 0) * 0.07)).toFixed(2);
+    state.oilCd = +(18 * (1 - (saveData.techs.heroCd || 0) * 0.07) * (state.shopBattleBuffs?.oilPack ? 0.6 : 1)).toFixed(2);
     const oilDmg = Math.round(145 * (1 + (saveData.techs.citadelDmg || 0) * 0.15));
     const endPt = currentMap().paths[0][currentMap().paths[0].length - 1];
     state.enemies.forEach(e => { if (dist(e, endPt) <= 220) { damageEnemy(e, oilDmg, true, false, 'citadel'); e.burnTimer = 4.0; } });
@@ -10258,7 +10271,7 @@
 
   function castCitadelBarrage() {
     if (state.barrageCd > 0) { showToast(`Loạt Đại Bác hồi sau ${Math.ceil(state.barrageCd)}s!`); return; }
-    state.barrageCd = +(25 * (1 - (saveData.techs.heroCd || 0) * 0.07)).toFixed(2);
+    state.barrageCd = +(25 * (1 - (saveData.techs.heroCd || 0) * 0.07) * (state.shopBattleBuffs?.oilPack ? 0.6 : 1)).toFixed(2);
     const barDmg = Math.round(130 * (1 + (saveData.techs.citadelDmg || 0) * 0.15));
     state.enemies.slice(0, 12).forEach(e => {
       damageEnemy(e, barDmg, true, true, 'citadel');
@@ -10409,7 +10422,7 @@
     else if (dmg >= 38) addFloatText(e.x, e.y - 22, `-${dmg}`, '#fef08a');
 
     if (e.hp <= 0) {
-      const goldGain = Math.round(e.rewardGold * (1 + (saveData.techs.bountyGold || 0) * 0.10));
+      const goldGain = Math.round(e.rewardGold * (1 + (saveData.techs.bountyGold || 0) * 0.10) * (state.shopBattleBuffs?.thapDaoThinh ? 1.30 : 1));
       state.gold += goldGain; state.kills++; saveData.totalKills++; trackDailyQuest('kills', 1);
       if (e.isBoss) { saveData.gems += 30; state.chests.push({ id: 'ch_' + Date.now() + Math.random(), x: e.x, y: e.y, gold: 45, gems: 15, life: 12 }); }
       addFloatText(e.x, e.y - 30, `+${goldGain}🪙`, '#fde047');
@@ -12671,6 +12684,212 @@ ${(() => {
     }));
   }
 
+  const SHOP_CATALOG = [
+    { id: 'gold_crate', cat: 'consumable', icon: '🪙', name: 'Rương Quân Lương', cost: 60, desc: '+250 Vàng khởi đầu ngay khi xuất trận.' },
+    { id: 'wall_kit', cat: 'consumable', icon: '🏰', name: 'Gỗ Lim Gia Cố', cost: 75, desc: '+10 Máu Thành tối đa & hiện tại cho trận đấu.' },
+    { id: 'hero_fury', cat: 'consumable', icon: '⚡', name: 'Linh Khí Chiến Tướng', cost: 90, desc: '+25% Công Tướng & -20% Hồi Chiêu suốt trận.' },
+    { id: 'oil_pack', cat: 'consumable', icon: '🔥', name: 'Kho Hỏa Dầu & Pháo', cost: 80, desc: '-40% thời gian hồi Dội Dầu & Pháo Kích.' },
+    { id: 'tin_bai_an_dong', cat: 'consumable', icon: '🪵', name: 'Tín Bài An Đông', cost: 85, desc: 'Quân hiệu gỗ Lim Giảng Võ Trường thời Lê: giảm 15% chi phí xây & nâng cấp Tháp suốt trận.' },
+    { id: 'trong_canh_thinh', cat: 'consumable', icon: '🥁', name: 'Hồi Trống Cảnh Thịnh', cost: 95, desc: 'Trống đồng Tây Sơn năm 1800: +20% tốc độ bắn toàn bộ Tháp suốt trận.' },
+    { id: 'thap_dao_thinh', cat: 'consumable', icon: '🏺', name: 'Thạp Đồng Đào Thịnh', cost: 110, desc: 'Bảo vật Đông Sơn 2.500 năm tuổi: +30% Vàng thưởng khi tiêu diệt quân địch suốt trận.' },
+    { id: 'relic_chest', cat: 'special', icon: '🎁', name: 'Rương Bảo Vật Sử Thi', cost: 150, desc: 'Mở khóa ngẫu nhiên 1 Bảo Vật Truyền Thuyết chưa có (hoặc +1 cấp bảo vật đang sở hữu).' },
+    { id: 'hero_star_pack', cat: 'special', icon: '⭐', name: 'Ấn Phong Tướng', cost: 180, desc: 'Tăng +1 Sao (tối đa 5⭐) hoặc +2 Cấp cho Tướng đội trưởng đang xuất trận.' },
+    { id: 'recruit_hero', cat: 'special', icon: '📜', name: 'Sớ Chiêu Hiền', cost: 240, desc: 'Chiêu mộ ngẫu nhiên 1 Danh Tướng mới chưa sở hữu (nếu đủ 36 tướng: +3 Cấp đội trưởng & hoàn 100 💎).' },
+    { id: 'lao_ngoc_khanh', cat: 'special', icon: '🔱', name: 'Lao Ngọc Khánh', cost: 160, desc: 'Bạch khí tinh nhuệ Giảng Võ Trường thời Lê: tăng ngay +1 Cấp cho tất cả Tướng đang xuất trận.' },
+    { id: 'mon_ha_sanh_an', cat: 'special', icon: '🏅', name: 'Ấn Môn Hạ Sảnh', cost: 210, desc: 'Ấn đồng triều Trần (1377): tặng ngay +1 bậc nâng cấp ngẫu nhiên cho 1 Công Nghệ chưa tối đa.' },
+    { id: 'unlock_slot3', cat: 'special', icon: '👑', name: 'Mở Ô Tướng Thứ 3', cost: 350, desc: 'Mở khóa vĩnh viễn ô Tướng thứ 3 trong đội hình xuất trận.' },
+    { id: 'perm_gold_aura', cat: 'perm', icon: '🐉', name: 'Long Ấn Hào Khí', cost: 400, desc: 'Vĩnh viễn +80 Vàng khởi đầu ở mọi trận đấu.' },
+    { id: 'perm_wall_aura', cat: 'perm', icon: '🛡️', name: 'Thành Đồng Bất Hoại', cost: 450, desc: 'Vĩnh viễn +5 Máu Thành tối đa ở mọi trận đấu.' },
+    { id: 'perm_sac_menh', cat: 'perm', icon: '👑', name: 'Ấn Vàng Sắc Mệnh', cost: 500, desc: 'Quốc bảo Sắc Mệnh Chi Bảo (1827): vĩnh viễn +15% sát thương toàn bộ Tháp ở mọi trận.' }
+  ];
+
+  function applyShopBattleBuffs() {
+    if (!saveData.shopInv) saveData.shopInv = {};
+    if (!saveData.shopActive) saveData.shopActive = {};
+    const used = [];
+    if ((saveData.shopInv.gold_crate || 0) > 0 && saveData.shopActive.gold_crate !== false) {
+      saveData.shopInv.gold_crate--;
+      state.gold += 250;
+      used.push('🪙 +250 Vàng');
+    }
+    if ((saveData.shopInv.wall_kit || 0) > 0 && saveData.shopActive.wall_kit !== false) {
+      saveData.shopInv.wall_kit--;
+      state.maxHp += 10; state.hp += 10;
+      used.push('🏰 +10 Máu Thành');
+    }
+    if ((saveData.shopInv.hero_fury || 0) > 0 && saveData.shopActive.hero_fury !== false) {
+      saveData.shopInv.hero_fury--;
+      state.shopBattleBuffs.heroFury = true;
+      (state.heroes || []).forEach(h => {
+        h.atk = Math.round(h.atk * 1.25);
+        h.cd = Math.max(0.45, h.cd * 0.80);
+      });
+      used.push('⚡ +25% Công Tướng');
+    }
+    if ((saveData.shopInv.oil_pack || 0) > 0 && saveData.shopActive.oil_pack !== false) {
+      saveData.shopInv.oil_pack--;
+      state.shopBattleBuffs.oilPack = true;
+      used.push('🔥 -40% Hồi Pháo/Dầu');
+    }
+    if ((saveData.shopInv.tin_bai_an_dong || 0) > 0 && saveData.shopActive.tin_bai_an_dong !== false) {
+      saveData.shopInv.tin_bai_an_dong--;
+      state.shopBattleBuffs.tinBaiAnDong = true;
+      used.push('🪵 -15% Giá Tháp');
+    }
+    if ((saveData.shopInv.trong_canh_thinh || 0) > 0 && saveData.shopActive.trong_canh_thinh !== false) {
+      saveData.shopInv.trong_canh_thinh--;
+      state.shopBattleBuffs.trongCanhThinh = true;
+      used.push('🥁 +20% Tốc Đánh Tháp');
+    }
+    if ((saveData.shopInv.thap_dao_thinh || 0) > 0 && saveData.shopActive.thap_dao_thinh !== false) {
+      saveData.shopInv.thap_dao_thinh--;
+      state.shopBattleBuffs.thapDaoThinh = true;
+      used.push('🏺 +30% Vàng Diệt Địch');
+    }
+    if (used.length) {
+      persistSave(); updateHUD();
+      showToast('🛒 Đã kích hoạt quân nhu: ' + used.join(' • '));
+    }
+  }
+
+  let activeShopTab = 'all';
+  function showShopModal() {
+    if (!saveData.shopInv) saveData.shopInv = { gold_crate: 0, wall_kit: 0, hero_fury: 0, oil_pack: 0 };
+    if (!saveData.shopActive) saveData.shopActive = { gold_crate: true, wall_kit: true, hero_fury: true, oil_pack: true };
+    if (!saveData.shopPerms) saveData.shopPerms = { perm_gold_aura: false, perm_wall_aura: false };
+    const tabs = [
+      { id: 'all', label: '🌟 Tất Cả' },
+      { id: 'consumable', label: '⚔️ Quân Nhu' },
+      { id: 'special', label: '🎁 Bảo Vật & Tướng' },
+      { id: 'perm', label: '🐉 Đặc Quyền' }
+    ];
+    const list = activeShopTab === 'all' ? SHOP_CATALOG : SHOP_CATALOG.filter(i => i.cat === activeShopTab);
+    openModal('🛒 Cửa Hàng Đại Việt', `
+      <div class="space-y-3 text-xs">
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-stone-900/90 border border-emerald-500/40">
+          <div class="text-stone-200">Dùng <b class="text-sky-300">💎 Kim Cương</b> để mua quân nhu, bảo vật và đặc quyền vĩnh viễn.</div>
+          <div class="px-2.5 py-1 rounded-lg bg-sky-950/80 border border-sky-400/50 text-sky-300 font-extrabold shrink-0">💎 ${saveData.gems}</div>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          ${tabs.map(t => `<button data-shop-tab="${t.id}" class="px-2.5 py-1 rounded-lg border text-[11px] font-bold ${activeShopTab === t.id ? 'border-emerald-400 bg-emerald-950 text-emerald-200' : 'border-stone-700 bg-stone-800/80 text-stone-300'}">${t.label}</button>`).join('')}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[54vh] overflow-y-auto scroll-thin pr-1">
+          ${list.map(item => {
+            const isConsumable = item.cat === 'consumable';
+            const isPerm = item.cat === 'perm';
+            const count = isConsumable ? (saveData.shopInv[item.id] || 0) : 0;
+            const active = isConsumable ? (saveData.shopActive[item.id] !== false) : false;
+            const ownedPerm = (isPerm && saveData.shopPerms[item.id]) || (item.id === 'unlock_slot3' && saveData.heroSlot3Unlocked);
+            const canBuy = !ownedPerm && saveData.gems >= item.cost;
+            return `<div class="p-3 rounded-xl border ${ownedPerm ? 'border-emerald-500/50 bg-emerald-950/25' : 'border-stone-700 bg-stone-900/85'} flex flex-col justify-between gap-2">
+              <div class="space-y-1">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="font-bold text-amber-200 text-sm">${item.icon} ${item.name}</div>
+                  ${isConsumable ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${count > 0 ? 'bg-amber-900/70 text-amber-200 border border-amber-500/40' : 'bg-stone-800 text-stone-400'}">Đang có: x${count}</span>` : ''}
+                  ${ownedPerm ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-900/80 text-emerald-200 border border-emerald-400/50">✅ Đã Sở Hữu</span>` : ''}
+                </div>
+                <p class="text-[11px] text-stone-300 leading-relaxed">${item.desc}</p>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                ${isConsumable && count > 0 ? `<button data-shop-toggle="${item.id}" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${active ? 'border-emerald-400/60 bg-emerald-950/70 text-emerald-200' : 'border-stone-600 bg-stone-800 text-stone-400'}">${active ? '✅ Tự dùng khi xuất trận' : '⏸️ Chờ dùng'}</button>` : '<span></span>'}
+                ${ownedPerm
+                  ? `<button disabled class="px-3 py-1.5 rounded-lg bg-stone-800 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold">Đã Kích Hoạt</button>`
+                  : `<button data-shop-buy="${item.id}" class="${canBuy ? 'btn-gold' : 'bg-stone-800 text-stone-400 border border-stone-700'} px-3 py-1.5 rounded-lg text-[11px] font-bold shrink-0">💎 ${item.cost} Mua</button>`
+                }
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    `);
+    document.querySelectorAll('[data-shop-tab]').forEach(b => b.addEventListener('click', () => {
+      activeShopTab = b.dataset.shopTab;
+      showShopModal();
+    }));
+    document.querySelectorAll('[data-shop-toggle]').forEach(b => b.addEventListener('click', () => {
+      const id = b.dataset.shopToggle;
+      saveData.shopActive[id] = !(saveData.shopActive[id] !== false);
+      persistSave();
+      showShopModal();
+    }));
+    document.querySelectorAll('[data-shop-buy]').forEach(b => b.addEventListener('click', () => {
+      const item = SHOP_CATALOG.find(x => x.id === b.dataset.shopBuy);
+      if (!item) return;
+      if (saveData.gems < item.cost) { showToast('💎 Không đủ Kim Cương!'); return; }
+      if (item.id === 'unlock_slot3' && saveData.heroSlot3Unlocked) return;
+      if (item.cat === 'perm' && saveData.shopPerms[item.id]) return;
+
+      saveData.gems -= item.cost;
+      try { SFX.play('upgrade'); } catch (e) {}
+
+      if (item.cat === 'consumable') {
+        saveData.shopInv[item.id] = (saveData.shopInv[item.id] || 0) + 1;
+        saveData.shopActive[item.id] = true;
+        showToast(`${item.icon} Đã mua ${item.name}! (Đang có x${saveData.shopInv[item.id]})`);
+      } else if (item.id === 'unlock_slot3') {
+        saveData.heroSlot3Unlocked = true;
+        showToast('👑 Đã mở khóa Ô Tướng Thứ 3!');
+      } else if (item.cat === 'perm') {
+        saveData.shopPerms[item.id] = true;
+        showToast(`${item.icon} Đã kích hoạt vĩnh viễn ${item.name}!`);
+      } else if (item.id === 'relic_chest') {
+        const unowned = RELICS.filter(r => !(saveData.relicLevels[r.id] > 0));
+        if (unowned.length) {
+          const picked = unowned[Math.floor(Math.random() * unowned.length)];
+          saveData.relicLevels[picked.id] = 1;
+          showToast(`🎁 Nhận Bảo Vật mới: ${picked.icon} ${picked.name}!`);
+        } else {
+          const picked = RELICS[Math.floor(Math.random() * RELICS.length)];
+          saveData.relicLevels[picked.id] = Math.min(5, (saveData.relicLevels[picked.id] || 1) + 1);
+          showToast(`🎁 Nâng cấp Bảo Vật: ${picked.icon} ${picked.name} (Cấp ${saveData.relicLevels[picked.id]})!`);
+        }
+      } else if (item.id === 'hero_star_pack') {
+        const leadId = (saveData.activeHeroes && saveData.activeHeroes[0]) || 'tran_hung_dao';
+        const leadHero = HEROES_LIST.find(h => h.id === leadId) || HEROES_LIST[0];
+        const curStar = saveData.heroStars[leadId] || 1;
+        if (curStar < 5) {
+          saveData.heroStars[leadId] = curStar + 1;
+          showToast(`⭐ ${leadHero.name} thăng lên ${curStar + 1} Sao!`);
+        } else {
+          saveData.heroLevels[leadId] = (saveData.heroLevels[leadId] || 1) + 2;
+          showToast(`⭐ ${leadHero.name} đã đạt 5⭐, thưởng +2 Cấp (Cấp ${saveData.heroLevels[leadId]})!`);
+        }
+      } else if (item.id === 'lao_ngoc_khanh') {
+        const active = (saveData.activeHeroes && saveData.activeHeroes.length) ? saveData.activeHeroes : ['tran_hung_dao', 'ly_thuong_kiet'];
+        active.forEach(hid => { saveData.heroLevels[hid] = (saveData.heroLevels[hid] || 1) + 1; });
+        showToast(`🔱 Lao Ngọc Khánh! Toàn bộ ${active.length} Tướng xuất trận tăng +1 Cấp!`);
+      } else if (item.id === 'mon_ha_sanh_an') {
+        const upgradable = GAME_DATA.TECHS.filter(t => (saveData.techs[t.id] || 0) < t.max);
+        if (upgradable.length) {
+          const picked = upgradable[Math.floor(Math.random() * upgradable.length)];
+          saveData.techs[picked.id] = (saveData.techs[picked.id] || 0) + 1;
+          showToast(`🏅 Ấn Môn Hạ Sảnh! Nâng ${picked.icon} ${picked.name} lên Cấp ${saveData.techs[picked.id]}!`);
+        } else {
+          saveData.gems += 150;
+          showToast('🏅 Toàn bộ Công Nghệ đã tối đa! Hoàn lại 150 💎!');
+        }
+      } else if (item.id === 'recruit_hero') {
+        const locked = HEROES_LIST.filter(h => !(saveData.heroLevels[h.id] > 0));
+        if (locked.length) {
+          const picked = locked[Math.floor(Math.random() * locked.length)];
+          saveData.heroLevels[picked.id] = 1;
+          saveData.heroStars[picked.id] = Math.max(1, saveData.heroStars[picked.id] || 1);
+          showToast(`📜 Chiêu mộ thành công Danh Tướng: ${picked.name}!`);
+        } else {
+          const leadId = (saveData.activeHeroes && saveData.activeHeroes[0]) || 'tran_hung_dao';
+          saveData.heroLevels[leadId] = (saveData.heroLevels[leadId] || 1) + 3;
+          saveData.gems += 100;
+          showToast('📜 Đã đủ 36 Tướng! Thưởng +3 Cấp đội trưởng & hoàn 100 💎!');
+        }
+      }
+
+      persistSave();
+      updateHUD();
+      renderIntroMapsAndHeroes();
+      showShopModal();
+    }));
+  }
+
   let activeTechCat = 'all';
   function showTechModal() {
     const cats = [
@@ -12900,6 +13119,8 @@ ${(() => {
     if (bSet) bSet.textContent = en ? '⚙️ Settings' : '⚙️ Cài Đặt';
     const bHer = document.getElementById('btn-intro-pick-heroes');
     if (bHer) bHer.textContent = en ? `👑 Heroes (${HEROES_LIST.length})` : `👑 Đổi Tướng (${HEROES_LIST.length})`;
+    const bShop = document.getElementById('btn-intro-shop');
+    if (bShop) bShop.textContent = en ? '🛒 Shop' : '🛒 Cửa Hàng';
   }
   function showHelpModal() {
     openModal('Cài Đặt & Hướng Dẫn', `
@@ -13327,7 +13548,7 @@ NOTIFY pgrst, 'reload schema';`;
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     resizeCanvas(); renderIntroMapsAndHeroes(); resetBattle(); state.paused = true; requestAnimationFrame(loop);
-    document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.unlockSync(); SFX.play('skill'); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); handleRotateOrResize(); });
+    document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.unlockSync(); SFX.play('skill'); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); applyShopBattleBuffs(); handleRotateOrResize(); });
     document.getElementById('btn-intro-pick-heroes').addEventListener('click', showHeroesModal);
     document.getElementById('btn-ios-pwa-guide')?.addEventListener('click', showPwaInstallModal);
     document.getElementById('btn-intro-settings')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} showHelpModal(); });
@@ -13354,6 +13575,7 @@ NOTIFY pgrst, 'reload schema';`;
     document.getElementById('btn-help-modal')?.addEventListener('click', showHelpModal);
     document.getElementById('btn-intro-tech')?.addEventListener('click', showTechModal);
     document.getElementById('btn-intro-achieve')?.addEventListener('click', showAchieveModal);
+    document.getElementById('btn-intro-shop')?.addEventListener('click', showShopModal);
     document.getElementById('btn-battle-settings')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} showHelpModal(); });
     document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
     document.addEventListener('selectstart', e => { if (!e.target.closest('input, textarea')) e.preventDefault(); });
