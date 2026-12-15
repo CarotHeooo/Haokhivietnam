@@ -637,7 +637,7 @@
           } else if (state.started && bIdx % 8 === 0) {
             this.drum(0.06, true);
           }
-        }, 40);
+        }, (typeof coolMode !== 'undefined' && coolMode) ? 110 : 45);
       }
     },
     musicNote(freq, dur, type = 'triangle', vol = 0.07, endFreq = null) {
@@ -10772,7 +10772,7 @@
   }
   function getEffectiveDpr() {
     const raw = window.devicePixelRatio || 1;
-    return coolMode ? Math.min(raw, 1.35) : Math.min(raw, 2);
+    return coolMode ? Math.min(raw, 1.0) : Math.min(raw, 2);
   }
   const _glowCache = {};
   function getGlowSprite(kind) {
@@ -10847,7 +10847,7 @@
       ctx.drawImage(getStaticTerrainCanvas(map), 0, 0);
     }
     drawMapTerrain(map);
-    drawCloudShadows();
+    if (!coolMode) drawCloudShadows();
     drawTowerPads(map);
     // Tower Synergy Links
     ctx.save(); ctx.strokeStyle = 'rgba(250, 204, 21, 0.35)'; ctx.lineWidth = 2; ctx.setLineDash([5, 5]);
@@ -12338,7 +12338,7 @@
           <button id="btn-settings-home" class="btn-crimson px-3 py-2.5 rounded-xl text-xs font-bold">🏠 Về Trang Chủ</button>` : ''}
           <button id="btn-settings-mute" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.muted ? '🔇 Đang Tắt Tiếng' : '🔊 Âm Thanh: Bật'}</button>
           <button id="btn-settings-music" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold">${SFX.musicEnabled ? '🎵 Nhạc Nền: Bật' : '🎵 Nhạc Nền: Tắt'}</button>
-          <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold col-span-2">${coolMode ? '❄️ Chế độ Mát Máy (iPhone/Pin): BẬT (36 FPS • 1.5x)' : '🔥 Chế độ Đồ Họa Cao: BẬT (60 FPS • 2x)'}</button>
+          <button id="btn-settings-cool" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border ${coolMode ? 'border-sky-400/70 text-sky-200' : 'border-amber-500/40'} text-xs font-bold col-span-2">${coolMode ? '❄️ Chế độ Mát Máy (iPhone/Pin): BẬT (24 FPS • 1.0x)' : '🔥 Chế độ Đồ Họa Cao: BẬT (60 FPS • 2x)'}</button>
         </div>
         <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2">
           <div class="flex items-center justify-between gap-2 text-[11px] text-amber-200 pb-1 border-b border-stone-800"><span>🎼 Đang phát:</span><span class="font-bold truncate max-w-[180px]">${SFX.getActiveTrack().name}</span></div>
@@ -12610,7 +12610,7 @@ NOTIFY pgrst, 'reload schema';`;
       return;
     }
     _introRendered = false;
-    const targetMs = state.paused ? 120 : (coolMode ? 32 : 16);
+    const targetMs = state.paused ? 200 : (coolMode ? (state.waveActive ? 42 : 100) : 16);
     if (lastFrameTs && (ts - lastFrameTs) < targetMs) return;
     lastFrameTs = ts;
     const dt = lastTs ? Math.min(0.1, (ts - lastTs) / 1000) : 0;
