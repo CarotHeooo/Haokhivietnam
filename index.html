@@ -234,7 +234,7 @@
   </div>
 
   <!-- Lời Thoại Danh Tướng (Compact Non-Blocking Banner) -->
-  <div id="dialogue-banner" class="hidden fixed top-[58px] sm:top-[64px] left-1/2 -translate-x-1/2 z-20 w-[88%] max-w-md pointer-events-none transition-opacity duration-200">
+  <div id="dialogue-banner" class="hidden fixed bottom-[138px] sm:bottom-[86px] left-2 sm:left-3 z-20 w-[90%] sm:w-[46%] max-w-[390px] pointer-events-none transition-opacity duration-200">
     <div class="parchment-box rounded-xl px-2.5 py-1.5 flex items-center gap-2.5 shadow-lg">
       <img id="dlg-portrait" src="" alt="Danh Tướng" class="w-9 h-11 rounded-lg object-cover portrait-frame shrink-0" />
       <div class="flex-1 min-w-0">
@@ -9744,12 +9744,14 @@
 
   function triggerHeroDialogue(category, specificHero = null) {
     if (category !== 'miniboss' && category !== 'boss') return;
-    const pool = specificHero ? [specificHero] : state.heroes.filter(h => h.deadTimer <= 0);
+    const alive = state.heroes.filter(h => h.deadTimer <= 0);
+    const pool = specificHero ? [specificHero] : (alive.length ? alive : state.heroes);
     if (!pool.length) return;
-    const h = pool[Math.floor(Math.random() * pool.length)];
+    const waveIdx = Math.max(0, Math.floor((state.wave || 5) / 5) - 1);
+    const h = specificHero || pool[waveIdx % pool.length];
     const qKey = category === 'boss' ? 'skill' : 'start';
-    const arr = (h.quotes && h.quotes[qKey]) || [];
-    if (!arr.length) return;
+    const fallbackQuotes = ['Toàn quân giữ vững trận địa!', 'Sát Thát! Không lùi một bước!'];
+    const arr = (h.quotes && h.quotes[qKey] && h.quotes[qKey].length) ? h.quotes[qKey] : fallbackQuotes;
     const chosen = arr[Math.floor(Math.random() * arr.length)];
     state.speechCooldown = 2;
     const dlg = document.getElementById('dialogue-banner');
@@ -10243,7 +10245,7 @@
     let rVal = (rKey && e.resist && typeof e.resist[rKey] === 'number') ? e.resist[rKey] : 0;
     if (e.resistBreakTimer > 0 && rVal > 0) rVal *= 0.5;
     const dmg = Math.max(1, Math.round(rawDmg * (ignoreArmor ? 1 : (1 - e.armor)) * (1 - rVal)));
-    if (e.shieldTimer > 0) { addFloatText(e.x, e.y - 24, '🛡️ Miễn Thương', '#cbd5e1'); return; }
+    if (e.shieldTimer > 0) { if (!e._shCd || state.time - e._shCd > 1.1) { e._shCd = state.time; addFloatText(e.x, e.y - 24, '🛡️ Miễn Thương', '#cbd5e1'); } return; }
     if (rVal >= 0.35 && (!e._resCd || state.time - e._resCd > 1.8)) { e._resCd = state.time; addFloatText(e.x, e.y - 28, '🛡️ Kháng Tháp', '#94a3b8'); }
     else if (rVal <= -0.25 && (!e._weakCd || state.time - e._weakCd > 1.8)) { e._weakCd = state.time; addFloatText(e.x, e.y - 28, '💥 Khắc Chế!', '#fb923c'); }
     e.hp -= dmg; e.revealed = true; e.hitFlash = 0.14; if (state.dps[source] !== undefined) state.dps[source] += dmg;
@@ -10441,15 +10443,22 @@
           t.cooldown = st.rate * (state.globalBuffTimer > 0 ? 0.72 : 1) * (hasSynergy ? 0.85 : 1);
           const mult = state.globalBuffTimer > 0 ? 1.35 : 1;
           if (t.type === 'lightning') {
-            let curr = target, hitSet = new Set([curr.id]), pts = [{ x: t.x, y: t.y - 35 }, { x: curr.x, y: curr.y - 10 }];
+            const orbY = t.y - (t.tier4 ? 72 : 58);
+            let curr = target, hitSet = new Set([curr.id]), pts = [{ x: t.x, y: orbY }, { x: curr.x, y: curr.y - 12 }];
             const dmg = st.dmg * mult * (curr.type === 'heavy' || curr.type === 'ram' ? (st.antiArmor || 1) : 1);
             damageEnemy(curr, dmg, true, false, 'towers', 'lightning');
             if (st.stun) curr.stunTimer = Math.max(curr.stunTimer || 0, st.stun);
+            state.effects.push({ type: 'ring', x: curr.x, y: curr.y - 10, r: 4, maxR: 26, color: '#7dd3fc', life: 0.26 });
             for (let c = 1; c < (st.chains || 2); c++) {
-              const nxt = state.enemies.find(e => e.hp > 0 && !hitSet.has(e.id) && dist(e, curr) <= 135);
-              if (!nxt) break; hitSet.add(nxt.id); pts.push({ x: nxt.x, y: nxt.y - 10 }); damageEnemy(nxt, dmg * 0.8, true, false, 'towers', 'lightning'); curr = nxt;
+              const nxt = state.enemies.find(e => e.hp > 0 && !hitSet.has(e.id) && dist(e, curr) <= 150);
+              if (!nxt) break;
+              hitSet.add(nxt.id);
+              pts.push({ x: nxt.x, y: nxt.y - 12 });
+              damageEnemy(nxt, dmg * 0.8, true, false, 'towers', 'lightning');
+              state.effects.push({ type: 'ring', x: nxt.x, y: nxt.y - 10, r: 3, maxR: 22, color: '#38bdf8', life: 0.24 });
+              curr = nxt;
             }
-            state.effects.push({ type: 'lightning', pts, color: '#38bdf8', life: 0.22 }); SFX.play('lightning');
+            state.effects.push({ type: 'lightning', pts, color: '#38bdf8', life: 0.38, maxLife: 0.38 }); SFX.play('lightning');
           } else if (t.type === 'sword' && st.multi) {
             state.enemies.filter(e => e.hp > 0 && dist(e, t) <= st.range).slice(0, st.multi).forEach(tg => {
               state.projectiles.push({ type: 'sword', x: t.x, y: t.y - 34, prevX: t.x, prevY: t.y - 34, tx: tg.x, ty: tg.y - 10, targetId: tg.id, speed: 520, dmg: st.dmg * mult, splash: 0, pierce: true });
@@ -10645,8 +10654,8 @@
       if (e.sealShieldTimer > 0) e.sealShieldTimer -= dt;
       if (e.resistBreakTimer > 0) e.resistBreakTimer -= dt;
       if (e.slowTimer > 0) e.slowTimer -= dt; else e.slowFactor = 0;
+      if (e.shieldTimer > 0) e.shieldTimer = Math.max(0, e.shieldTimer - dt);
       if (e.stunTimer > 0) { e.stunTimer -= dt; continue; }
-      if (e.shieldTimer > 0) e.shieldTimer -= dt;
       if (e.burnTimer > 0) { e.burnTimer -= dt; e.hp -= 18 * dt; if (e.hp <= 0) { damageEnemy(e, 1, true); continue; } }
 
       if (e.drumBoostTimer > 0) e.drumBoostTimer -= dt;
@@ -11565,9 +11574,28 @@
         ctx.beginPath(); ctx.moveTo(-6, 0); ctx.lineTo(reach, 0); ctx.stroke();
         ctx.fillStyle = ef.core || '#ffffff';
         ctx.beginPath(); ctx.moveTo(reach + 10, 0); ctx.lineTo(reach - 6, -5); ctx.lineTo(reach - 6, 5); ctx.closePath(); ctx.fill();
-      } else if (ef.type === 'lightning' && ef.pts) {
-        ctx.strokeStyle = ef.color; ctx.lineWidth = 3.5; ctx.beginPath();
-        ef.pts.forEach((pt, idx) => idx ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.stroke();
+      } else if (ef.type === 'lightning' && ef.pts && ef.pts.length >= 2) {
+        const jagPts = [ef.pts[0]];
+        for (let i = 0; i < ef.pts.length - 1; i++) {
+          const a = ef.pts[i], b = ef.pts[i + 1];
+          const segs = 4;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          const len = Math.hypot(dx, dy) || 1;
+          const nx = -dy / len, ny = dx / len;
+          for (let s = 1; s < segs; s++) {
+            const tFrac = s / segs;
+            const jitter = Math.sin((i * 7 + s * 13) + performance.now() * 0.04) * 11;
+            jagPts.push({ x: a.x + dx * tFrac + nx * jitter, y: a.y + dy * tFrac + ny * jitter });
+          }
+          jagPts.push(b);
+        }
+        ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+        ctx.strokeStyle = 'rgba(14, 165, 233, 0.45)'; ctx.lineWidth = 9;
+        ctx.beginPath(); jagPts.forEach((pt, idx) => idx ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.stroke();
+        ctx.strokeStyle = ef.color || '#38bdf8'; ctx.lineWidth = 4;
+        ctx.beginPath(); jagPts.forEach((pt, idx) => idx ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.stroke();
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.7;
+        ctx.beginPath(); jagPts.forEach((pt, idx) => idx ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y)); ctx.stroke();
       } else if (ef.type === 'shockwave') {
         const g = ctx.createRadialGradient(ef.x, ef.y, ef.r * 0.4, ef.x, ef.y, Math.max(1, ef.r));
         g.addColorStop(0, 'rgba(251,146,60,0)'); g.addColorStop(0.75, 'rgba(249,115,22,0.45)'); g.addColorStop(1, 'rgba(254,240,138,0.9)');
