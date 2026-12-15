@@ -10521,8 +10521,9 @@
     saveData.victories++; saveData.winStreak = (saveData.winStreak || 0) + 1; saveData.gems += (state.mode === 'hardcore' ? 210 : 120);
     const m = currentMap();
     saveData.mapStars[m.id] = Math.max(saveData.mapStars[m.id] || 0, stars);
+    const nextStage = STAGES.find(s => s.num === m.num + 1) || null;
     let justUnlockedNext = null;
-    if (m.num >= (saveData.unlockedStage || 1) && m.num < STAGES.length) { saveData.unlockedStage = m.num + 1; justUnlockedNext = STAGES.find(s => s.num === m.num + 1); }
+    if (m.num >= (saveData.unlockedStage || 1) && m.num < STAGES.length) { saveData.unlockedStage = m.num + 1; justUnlockedNext = nextStage; }
     let eraBonusInfo = null;
     if (!saveData.eraMilestonesClaimed) saveData.eraMilestonesClaimed = {};
     const eraStages = STAGES.filter(s => s.eraGroup === m.eraGroup);
@@ -10534,20 +10535,37 @@
       const eraObj = ERAS.find(e => e.num === m.eraGroup);
       eraBonusInfo = { title: eraObj ? eraObj.title : ('Giai Đoạn ' + m.eraGroup), reward: eReward };
     }
+    const nextDoc = nextStage ? getStageDoctrine(nextStage.num) : null;
+    const nextCounters = nextStage ? HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === nextStage.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ') : '';
     persistSave(); SFX.play('victory'); triggerHaptic([40, 30, 75]); triggerHeroDialogue('win');
     openModal('🏆 ĐẠI THẮNG NON SÔNG!', `
-      <div class="text-center space-y-3">
+      <div class="text-center space-y-2.5">
         <div class="text-3xl">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
         <p class="text-sm text-amber-200 font-semibold">Đã bảo vệ vững chắc ${m.name} (${m.era})!</p>
         ${eraBonusInfo ? `<p class="text-xs text-yellow-300 font-bold bg-amber-950/70 border border-amber-400/50 rounded-xl py-1.5 px-2">🏆 Hoàn Thành Giai Đoạn ${eraBonusInfo.title}: +${eraBonusInfo.reward} 💎!</p>` : ''}
         ${justUnlockedNext ? `<p class="text-xs text-emerald-300 font-bold">🔓 Đã mở khóa Màn ${justUnlockedNext.num}: ${justUnlockedNext.name}!</p>` : ''}
         <p class="text-xs text-stone-300">Thưởng: <strong>+${state.mode === 'hardcore' ? 210 : 120} 💎</strong> • Chuỗi thắng: ${saveData.winStreak}🔥!</p>
         <div class="p-2 rounded-xl bg-stone-900/90 border border-stone-700 text-[11px] text-stone-300">📊 Sát thương: Tháp <strong>${Math.round(state.dps.towers)}</strong> • Tướng <strong>${Math.round(state.dps.heroes)}</strong> • Lính <strong>${Math.round(state.dps.troops)}</strong> • Thành <strong>${Math.round(state.dps.citadel)}</strong></div>
-        <div class="flex gap-2 justify-center">
-          <button id="btn-replay" class="btn-gold px-5 py-2 rounded-xl text-sm">🔄 Chơi Lại</button>
-          <button id="btn-vic-home" class="px-5 py-2 rounded-xl bg-stone-800 border border-amber-500/40 text-sm font-bold">🏠 Chọn Màn Tiếp</button>
+        ${nextStage ? `
+        <div class="p-2.5 rounded-xl bg-stone-900/95 border border-amber-500/45 text-left space-y-1 text-[11px]">
+          <div class="font-bold text-amber-300">🗺️ Màn Tiếp Theo — Màn ${nextStage.num}: ${nextStage.name} (${nextStage.era})</div>
+          <div class="text-stone-300">${nextStage.brief}</div>
+          <div class="text-rose-300">⚔️ Lối đánh địch: ${nextDoc.title} — ${nextDoc.hint}</div>
+          <div class="text-emerald-300">🎯 Nhiệm vụ: ${nextStage.mission}${nextCounters ? ` • <span class="text-sky-300">Khắc chế Boss: ${nextCounters}</span>` : ''}</div>
+        </div>` : '<p class="text-xs text-yellow-300 font-bold">🎉 Bạn đã chinh phục toàn bộ 50 Chiến Trường Lịch Sử Đại Việt!</p>'}
+        <div class="flex flex-wrap gap-2 justify-center pt-1">
+          ${nextStage ? `<button id="btn-next-stage" class="btn-gold px-5 py-2 rounded-xl text-sm font-bold shadow-lg">➡️ Màn Tiếp Theo (Màn ${nextStage.num})</button>` : ''}
+          <button id="btn-replay" class="px-4 py-2 rounded-xl bg-stone-800 border border-amber-500/40 text-amber-200 text-sm font-bold">🔄 Chơi Lại</button>
+          <button id="btn-vic-home" class="px-4 py-2 rounded-xl bg-stone-800 border border-stone-600 text-stone-200 text-sm font-bold">🏠 Trang Chủ</button>
         </div>
       </div>`);
+    document.getElementById('btn-next-stage')?.addEventListener('click', () => {
+      if (!nextStage) return;
+      state.mapId = nextStage.id;
+      closeModal();
+      resetBattle();
+      handleRotateOrResize();
+    });
     document.getElementById('btn-replay').addEventListener('click', () => { closeModal(); resetBattle(); });
     document.getElementById('btn-vic-home').addEventListener('click', () => { closeModal(); returnToHome(); });
   }
