@@ -345,83 +345,374 @@
      ========================================================= */
   function triggerHaptic(pat) { if (!SFX.muted && navigator.vibrate) { try { navigator.vibrate(pat); } catch (e) {} } }
   const SFX = {
-    ctx: null, muted: false, musicEnabled: true, voiceEnabled: false, musicVol: 1.0, sfxVol: 1.0, bgTimer: null, step: 0,
+    ctx: null, muted: false, musicEnabled: true, voiceEnabled: false,
+    musicVol: 1.0, sfxVol: 1.0, bgTimer: null, step: 0,
+    musicTrackMode: 'auto', currentTrackTitle: 'Hùng Ca Lạc Hồng',
+    musicBus: null, sfxBus: null, reverbSend: null, _unlocked: false,
+    EPIC_TRACKS: [
+      {
+        id: 'track_1', era: 1, name: 'Hùng Ca Lạc Hồng (Hồng Bàng – Âu Lạc)',
+        tempoMs: 255, root: 146.83, // D3
+        scale: [293.66, 329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99],
+        melody: [0,2,3,5, 4,3,2,-1, 3,5,6,5, 4,3,2,-1, 0,3,2,4, 5,6,7,5, 4,3,2,1, 0,2,0,-1],
+        chords: [[0,2,3],[1,3,4],[2,4,5],[0,2,3]],
+        bass: [0,-1,0,2, 3,-1,2,0, 1,-1,1,3, 0,-1,2,0],
+        leadType: 'flute', drumStyle: 'bronze', gongOnBar: true
+      },
+      {
+        id: 'track_2', era: 2, name: 'Lửa Mê Linh (Khởi Nghĩa Hai Bà Trưng)',
+        tempoMs: 225, root: 130.81, // C3
+        scale: [261.63, 293.66, 311.13, 392.00, 440.00, 523.25, 587.33, 622.25],
+        melody: [0,0,2,3, 5,3,2,-1, 3,5,6,5, 3,2,0,-1, 5,6,7,5, 6,5,3,2, 3,5,3,2, 0,2,0,-1],
+        chords: [[0,2,3],[2,3,5],[1,3,4],[0,2,3]],
+        bass: [0,0,2,0, 3,3,2,0, 1,1,3,2, 0,2,3,0],
+        leadType: 'plucked', drumStyle: 'march', gongOnBar: true
+      },
+      {
+        id: 'track_3', era: 3, name: 'Sóng Bạch Đằng 938 (Ngô – Đinh – Tiền Lê)',
+        tempoMs: 235, root: 164.81, // E3
+        scale: [329.63, 369.99, 392.00, 440.00, 493.88, 587.33, 659.25, 739.99],
+        melody: [0,2,4,5, 6,4,2,-1, 4,5,6,7, 6,4,2,-1, 2,4,5,4, 2,1,0,-1, 4,6,5,4, 2,1,0,-1],
+        chords: [[0,2,4],[3,4,6],[2,4,5],[0,2,4]],
+        bass: [0,-1,4,2, 0,-1,3,4, 2,-1,4,5, 0,2,4,0],
+        leadType: 'brass', drumStyle: 'march', gongOnBar: true
+      },
+      {
+        id: 'track_4', era: 4, name: 'Nam Quốc Sơn Hà (Nhà Lý – Phá Tống)',
+        tempoMs: 245, root: 146.83, // D3
+        scale: [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99],
+        melody: [0,3,4,5, 5,4,3,-1, 4,5,6,5, 4,3,2,-1, 5,6,7,6, 5,4,3,4, 5,3,2,1, 0,3,0,-1],
+        chords: [[0,2,3],[3,4,5],[1,3,4],[0,2,3]],
+        bass: [0,-1,3,0, 4,-1,3,2, 1,-1,4,3, 0,3,2,0],
+        leadType: 'flute', drumStyle: 'bronze', gongOnBar: true
+      },
+      {
+        id: 'track_5', era: 5, name: 'Hào Khí Đông A (Nhà Trần – Sát Thát)',
+        tempoMs: 205, root: 130.81, // C3
+        scale: [261.63, 293.66, 349.23, 392.00, 466.16, 523.25, 587.33, 698.46],
+        melody: [0,3,3,4, 5,6,5,3, 4,3,2,0, 3,4,3,-1, 5,5,6,7, 6,5,4,3, 4,5,3,2, 0,3,0,-1],
+        chords: [[0,3,4],[2,3,5],[4,5,6],[0,3,4]],
+        bass: [0,0,3,0, 4,4,3,2, 2,2,4,3, 0,3,4,0],
+        leadType: 'brass', drumStyle: 'cavalry', gongOnBar: true
+      },
+      {
+        id: 'track_6', era: 6, name: 'Bình Ngô Đại Cáo (Lam Sơn – Hậu Lê)',
+        tempoMs: 250, root: 123.47, // B2
+        scale: [246.94, 293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25],
+        melody: [0,1,2,4, 5,4,2,-1, 3,4,5,6, 5,4,2,-1, 5,6,7,5, 4,2,1,0, 2,4,3,2, 1,0,0,-1],
+        chords: [[0,2,3],[1,3,4],[2,4,5],[0,2,3]],
+        bass: [0,-1,2,3, 1,-1,3,4, 2,-1,4,3, 0,2,3,0],
+        leadType: 'plucked', drumStyle: 'bronze', gongOnBar: true
+      },
+      {
+        id: 'track_7', era: 7, name: 'Thần Tốc Tây Sơn (Ngọc Hồi – Đống Đa)',
+        tempoMs: 192, root: 146.83, // D3
+        scale: [293.66, 349.23, 392.00, 440.00, 523.25, 587.33, 698.46, 783.99],
+        melody: [0,2,3,5, 5,6,7,5, 4,3,2,3, 5,3,2,-1, 5,5,7,6, 5,4,3,2, 3,5,4,3, 2,0,0,-1],
+        chords: [[0,2,3],[3,4,5],[1,2,4],[0,2,3]],
+        bass: [0,0,2,3, 4,4,3,2, 1,1,3,2, 0,3,2,0],
+        leadType: 'brass', drumStyle: 'cavalry', gongOnBar: true
+      },
+      {
+        id: 'track_8', era: 8, name: 'Hồn Thiêng Non Sông (Biên Cương & Hải Đảo)',
+        tempoMs: 220, root: 164.81, // E3
+        scale: [329.63, 392.00, 440.00, 493.88, 587.33, 659.25, 783.99, 880.00],
+        melody: [0,3,4,5, 7,6,5,4, 3,4,5,3, 2,1,0,-1, 5,6,7,5, 6,5,4,3, 4,5,3,2, 0,3,0,-1],
+        chords: [[0,3,4],[2,4,5],[1,3,4],[0,3,4]],
+        bass: [0,0,3,4, 2,2,4,3, 1,1,3,2, 0,3,4,0],
+        leadType: 'flute', drumStyle: 'march', gongOnBar: true
+      },
+      {
+        id: 'track_9', era: 9, name: 'Huyết Chiến Đại Tướng (Nhạc Boss Sử Thi)',
+        tempoMs: 182, root: 110.00, // A2
+        scale: [220.00, 246.94, 261.63, 329.63, 349.23, 440.00, 493.88, 523.25],
+        melody: [0,0,2,3, 4,3,2,0, 3,5,6,5, 4,3,2,-1, 5,5,7,6, 5,4,3,2, 4,3,2,1, 0,2,0,-1],
+        chords: [[0,2,3],[4,5,6],[1,2,4],[0,2,3]],
+        bass: [0,0,0,3, 4,4,3,2, 1,1,2,3, 0,3,2,0],
+        leadType: 'brass', drumStyle: 'boss', gongOnBar: true
+      },
+      {
+        id: 'track_10', era: 10, name: 'Khải Hoàn Ca Đại Việt (Sảnh & Đại Thắng)',
+        tempoMs: 265, root: 146.83, // D3
+        scale: [293.66, 329.63, 369.99, 440.00, 493.88, 587.33, 659.25, 739.99],
+        melody: [0,2,3,5, 6,5,4,3, 2,3,5,4, 3,2,1,-1, 3,5,6,7, 6,5,4,3, 4,5,3,2, 0,3,0,-1],
+        chords: [[0,2,3],[2,4,5],[1,3,4],[0,2,3]],
+        bass: [0,-1,3,-1, 2,-1,4,-1, 1,-1,3,-1, 0,-1,2,0],
+        leadType: 'plucked', drumStyle: 'bronze', gongOnBar: false
+      }
+    ],
+    syncGains() {
+      if (!this.ctx) return;
+      const now = this.ctx.currentTime;
+      if (this.musicBus) {
+        const mTarget = (this.muted || !this.musicEnabled) ? 0 : Math.max(0, Math.min(1.5, this.musicVol));
+        this.musicBus.gain.setTargetAtTime(mTarget, now, 0.04);
+      }
+      if (this.sfxBus) {
+        const sTarget = this.muted ? 0 : Math.max(0, Math.min(1.5, this.sfxVol));
+        this.sfxBus.gain.setTargetAtTime(sTarget, now, 0.02);
+      }
+    },
+    getActiveTrack() {
+      if (this.musicTrackMode && this.musicTrackMode !== 'auto') {
+        const found = this.EPIC_TRACKS.find(t => t.id === this.musicTrackMode);
+        if (found) return found;
+      }
+      if (!state.started) return this.EPIC_TRACKS[9]; // Khai Hoan Ca
+      const isBoss = state.waveActive && (state.wave === 5 || state.wave === 10 || state.wave === 15 || state.wave === 20);
+      if (isBoss) return this.EPIC_TRACKS[8]; // Huyet Chien Dai Tuong
+      const mapObj = (typeof currentMap === 'function') ? currentMap() : null;
+      const era = Math.max(1, Math.min(8, (mapObj && mapObj.eraGroup) ? mapObj.eraGroup : 1));
+      return this.EPIC_TRACKS[era - 1] || this.EPIC_TRACKS[0];
+    },
+    setupUnlockListeners() {
+      if (this._unlocked) return;
+      this._unlocked = true;
+      const unlock = () => {
+        this.init();
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+      };
+      ['pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+        window.addEventListener(ev, unlock, { once: true, passive: true });
+      });
+    },
     init() {
       if (!this.ctx) {
         const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) this.ctx = new AC();
+        if (AC) {
+          this.ctx = new AC();
+          const comp = this.ctx.createDynamicsCompressor();
+          comp.threshold.value = -14; comp.knee.value = 18; comp.ratio.value = 4;
+          comp.attack.value = 0.005; comp.release.value = 0.2;
+          comp.connect(this.ctx.destination);
+          this.masterComp = comp;
+
+          // Warm Music Bus (Lowpass + Soft Echo Reverb)
+          this.musicBus = this.ctx.createGain();
+          const musicLP = this.ctx.createBiquadFilter();
+          musicLP.type = 'lowpass'; musicLP.frequency.value = 4400; musicLP.Q.value = 0.7;
+          this.musicBus.connect(musicLP);
+          musicLP.connect(comp);
+
+          // Subtle Citadel Echo Send
+          const delay = this.ctx.createDelay(0.5);
+          delay.delayTime.value = 0.19;
+          const fb = this.ctx.createGain(); fb.gain.value = 0.24;
+          const revLP = this.ctx.createBiquadFilter(); revLP.type = 'lowpass'; revLP.frequency.value = 1700;
+          const revOut = this.ctx.createGain(); revOut.gain.value = 0.34;
+          delay.connect(revLP); revLP.connect(fb); fb.connect(delay);
+          revLP.connect(revOut); revOut.connect(this.musicBus);
+          this.reverbSend = delay;
+
+          // SFX Bus
+          this.sfxBus = this.ctx.createGain();
+          this.sfxBus.connect(comp);
+          this.syncGains();
+        }
       }
       if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
       if (!this.bgTimer) {
-        // 25 Distinct Stage Soundtracks (unique pentatonic modes, motifs, instruments & tempos)
-        const SCALES = [
-          [293.66, 329.63, 392.00, 440.00, 493.88, 587.33], // Bac Bo
-          [261.63, 311.13, 349.23, 392.00, 466.16, 523.25], // Nam Ai minor
-          [329.63, 392.00, 440.00, 493.88, 587.33, 659.25], // Song nuoc
-          [246.94, 293.66, 329.63, 369.99, 440.00, 493.88], // Nui rung
-          [293.66, 349.23, 392.00, 440.00, 523.25, 587.33]  // Hao khi Dong A
-        ];
-        const MOTIFS = [
-          [0,1,2,3,2,1,0,-1, 3,4,5,4,3,2,1,-1],
-          [0,2,1,3,4,2,0,-1, 5,3,4,2,1,2,0,-1],
-          [2,3,5,3,2,1,2,-1, 4,5,3,2,1,0,1,-1],
-          [0,0,3,2,1,3,4,-1, 5,4,3,1,2,0,0,-1],
-          [5,4,3,2,3,4,5,-1, 3,2,1,0,1,2,3,-1]
-        ];
-        const STAGE_MUSIC = Array.from({ length: 50 }, (_, i) => {
-          const sc = SCALES[i % SCALES.length];
-          const mt = MOTIFS[Math.floor(i / 5) % MOTIFS.length];
-          const waveTypes = ['triangle', 'sine', 'sawtooth', 'triangle', 'square'];
-          const pitchShift = 0.90 + (i % 7) * 0.045;
-          const drumMod = 2 + (i % 3); // 2, 3, or 4 beat drum pulse
-          const tempoMs = 235 + ((i * 19) % 95);
-          return { sc, mt, timbre: waveTypes[i % waveTypes.length], pitchShift, drumMod, tempoMs, bassRoot: sc[0] * 0.5 * pitchShift };
-        });
         this._lastTick = 0;
         this.bgTimer = setInterval(() => {
           if (this.muted || !this.musicEnabled || !this.ctx || this.ctx.state !== 'running') return;
-          if (!state.started) return;
-          const mNum = Math.max(1, Math.min(50, currentMap().num || 1));
-          const theme = STAGE_MUSIC[mNum - 1];
+          if (state.paused) return;
+          const theme = this.getActiveTrack();
+          this.currentTrackTitle = theme.name;
+          const inCombat = state.started && state.waveActive && !state.gameOver;
+          const isBoss = inCombat && (state.wave === 5 || state.wave === 10 || state.wave === 15 || state.wave === 20);
+          const tempoMs = inCombat ? Math.max(155, Math.round(theme.tempoMs * (isBoss ? 0.86 : 0.92))) : Math.round(theme.tempoMs * 1.12);
           const nowMs = performance.now();
-          if (nowMs - this._lastTick < theme.tempoMs) return;
+          if (nowMs - this._lastTick < tempoMs) return;
           this._lastTick = nowMs;
-          const idx = this.step % 16;
+
+          const idx = this.step % 32;
+          const bIdx = this.step % 16;
           this.step++;
-          const inCombat = state.waveActive && !state.paused && !state.gameOver;
-          const isBoss = state.wave === 5 || state.wave === 10 || state.wave === 15 || state.wave === 20;
-          const degree = theme.mt[idx];
+          const stepSec = tempoMs / 1000;
+
+          // 1. Epic String Pad Chords every 8 steps (1 chord per bar)
+          if (idx % 8 === 0) {
+            const chord = theme.chords[Math.floor(idx / 8) % theme.chords.length];
+            const chordDur = stepSec * 7.8;
+            const padVol = inCombat ? 0.036 : 0.026;
+            chord.forEach((deg, ci) => {
+              const f = (theme.scale[deg % theme.scale.length] || 293.66) * (ci === 0 ? 0.5 : 1.0);
+              this.padNote(f, chordDur, padVol);
+            });
+            if (theme.gongOnBar && idx === 0 && (inCombat || !state.started)) {
+              this.gong(theme.root * 1.5, isBoss ? 0.085 : 0.048);
+            }
+          }
+
+          // 2. Heroic Lead Melody (Sao Truc / Dan Tranh / Ken Dong)
+          const degree = theme.melody[idx];
           if (degree >= 0) {
-            const octave = (inCombat && idx % 3 === 0) ? 1.5 : 1.0;
-            const note = theme.sc[degree % theme.sc.length] * theme.pitchShift * (octave === 1.5 ? 1 : 1);
-            const melFreq = inCombat ? note * 1.122 : note;
-            this.tone(melFreq, inCombat ? 0.22 : 0.34, theme.timbre, theme.timbre === 'sawtooth' || theme.timbre === 'square' ? 0.032 : (inCombat ? 0.072 : 0.052), melFreq * 0.996);
-            if (idx % 4 === 0) this.tone(melFreq * 2, 0.14, 'sine', 0.02);
+            const note = theme.scale[degree % theme.scale.length];
+            const leadVol = inCombat ? 0.095 : 0.068;
+            if (theme.leadType === 'flute') {
+              this.fluteNote(note, stepSec * 1.55, leadVol);
+            } else if (theme.leadType === 'plucked') {
+              this.pluckedNote(note, stepSec * 1.45, leadVol);
+            } else {
+              this.brassNote(note * (isBoss ? 1.0 : 1.0), stepSec * 1.35, inCombat ? leadVol : leadVol * 0.72);
+            }
+            if (inCombat && idx % 8 === 0) {
+              this.pluckedNote(note * 2, stepSec * 0.8, 0.035);
+            }
           }
-          if (idx % 4 === 0 || (inCombat && idx % 4 === 2)) {
-            const bFreq = theme.bassRoot * (idx % 8 === 4 ? 1.5 : 1.0);
-            this.tone(bFreq, 0.28, 'sine', 0.058);
+
+          // 3. Driving Bassline Ostinato
+          const bassDeg = theme.bass[bIdx];
+          if (bassDeg >= 0) {
+            const bFreq = (theme.scale[bassDeg % theme.scale.length] || theme.root * 2) * 0.5;
+            this.musicNote(bFreq, stepSec * 1.25, 'triangle', inCombat ? 0.09 : 0.052, bFreq * 0.992);
           }
-          if (inCombat && (idx % theme.drumMod === 0 || (isBoss && idx % 2 === 0))) {
-            this.drum(isBoss ? 0.125 : 0.09);
-          } else if (!inCombat && idx % 8 === 0) {
-            this.drum(0.05);
+
+          // 4. Layered Traditional War Percussion (Trong Dong & Phach)
+          if (inCombat) {
+            if (theme.drumStyle === 'boss') {
+              if (bIdx % 2 === 0) this.drum(bIdx % 4 === 0 ? 0.17 : 0.11, true);
+              if (bIdx % 4 === 2) this.snare(0.055);
+            } else if (theme.drumStyle === 'cavalry') {
+              if (bIdx % 4 === 0 || bIdx % 4 === 3) this.drum(bIdx % 4 === 0 ? 0.15 : 0.10, true);
+              if (bIdx % 4 === 2) this.snare(0.05);
+            } else if (theme.drumStyle === 'march') {
+              if (bIdx % 4 === 0 || bIdx % 8 === 6) this.drum(0.14, true);
+              if (bIdx % 4 === 2) this.snare(0.042);
+            } else {
+              if (bIdx % 4 === 0) this.drum(0.13, true);
+              if (bIdx % 8 === 4) this.snare(0.035);
+            }
+          } else if (state.started && bIdx % 8 === 0) {
+            this.drum(0.06, true);
           }
-        }, 45);
+        }, 40);
       }
     },
-    drum(vol = 0.1) {
+    musicNote(freq, dur, type = 'triangle', vol = 0.07, endFreq = null) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = type; osc.frequency.setValueAtTime(freq, now);
+        if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(this.musicBus);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    },
+    padNote(freq, dur, vol = 0.03) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass'; filter.frequency.setValueAtTime(920, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.25, dur * 0.25));
+        gain.gain.linearRampToValueAtTime(vol * 0.75, now + dur * 0.7);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(filter); filter.connect(gain); gain.connect(this.musicBus);
+        if (this.reverbSend && !(typeof coolMode !== 'undefined' && coolMode)) gain.connect(this.reverbSend);
+        osc.start(now); osc.stop(now + dur + 0.03);
+      } catch (e) {}
+    },
+    fluteNote(freq, dur, vol = 0.08) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq * 0.96, now);
+        osc.frequency.exponentialRampToValueAtTime(freq, now + 0.04);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain); gain.connect(this.musicBus);
+        if (this.reverbSend) gain.connect(this.reverbSend);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    },
+    pluckedNote(freq, dur, vol = 0.08) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(3200, now);
+        filter.frequency.exponentialRampToValueAtTime(650, now + dur);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(filter); filter.connect(gain); gain.connect(this.musicBus);
+        if (this.reverbSend) gain.connect(this.reverbSend);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    },
+    brassNote(freq, dur, vol = 0.075) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), filter = this.ctx.createBiquadFilter(), gain = this.ctx.createGain();
+        osc.type = 'sawtooth'; osc.frequency.setValueAtTime(freq, now);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(420, now);
+        filter.frequency.exponentialRampToValueAtTime(1950, now + 0.08);
+        filter.frequency.exponentialRampToValueAtTime(850, now + dur);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(vol, now + 0.045);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(filter); filter.connect(gain); gain.connect(this.musicBus);
+        if (this.reverbSend) gain.connect(this.reverbSend);
+        osc.start(now); osc.stop(now + dur + 0.02);
+      } catch (e) {}
+    },
+    gong(freq = 165, vol = 0.065) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        [1, 1.41, 1.73].forEach((ratio, idx) => {
+          const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+          osc.type = idx === 0 ? 'sine' : 'triangle';
+          osc.frequency.setValueAtTime(freq * ratio, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(vol / (idx + 1), now + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
+          osc.connect(gain); gain.connect(this.musicBus);
+          osc.start(now); osc.stop(now + 1.55);
+        });
+      } catch (e) {}
+    },
+    snare(vol = 0.045) {
+      if (this.muted || !this.ctx || !this.musicBus) return;
+      try {
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(120, now + 0.07);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+        osc.connect(gain); gain.connect(this.musicBus);
+        osc.start(now); osc.stop(now + 0.09);
+      } catch (e) {}
+    },
+    drum(vol = 0.12, isMusic = false) {
       if (this.muted || !this.ctx) return;
       try {
         const now = this.ctx.currentTime;
         const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(118, now);
-        osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
-        gain.gain.setValueAtTime(vol * (type === 'sine' && dur > 0.2 ? this.musicVol : this.sfxVol), now);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.connect(gain); gain.connect(this.ctx.destination);
-        osc.start(now); osc.stop(now + 0.19);
+        osc.frequency.setValueAtTime(128, now);
+        osc.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+        gain.gain.setValueAtTime(vol, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+        const dest = (isMusic && this.musicBus) ? this.musicBus : (this.sfxBus || this.ctx.destination);
+        osc.connect(gain); gain.connect(dest);
+        osc.start(now); osc.stop(now + 0.21);
       } catch (e) {}
     },
     tone(freq, dur, type = 'sine', vol = 0.08, endFreq = null) {
@@ -431,9 +722,9 @@
         const osc = this.ctx.createOscillator(), gain = this.ctx.createGain();
         osc.type = type; osc.frequency.setValueAtTime(freq, now);
         if (endFreq) osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + dur);
-        gain.gain.setValueAtTime(vol * (type === 'sine' && dur > 0.2 ? this.musicVol : this.sfxVol), now);
+        gain.gain.setValueAtTime(vol, now);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.connect(gain); gain.connect(this.sfxBus || this.ctx.destination);
         osc.start(now); osc.stop(now + dur);
       } catch (e) {}
     },
@@ -459,12 +750,13 @@
       else if (kind === 'elephant') { this.drum(0.16); this.tone(95, 0.25, 'sawtooth', 0.08, 65); }
       else if (kind === 'horse') { this.tone(180, 0.06, 'triangle', 0.05, 90); setTimeout(() => this.tone(160, 0.06, 'triangle', 0.05, 80), 70); }
       else if (kind === 'skill') { this.tone(523, 0.15, 'triangle', 0.11); setTimeout(() => this.tone(784, 0.22, 'triangle', 0.11), 80); }
-      else if (kind === 'ult') { [392, 523, 659, 784].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.08), i * 65)); }
-      else if (kind === 'victory') { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.28, 'triangle', 0.11), i * 90)); }
+      else if (kind === 'ult') { this.gong(146.8, 0.09); [392, 523, 659, 784].forEach((f, i) => setTimeout(() => this.tone(f, 0.22, 'sawtooth', 0.08), i * 65)); }
+      else if (kind === 'victory') { this.gong(196, 0.09); [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => this.tone(f, 0.28, 'triangle', 0.11), i * 90)); }
       else if (kind === 'hit') { this.tone(135, 0.09, 'sawtooth', 0.05, 50); }
       else if (kind === 'levelup') { [587, 740, 880].forEach((f, i) => setTimeout(() => this.tone(f, 0.15, 'sine', 0.09), i * 60)); }
     }
   };
+  SFX.setupUnlockListeners();
 
   /* =========================================================
      2. 15 INDEPENDENT HISTORICAL BATTLEFIELDS (NO DUPLICATES)
@@ -11500,6 +11792,8 @@
           <button id="btn-settings-voice" class="px-3 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-xs font-bold col-span-2">${SFX.voiceEnabled ? '🗣️ Giọng Tướng: Bật' : '🗣️ Giọng Tướng: Tắt'}</button>
         </div>
         <div class="p-3 rounded-xl bg-stone-900/80 border border-stone-700 space-y-2">
+          <div class="flex items-center justify-between gap-2 text-[11px] text-amber-200 pb-1 border-b border-stone-800"><span>🎼 Đang phát:</span><span class="font-bold truncate max-w-[180px]">${SFX.getActiveTrack().name}</span></div>
+          <div class="flex items-center justify-between gap-2"><span>🎶 Chọn Nhạc Nền:</span><select id="sel-music-track" class="w-44 rounded-lg bg-stone-950 border border-amber-500/40 px-2 py-1 text-[11px] text-amber-100"><option value="auto" ${SFX.musicTrackMode==='auto'?'selected':''}>✨ Tự động theo Thời Đại & Boss</option>${SFX.EPIC_TRACKS.map(t => `<option value="${t.id}" ${SFX.musicTrackMode===t.id?'selected':''}>${t.name}</option>`).join('')}</select></div>
           <div class="flex items-center justify-between gap-2"><span>🎵 Âm lượng Nhạc:</span><input id="rng-music-vol" type="range" min="0" max="100" value="${Math.round(SFX.musicVol*100)}" class="w-40 accent-amber-400" /></div>
           <div class="flex items-center justify-between gap-2"><span>⚔️ Âm lượng SFX:</span><input id="rng-sfx-vol" type="range" min="0" max="100" value="${Math.round(SFX.sfxVol*100)}" class="w-40 accent-amber-400" /></div>
           <div class="flex flex-wrap gap-1.5 pt-1">
@@ -11541,16 +11835,17 @@
       </div>`);
     document.getElementById('btn-settings-restart').addEventListener('click', () => { closeModal(); resetBattle(); showToast('🔄 Đã bắt đầu lại trận đấu!'); });
     document.getElementById('btn-settings-home').addEventListener('click', () => { closeModal(); returnToHome(); });
-    document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
-    document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; showHelpModal(); });
+    document.getElementById('btn-settings-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; showHelpModal(); });
+    document.getElementById('btn-settings-music').addEventListener('click', () => { SFX.musicEnabled = !SFX.musicEnabled; SFX.init(); SFX.syncGains(); showHelpModal(); });
+    document.getElementById('sel-music-track')?.addEventListener('change', e => { SFX.musicTrackMode = e.target.value; SFX.init(); SFX.step = 0; showToast('🎼 Đã chuyển: ' + SFX.getActiveTrack().name); showHelpModal(); });
     document.getElementById('btn-settings-cool')?.addEventListener('click', () => {
       setCoolMode(!coolMode);
       showToast(coolMode ? '❄️ Đã bật Chế độ Mát Máy (giảm nóng & hao pin)!' : '🔥 Đã bật Đồ Họa Cao (60 FPS)!');
       showHelpModal();
     });
     document.getElementById('btn-settings-voice').addEventListener('click', () => { SFX.voiceEnabled = !SFX.voiceEnabled; showHelpModal(); });
-    document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; });
-    document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; });
+    document.getElementById('rng-music-vol').addEventListener('input', e => { SFX.musicVol = Number(e.target.value) / 100; SFX.syncGains(); });
+    document.getElementById('rng-sfx-vol').addEventListener('input', e => { SFX.sfxVol = Number(e.target.value) / 100; SFX.syncGains(); });
     document.getElementById('btn-slot-1').addEventListener('click', () => { loadSlot(1); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-slot-2').addEventListener('click', () => { loadSlot(2); updateHUD(); renderIntroMapsAndHeroes(); showHelpModal(); });
     document.getElementById('btn-restore-backup')?.addEventListener('click', () => {
@@ -11842,7 +12137,7 @@ CREATE POLICY "Public leaderboard & save" ON public.player_saves FOR ALL USING (
     document.getElementById('btn-hud-hide').addEventListener('click', () => { state.hudHidden = !state.hudHidden; document.getElementById('hud-footer').classList.toggle('opacity-20', state.hudHidden); });
     document.getElementById('btn-skip-tut').addEventListener('click', () => { saveData.tutorialDone = true; persistSave(); document.getElementById('tutorial-box').classList.add('hidden'); });
     document.getElementById('btn-pause').addEventListener('click', () => { state.paused = !state.paused; document.getElementById('btn-pause').textContent = state.paused ? '▶️' : '⏸️'; showToast(state.paused ? '⏸️ Tạm Dừng Chiến Thuật (vẫn xây & nâng cấp trụ được!)' : '▶️ Tiếp Tục Chiến Đấu!'); });
-    document.getElementById('btn-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; });
+    document.getElementById('btn-mute').addEventListener('click', () => { SFX.muted = !SFX.muted; SFX.syncGains(); document.getElementById('btn-mute').textContent = SFX.muted ? '🔇' : '🔊'; });
     document.getElementById('btn-zoom-in').addEventListener('click', () => { view.scale += 0.22; clampView(); });
     document.getElementById('btn-zoom-out').addEventListener('click', () => { view.scale -= 0.22; clampView(); });
     document.getElementById('btn-zoom-reset').addEventListener('click', resetCameraDefault);
