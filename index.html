@@ -144,7 +144,7 @@
   <header id="hud-header" class="hud-stop safe-top absolute top-0 left-0 right-0 z-20 pointer-events-none flex flex-wrap sm:flex-nowrap items-center justify-between gap-1">
     <div id="hud-res-card" class="order-1 hud-card rounded-2xl px-2 lg:px-2.5 py-0.5 flex items-center gap-1.5 lg:gap-2 pointer-events-auto shrink-0">
       <button id="btn-citadel-hud" class="flex items-center gap-1 text-[11px] lg:text-sm font-extrabold text-outline hover:text-amber-300 transition" title="Nâng cấp Thành & Pháo tự phòng thủ">
-        <span class="text-red-400">❤️</span><span id="hud-hp" class="text-rose-200">20</span>
+        <span class="text-red-400">❤️</span><span id="hud-hp" class="text-rose-200">25</span>
         <span class="px-1 py-0.5 rounded-md bg-amber-900/70 border border-amber-400/50 text-[10px] text-amber-200">🏰C<span id="hud-citadel-lv">1</span></span>
       </button>
       <div class="h-3.5 w-px bg-amber-500/30"></div>
@@ -308,7 +308,7 @@
       <div class="flex flex-col sm:flex-row gap-2 justify-center">
         <button id="btn-start-game" class="btn-gold px-8 py-2.5 rounded-xl text-sm sm:text-base w-full sm:w-auto shadow-lg">⚔️ Xuất Trận Ngay</button>
         <select id="mode-select" class="bg-stone-900 border border-amber-500/50 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-amber-100 w-full sm:w-auto">
-          <option value="campaign">⚔️ Chiến Dịch (20 Đợt)</option>
+          <option value="campaign">⚔️ Chiến Dịch (22–30 Đợt)</option>
           <option value="boss_rush">👹 Boss Rush (10 Đợt Boss)</option>
           <option value="weekly">🏟️ Đấu Trường Tuần (12 Đợt)</option>
           <option value="endless">♾️ Vô Tận (Đua Top)</option>
@@ -353,10 +353,19 @@
     return 'delta';
   }
   function getHeroStars(h) {
-    if (h.isMythic || ['myth_giong', 'myth_son_tinh', 'lac_long_quan', 'au_co'].includes(h.id)) return '★★★★★★';
-    if (['tran_hung_dao', 'ly_thuong_kiet', 'quang_trung', 'le_loi', 'ba_trieu', 'an_duong_vuong', 'dinh_bo_linh', 'le_hoan'].includes(h.id)) return '★★★★★';
-    if (['ngo_quyen', 'trung_trac', 'nguyen_trai', 'pham_ngu_lao', 'bui_thi_xuan', 'cao_lo', 'ly_nam_de', 'trieu_quang_phuc', 'mai_hac_de', 'phung_hung', 'tran_binh_trong', 'nguyen_xi', 'dang_tien_dong'].includes(h.id)) return '★★★★';
-    return '★★★';
+    const r = (h && h.rarity) ? h.rarity : 3;
+    return '★'.repeat(r);
+  }
+  function getHeroTierBadge(h) {
+    const r = (h && h.rarity) ? h.rarity : 3;
+    const labels = {
+      3: { txt: '3★ Cơ Bản', cls: 'bg-stone-800 text-stone-200 border-stone-500/60' },
+      4: { txt: '4★ Tinh Nhuệ', cls: 'bg-sky-950 text-sky-200 border-sky-400/60' },
+      5: { txt: '5★ Danh Tướng', cls: 'bg-purple-950 text-purple-200 border-purple-400/60' },
+      6: { txt: '6★ Đại Tướng', cls: 'bg-amber-950 text-amber-200 border-amber-400/70' },
+      7: { txt: '7★ Thần Thoại', cls: 'bg-rose-950 text-yellow-300 border-yellow-400/80' }
+    };
+    return labels[r] || labels[3];
   }
 
   /* =========================================================
@@ -9201,7 +9210,7 @@
     }
 
   ];
-  const HERO_BALANCE = {"trung_trac":{"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":6,"bossLabel":"Boss Màn 6 (Mê Linh)","dmgBonus":0.45,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"ngo_quyen":{"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":13,"bossLabel":"Boss Màn 13 (Bạch Đằng 938)","dmgBonus":0.45,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"ly_thuong_kiet":{"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":23,"bossLabel":"Boss Màn 23 (Như Nguyệt)","dmgBonus":0.45,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"tran_hung_dao":{"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":32,"bossLabel":"Boss Màn 32 (Bạch Đằng 1288)","dmgBonus":0.5,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"an_duong_vuong":{"unlockStage":2,"unlockType":"stage","unlockReq":2,"gemCost":180,"bossCounter":{"stageNum":5,"bossLabel":"Boss Màn 5 (Cổ Loa)","dmgBonus":0.45,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"cao_lo":{"unlockStage":3,"unlockType":"kills","unlockReq":150,"gemCost":200,"bossCounter":{"stageNum":1,"bossLabel":"Boss Màn 1 (Phong Châu)","dmgBonus":0.45,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"trung_nhi":{"unlockStage":4,"unlockType":"stage","unlockReq":4,"gemCost":220,"bossCounter":{"stageNum":7,"bossLabel":"Boss Màn 7 (Cấm Khê)","dmgBonus":0.45,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"le_chan":{"unlockStage":5,"unlockType":"kills","unlockReq":280,"gemCost":240,"bossCounter":{"stageNum":2,"bossLabel":"Boss Màn 2 (Phù Đổng)","dmgBonus":0.45,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"bat_nan":{"unlockStage":6,"unlockType":"stage","unlockReq":6,"gemCost":260,"bossCounter":{"stageNum":15,"bossLabel":"Boss Màn 15 (Hoa Lư)","dmgBonus":0.45,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"ba_trieu":{"unlockStage":8,"unlockType":"stage","unlockReq":8,"gemCost":280,"bossCounter":{"stageNum":8,"bossLabel":"Boss Màn 8 (Núi Nưa)","dmgBonus":0.48,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"ly_nam_de":{"unlockStage":9,"unlockType":"kills","unlockReq":520,"gemCost":300,"bossCounter":{"stageNum":9,"bossLabel":"Boss Màn 9 (Tô Lịch)","dmgBonus":0.48,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"trieu_quang_phuc":{"unlockStage":10,"unlockType":"stars","unlockReq":15,"gemCost":320,"bossCounter":{"stageNum":10,"bossLabel":"Boss Màn 10 (Dạ Trạch)","dmgBonus":0.48,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"mai_hac_de":{"unlockStage":11,"unlockType":"stage","unlockReq":11,"gemCost":340,"bossCounter":{"stageNum":11,"bossLabel":"Boss Màn 11 (Sa Nam)","dmgBonus":0.5,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"phung_hung":{"unlockStage":12,"unlockType":"kills","unlockReq":850,"gemCost":360,"bossCounter":{"stageNum":12,"bossLabel":"Boss Màn 12 (Đường Lâm)","dmgBonus":0.5,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"duong_dinh_nghe":{"unlockStage":13,"unlockType":"stars","unlockReq":22,"gemCost":380,"bossCounter":{"stageNum":14,"bossLabel":"Boss Màn 14 (Cổ Loa 939)","dmgBonus":0.5,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"dinh_bo_linh":{"unlockStage":15,"unlockType":"stage","unlockReq":15,"gemCost":400,"bossCounter":{"stageNum":16,"bossLabel":"Boss Màn 16 (Chi Lăng 981)","dmgBonus":0.5,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"le_hoan":{"unlockStage":17,"unlockType":"stage","unlockReq":17,"gemCost":420,"bossCounter":{"stageNum":17,"bossLabel":"Boss Màn 17 (Bạch Đằng 981)","dmgBonus":0.5,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"ly_thanh_tong":{"unlockStage":19,"unlockType":"stage","unlockReq":19,"gemCost":450,"bossCounter":{"stageNum":19,"bossLabel":"Boss Màn 19 (Thăng Long)","dmgBonus":0.52,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"tran_quang_khai":{"unlockStage":21,"unlockType":"stage","unlockReq":21,"gemCost":480,"bossCounter":{"stageNum":30,"bossLabel":"Boss Màn 30 (Chương Dương)","dmgBonus":0.52,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"tran_nhat_duat":{"unlockStage":23,"unlockType":"stars","unlockReq":38,"gemCost":500,"bossCounter":{"stageNum":29,"bossLabel":"Boss Màn 29 (Hàm Tử)","dmgBonus":0.52,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"tran_quoc_toan":{"unlockStage":25,"unlockType":"stage","unlockReq":25,"gemCost":520,"bossCounter":{"stageNum":28,"bossLabel":"Boss Màn 28 (Tây Kết)","dmgBonus":0.52,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"pham_ngu_lao":{"unlockStage":27,"unlockType":"stage","unlockReq":27,"gemCost":550,"bossCounter":{"stageNum":27,"bossLabel":"Boss Màn 27 (Nội Bàng)","dmgBonus":0.54,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"yet_kieu":{"unlockStage":29,"unlockType":"kills","unlockReq":1600,"gemCost":570,"bossCounter":{"stageNum":31,"bossLabel":"Boss Màn 31 (Vân Đồn)","dmgBonus":0.54,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"da_tuong":{"unlockStage":30,"unlockType":"stage","unlockReq":30,"gemCost":590,"bossCounter":{"stageNum":26,"bossLabel":"Boss Màn 26 (Đông Bộ Đầu)","dmgBonus":0.54,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"tran_binh_trong":{"unlockStage":32,"unlockType":"stage","unlockReq":32,"gemCost":620,"bossCounter":{"stageNum":25,"bossLabel":"Boss Màn 25 (Bình Lệ Nguyên)","dmgBonus":0.55,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"le_loi":{"unlockStage":33,"unlockType":"stage","unlockReq":33,"gemCost":650,"bossCounter":{"stageNum":36,"bossLabel":"Boss Màn 36 (Chi Lăng)","dmgBonus":0.56,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"nguyen_trai":{"unlockStage":35,"unlockType":"stars","unlockReq":58,"gemCost":680,"bossCounter":{"stageNum":38,"bossLabel":"Boss Màn 38 (Đông Quan)","dmgBonus":0.56,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"le_lai":{"unlockStage":36,"unlockType":"stage","unlockReq":36,"gemCost":700,"bossCounter":{"stageNum":33,"bossLabel":"Boss Màn 33 (Chí Linh)","dmgBonus":0.56,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"nguyen_xi":{"unlockStage":38,"unlockType":"kills","unlockReq":2300,"gemCost":730,"bossCounter":{"stageNum":35,"bossLabel":"Boss Màn 35 (Tốt Động)","dmgBonus":0.58,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"quang_trung":{"unlockStage":40,"unlockType":"stage","unlockReq":40,"gemCost":780,"bossCounter":{"stageNum":44,"bossLabel":"Boss Màn 44 (Ngọc Hồi)","dmgBonus":0.6,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"bui_thi_xuan":{"unlockStage":42,"unlockType":"stage","unlockReq":42,"gemCost":820,"bossCounter":{"stageNum":40,"bossLabel":"Boss Màn 40 (Rạch Gầm)","dmgBonus":0.6,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"dang_tien_dong":{"unlockStage":44,"unlockType":"endless","unlockReq":12,"gemCost":850,"bossCounter":{"stageNum":45,"bossLabel":"Boss Màn 45 (Đống Đa)","dmgBonus":0.6,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"myth_giong":{"unlockStage":45,"unlockType":"kills","unlockReq":3600,"gemCost":980,"bossCounter":{"stageNum":46,"bossLabel":"Boss Màn 46 (Ải Nam Quan)","dmgBonus":0.65,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"myth_son_tinh":{"unlockStage":47,"unlockType":"stars","unlockReq":75,"gemCost":1150,"bossCounter":{"stageNum":47,"bossLabel":"Boss Màn 47 (Lạng Sơn)","dmgBonus":0.66,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"au_co":{"unlockStage":48,"unlockType":"stage","unlockReq":48,"gemCost":1300,"bossCounter":{"stageNum":49,"bossLabel":"Boss Màn 49 (Bạch Long Vĩ)","dmgBonus":0.68,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"lac_long_quan":{"unlockStage":50,"unlockType":"stars","unlockReq":95,"gemCost":1500,"bossCounter":{"stageNum":50,"bossLabel":"Boss Màn 50 (Nhật Lệ)","dmgBonus":0.7,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}}};
+  const HERO_BALANCE = {"trung_nhi":{"rarity":3,"maxHp":560,"atk":44,"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":7,"bossLabel":"Boss Màn 7 (Cấm Khê)","dmgBonus":0.45,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"le_chan":{"rarity":3,"maxHp":580,"atk":42,"unlockStage":1,"unlockType":"stage","unlockReq":1,"gemCost":0,"bossCounter":{"stageNum":2,"bossLabel":"Boss Màn 2 (Phù Đổng)","dmgBonus":0.45,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"bat_nan":{"rarity":3,"maxHp":600,"atk":45,"unlockStage":2,"unlockType":"stage","unlockReq":2,"gemCost":140,"bossCounter":{"stageNum":15,"bossLabel":"Boss Màn 15 (Hoa Lư)","dmgBonus":0.45,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"cao_lo":{"rarity":3,"maxHp":540,"atk":48,"unlockStage":3,"unlockType":"kills","unlockReq":150,"gemCost":160,"bossCounter":{"stageNum":1,"bossLabel":"Boss Màn 1 (Phong Châu)","dmgBonus":0.45,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"duong_dinh_nghe":{"rarity":3,"maxHp":620,"atk":44,"unlockStage":4,"unlockType":"stage","unlockReq":4,"gemCost":180,"bossCounter":{"stageNum":14,"bossLabel":"Boss Màn 14 (Cổ Loa 939)","dmgBonus":0.48,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"yet_kieu":{"rarity":3,"maxHp":570,"atk":47,"unlockStage":5,"unlockType":"kills","unlockReq":280,"gemCost":200,"bossCounter":{"stageNum":31,"bossLabel":"Boss Màn 31 (Vân Đồn)","dmgBonus":0.48,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"da_tuong":{"rarity":3,"maxHp":630,"atk":43,"unlockStage":6,"unlockType":"stage","unlockReq":6,"gemCost":210,"bossCounter":{"stageNum":26,"bossLabel":"Boss Màn 26 (Đông Bộ Đầu)","dmgBonus":0.48,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"tran_quoc_toan":{"rarity":3,"maxHp":590,"atk":46,"unlockStage":7,"unlockType":"stage","unlockReq":7,"gemCost":220,"bossCounter":{"stageNum":28,"bossLabel":"Boss Màn 28 (Tây Kết)","dmgBonus":0.48,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"trung_trac":{"rarity":4,"maxHp":710,"atk":56,"unlockStage":8,"unlockType":"stage","unlockReq":8,"gemCost":260,"bossCounter":{"stageNum":6,"bossLabel":"Boss Màn 6 (Mê Linh)","dmgBonus":0.48,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"an_duong_vuong":{"rarity":4,"maxHp":680,"atk":59,"unlockStage":9,"unlockType":"stage","unlockReq":9,"gemCost":280,"bossCounter":{"stageNum":5,"bossLabel":"Boss Màn 5 (Cổ Loa)","dmgBonus":0.48,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"trieu_quang_phuc":{"rarity":4,"maxHp":700,"atk":58,"unlockStage":10,"unlockType":"stars","unlockReq":15,"gemCost":300,"bossCounter":{"stageNum":10,"bossLabel":"Boss Màn 10 (Dạ Trạch)","dmgBonus":0.48,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"ly_nam_de":{"rarity":4,"maxHp":730,"atk":55,"unlockStage":11,"unlockType":"kills","unlockReq":520,"gemCost":320,"bossCounter":{"stageNum":9,"bossLabel":"Boss Màn 9 (Tô Lịch)","dmgBonus":0.48,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"mai_hac_de":{"rarity":4,"maxHp":750,"atk":57,"unlockStage":12,"unlockType":"stage","unlockReq":12,"gemCost":340,"bossCounter":{"stageNum":11,"bossLabel":"Boss Màn 11 (Sa Nam)","dmgBonus":0.5,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"phung_hung":{"rarity":4,"maxHp":780,"atk":56,"unlockStage":13,"unlockType":"kills","unlockReq":850,"gemCost":360,"bossCounter":{"stageNum":12,"bossLabel":"Boss Màn 12 (Đường Lâm)","dmgBonus":0.5,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"tran_nhat_duat":{"rarity":4,"maxHp":690,"atk":60,"unlockStage":14,"unlockType":"stars","unlockReq":22,"gemCost":380,"bossCounter":{"stageNum":29,"bossLabel":"Boss Màn 29 (Hàm Tử)","dmgBonus":0.5,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"tran_quang_khai":{"rarity":4,"maxHp":720,"atk":58,"unlockStage":15,"unlockType":"stage","unlockReq":15,"gemCost":400,"bossCounter":{"stageNum":30,"bossLabel":"Boss Màn 30 (Chương Dương)","dmgBonus":0.52,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"nguyen_xi":{"rarity":4,"maxHp":760,"atk":61,"unlockStage":17,"unlockType":"kills","unlockReq":1400,"gemCost":420,"bossCounter":{"stageNum":35,"bossLabel":"Boss Màn 35 (Tốt Động)","dmgBonus":0.54,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"dang_tien_dong":{"rarity":4,"maxHp":740,"atk":62,"unlockStage":18,"unlockType":"endless","unlockReq":10,"gemCost":440,"bossCounter":{"stageNum":45,"bossLabel":"Boss Màn 45 (Đống Đa)","dmgBonus":0.54,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"ba_trieu":{"rarity":5,"maxHp":850,"atk":68,"unlockStage":20,"unlockType":"stage","unlockReq":20,"gemCost":480,"bossCounter":{"stageNum":8,"bossLabel":"Boss Màn 8 (Núi Nưa)","dmgBonus":0.52,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"dinh_bo_linh":{"rarity":5,"maxHp":830,"atk":70,"unlockStage":22,"unlockType":"stage","unlockReq":22,"gemCost":510,"bossCounter":{"stageNum":16,"bossLabel":"Boss Màn 16 (Chi Lăng 981)","dmgBonus":0.52,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"le_hoan":{"rarity":5,"maxHp":860,"atk":71,"unlockStage":24,"unlockType":"stage","unlockReq":24,"gemCost":540,"bossCounter":{"stageNum":17,"bossLabel":"Boss Màn 17 (Bạch Đằng 981)","dmgBonus":0.52,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"ly_thanh_tong":{"rarity":5,"maxHp":840,"atk":73,"unlockStage":25,"unlockType":"stars","unlockReq":38,"gemCost":560,"bossCounter":{"stageNum":19,"bossLabel":"Boss Màn 19 (Thăng Long)","dmgBonus":0.54,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"pham_ngu_lao":{"rarity":5,"maxHp":880,"atk":74,"unlockStage":27,"unlockType":"stage","unlockReq":27,"gemCost":590,"bossCounter":{"stageNum":27,"bossLabel":"Boss Màn 27 (Nội Bàng)","dmgBonus":0.54,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"tran_binh_trong":{"rarity":5,"maxHp":910,"atk":72,"unlockStage":28,"unlockType":"kills","unlockReq":2100,"gemCost":620,"bossCounter":{"stageNum":25,"bossLabel":"Boss Màn 25 (Bình Lệ Nguyên)","dmgBonus":0.55,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"le_lai":{"rarity":5,"maxHp":930,"atk":75,"unlockStage":29,"unlockType":"stage","unlockReq":29,"gemCost":640,"bossCounter":{"stageNum":33,"bossLabel":"Boss Màn 33 (Chí Linh)","dmgBonus":0.56,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"bui_thi_xuan":{"rarity":5,"maxHp":890,"atk":78,"unlockStage":30,"unlockType":"stage","unlockReq":30,"gemCost":660,"bossCounter":{"stageNum":40,"bossLabel":"Boss Màn 40 (Rạch Gầm)","dmgBonus":0.58,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"ngo_quyen":{"rarity":6,"maxHp":1000,"atk":84,"unlockStage":32,"unlockType":"stage","unlockReq":32,"gemCost":720,"bossCounter":{"stageNum":13,"bossLabel":"Boss Màn 13 (Bạch Đằng 938)","dmgBonus":0.58,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"nguyen_trai":{"rarity":6,"maxHp":980,"atk":86,"unlockStage":35,"unlockType":"stars","unlockReq":58,"gemCost":760,"bossCounter":{"stageNum":38,"bossLabel":"Boss Màn 38 (Đông Quan)","dmgBonus":0.58,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"ly_thuong_kiet":{"rarity":6,"maxHp":1020,"atk":88,"unlockStage":36,"unlockType":"stage","unlockReq":36,"gemCost":800,"bossCounter":{"stageNum":23,"bossLabel":"Boss Màn 23 (Như Nguyệt)","dmgBonus":0.6,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}},"le_loi":{"rarity":6,"maxHp":1060,"atk":90,"unlockStage":38,"unlockType":"stage","unlockReq":38,"gemCost":840,"bossCounter":{"stageNum":36,"bossLabel":"Boss Màn 36 (Chi Lăng)","dmgBonus":0.6,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"tran_hung_dao":{"rarity":6,"maxHp":1100,"atk":94,"unlockStage":40,"unlockType":"stage","unlockReq":40,"gemCost":900,"bossCounter":{"stageNum":32,"bossLabel":"Boss Màn 32 (Bạch Đằng 1288)","dmgBonus":0.62,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"quang_trung":{"rarity":6,"maxHp":1120,"atk":96,"unlockStage":42,"unlockType":"stage","unlockReq":42,"gemCost":950,"bossCounter":{"stageNum":44,"bossLabel":"Boss Màn 44 (Ngọc Hồi)","dmgBonus":0.62,"effectType":"delay_skill","effectDesc":"Làm chậm Cuồng Nộ +2.2s"}},"au_co":{"rarity":7,"maxHp":1220,"atk":104,"unlockStage":45,"unlockType":"stage","unlockReq":45,"gemCost":1150,"bossCounter":{"stageNum":49,"bossLabel":"Boss Màn 49 (Bạch Long Vĩ)","dmgBonus":0.68,"effectType":"seal_shield","effectDesc":"Phá khiên miễn thương Boss"}},"myth_son_tinh":{"rarity":7,"maxHp":1320,"atk":108,"unlockStage":47,"unlockType":"stars","unlockReq":75,"gemCost":1250,"bossCounter":{"stageNum":47,"bossLabel":"Boss Màn 47 (Lạng Sơn)","dmgBonus":0.68,"effectType":"weaken_atk","effectDesc":"Giảm 30% công Boss"}},"myth_giong":{"rarity":7,"maxHp":1380,"atk":114,"unlockStage":48,"unlockType":"kills","unlockReq":3600,"gemCost":1350,"bossCounter":{"stageNum":46,"bossLabel":"Boss Màn 46 (Ải Nam Quan)","dmgBonus":0.7,"effectType":"shred_armor","effectDesc":"Phá -8% giáp Boss mỗi đòn"}},"lac_long_quan":{"rarity":7,"maxHp":1420,"atk":120,"unlockStage":50,"unlockType":"stars","unlockReq":95,"gemCost":1500,"bossCounter":{"stageNum":50,"bossLabel":"Boss Màn 50 (Nhật Lệ)","dmgBonus":0.72,"effectType":"break_resist","effectDesc":"Xuyên 50% kháng tháp Boss"}}};
   HEROES_LIST.forEach(h => {
     const b = HERO_BALANCE[h.id];
     if (b) Object.assign(h, b);
@@ -9361,11 +9370,16 @@
     return 0.78;
   }
 
+  function getCampaignMaxWaves(stageNum) {
+    if (stageNum % 5 === 0 || stageNum >= 45) return 28 + (stageNum % 3); // 28–30 waves
+    return 22 + (stageNum % 4); // 22–25 waves
+  }
+
   function getWavePlan(wave) {
     const map = currentMap();
     const doc = getStageDoctrine(map.num);
     const num = map.num;
-    const stageScale = 1 + (currentMap().num - 1) * 0.068;
+    const stageScale = 1 + (num - 1) * 0.068;
     if (state.mode === 'boss_rush') {
       const waveScale = (1 + (wave - 1) * 0.26) * stageScale;
       const list = [
@@ -9388,30 +9402,71 @@
       return { list, waveScale, doctrine: doc };
     }
     const mult = (state.difficulty === 'legend' ? 1.55 : (state.difficulty === 'hard' ? 1.28 : 1.0)) * stageScale;
-    const waveScale = (1 + (wave - 1) * 0.145) * mult;
-    const list = [];
+    const waveScale = (1 + (wave - 1) * 0.125) * mult;
+    const maxW = state.mode === 'endless' ? 999 : getCampaignMaxWaves(num);
     const laneCount = Math.max(1, map.paths.length);
-    const waveDef = doc.waves[Math.min(doc.waves.length - 1, Math.max(0, wave - 1))];
-    let idx = 0;
-    waveDef.forEach(([type, count]) => {
-      for (let i = 0; i < count; i++) {
-        let gap = getBaseGap(type) * doc.gapScale;
-        if (doc.laneMode === 'burst') {
-          gap *= (idx % 4 === 3) ? 1.75 : 0.62;
-        } else if (doc.laneMode === 'rush') {
-          gap *= 0.86;
-        }
-        let laneIdx = null;
-        if (laneCount > 1) {
-          if (doc.laneMode === 'alternating') laneIdx = idx % laneCount;
-          else if (doc.laneMode === 'top_heavy') laneIdx = (idx % 3 === 2) ? (laneCount - 1) : 0;
-          else if (doc.laneMode === 'bottom_heavy') laneIdx = (idx % 3 === 2) ? 0 : (laneCount - 1);
-          else if (doc.laneMode === 'pincer') laneIdx = (i % 2 === 0) ? 0 : (laneCount - 1);
-          else laneIdx = idx % laneCount;
-        }
-        list.push({ type, gap: +Math.max(0.28, gap).toFixed(2), laneIdx, mods: doc.mods });
-        idx++;
+    const baseIdx = Math.min(doc.waves.length - 1, Math.max(0, Math.round((wave - 1) * (doc.waves.length - 1) / Math.max(1, maxW - 1))));
+    let rawGroups = doc.waves[baseIdx].map(([t, c]) => [t, c]);
+    const mixPool = ['infantry', 'archer', 'cavalry', 'fire_lancer', 'shield_bearer', 'assassin', 'heavy', 'drum_major', 'shaman', 'catapult', 'war_elephant_en'];
+    if (wave >= 3) {
+      const nonBoss = rawGroups.filter(([t]) => t !== 'boss' && t !== 'miniboss');
+      const targetTypes = Math.min(5, 3 + Math.floor(wave / 8));
+      const poolLimit = Math.min(mixPool.length, 5 + Math.floor(wave / 3));
+      const startIdx = (num * 7 + wave * 3) % poolLimit;
+      for (let k = 0; k < poolLimit && nonBoss.length < targetTypes; k++) {
+        const pick = mixPool[(startIdx + k) % poolLimit];
+        if (!nonBoss.some(([t]) => t === pick)) nonBoss.push([pick, Math.max(2, Math.floor(2 + wave / 6))]);
       }
+      rawGroups = nonBoss;
+    } else {
+      rawGroups = rawGroups.filter(([t]) => t !== 'boss' && t !== 'miniboss');
+    }
+    const isMilestone = (num % 5 === 0 || num >= 45);
+    let bossCount = 0, miniCount = 0;
+    if (state.mode === 'endless') {
+      if (wave % 10 === 0) bossCount = Math.min(3, 1 + Math.floor(wave / 20));
+      else if (wave % 5 === 0) miniCount = 1 + Math.floor(wave / 15);
+    } else {
+      const midBossWave = Math.round(maxW * 0.65);
+      const earlyBossWave = Math.round(maxW * 0.42);
+      const lateBossWave = Math.round(maxW * 0.76);
+      if (num <= 10) {
+        if (wave === midBossWave || wave === maxW) bossCount = 1;
+        else if (wave === Math.round(maxW * 0.3) || wave === Math.round(maxW * 0.85)) miniCount = 1;
+      } else {
+        if (wave === maxW) bossCount = isMilestone ? 2 : 1;
+        else if (wave === earlyBossWave || wave === lateBossWave) bossCount = 1;
+        else if (wave % 6 === 0 && wave < maxW) miniCount = 1;
+      }
+    }
+    const queues = rawGroups.map(([type, count]) => Array.from({ length: count }, () => type));
+    const orderedTypes = [];
+    let hasMore = true;
+    while (hasMore) {
+      hasMore = false;
+      for (let q = 0; q < queues.length; q++) {
+        if (queues[q].length > 0) {
+          orderedTypes.push(queues[q].shift());
+          hasMore = true;
+        }
+      }
+    }
+    for (let m = 0; m < miniCount; m++) orderedTypes.push('miniboss');
+    for (let b = 0; b < bossCount; b++) orderedTypes.push('boss');
+
+    const list = orderedTypes.map((type, idx) => {
+      let gap = getBaseGap(type) * doc.gapScale;
+      if (doc.laneMode === 'burst') gap *= (idx % 4 === 3) ? 1.75 : 0.62;
+      else if (doc.laneMode === 'rush') gap *= 0.86;
+      let laneIdx = null;
+      if (laneCount > 1) {
+        if (doc.laneMode === 'alternating') laneIdx = idx % laneCount;
+        else if (doc.laneMode === 'top_heavy') laneIdx = (idx % 3 === 2) ? (laneCount - 1) : 0;
+        else if (doc.laneMode === 'bottom_heavy') laneIdx = (idx % 3 === 2) ? 0 : (laneCount - 1);
+        else if (doc.laneMode === 'pincer') laneIdx = (idx % 2 === 0) ? 0 : (laneCount - 1);
+        else laneIdx = idx % laneCount;
+      }
+      return { type, gap: +Math.max(0.28, gap).toFixed(2), laneIdx, mods: doc.mods };
     });
     return { list, waveScale, doctrine: doc };
   }
@@ -9431,20 +9486,20 @@
      4. SAVE DATA & GAME STATE
      ========================================================= */
   const RELICS = [
-    { id: 'thuan_thien', icon: '⚔️', name: 'Thuận Thiên Kiếm', bonus: '+22% Công Tướng', atkMult: 1.22, hpMult: 1, cdMult: 1, lore: 'Thanh bảo kiếm linh thiêng gắn với truyền thuyết Lê Lợi trả gươm cho Rùa Vàng Hồ Gươm.', matchHeroes: ['le_loi', 'nguyen_trai', 'le_lai', 'nguyen_xi'], synergyName: 'Kỳ Tích Lam Sơn', synergyDesc: '+18% Công & đòn đánh lan 40% ST sang 3 địch gần bên.', synergy: { atkBonus: 0.18, splash: 0.40 } },
-    { id: 'co_lau', icon: '🌾', name: 'Cờ Lau Vạn Thắng', bonus: '+25% Máu Tướng', atkMult: 1, hpMult: 1.25, cdMult: 1, lore: 'Ngọn cờ bông lau Hoa Lư của Đinh Bộ Lĩnh, quy tụ hào kiệt dẹp loạn 12 sứ quân.', matchHeroes: ['dinh_bo_linh', 'le_hoan', 'duong_dinh_nghe'], synergyName: 'Kỳ Tích Hoa Lư', synergyDesc: '+20% Máu & -15% Hồi Chiêu kỹ năng.', synergy: { hpBonus: 0.20, cdBonus: 0.15 } },
-    { id: 'hich_tuong_si', icon: '📜', name: 'Hịch Tướng Sĩ', bonus: '+8% Công • -20% Hồi Chiêu', atkMult: 1.08, hpMult: 1, cdMult: 0.8, lore: 'Áng thiên cổ hùng văn của Hưng Đạo Đại Vương khích lệ ba quân quyết thắng giặc Nguyên.', matchHeroes: ['tran_hung_dao', 'tran_quang_khai', 'tran_nhat_duat', 'pham_ngu_lao', 'tran_binh_trong'], synergyName: 'Kỳ Tích Đông A', synergyDesc: '+18% Công & +25% ST đánh Boss/Phó Tướng.', synergy: { atkBonus: 0.18, bossDmg: 0.25 } },
-    { id: 'no_than', icon: '🏹', name: 'Nỏ Thần An Dương', bonus: '+18% Công • -10% Hồi Chiêu', atkMult: 1.18, hpMult: 1, cdMult: 0.9, lore: 'Linh Nỏ Liên Châu chế tác từ móng Rùa Vàng Kim Quy bảo vệ thành Cổ Loa.', matchHeroes: ['an_duong_vuong', 'cao_lo', 'ba_trieu'], synergyName: 'Kỳ Tích Cổ Loa', synergyDesc: '+22% Công, +25% Tầm đánh & bắn thêm tia phụ.', synergy: { atkBonus: 0.22, rangeBonus: 0.25, extraShot: true } },
-    { id: 'binh_thu', icon: '📖', name: 'Binh Thư Yếu Lược', bonus: '+15% Công • +10% Máu • -15% Hồi Chiêu', atkMult: 1.15, hpMult: 1.1, cdMult: 0.85, lore: 'Bộ binh pháp tinh hoa của Trần Quốc Tuấn truyền dạy tướng sĩ nhà Trần.', matchHeroes: ['ly_thuong_kiet', 'tran_hung_dao', 'nguyen_trai', 'ly_thanh_tong'], synergyName: 'Kỳ Tích Bày Binh', synergyDesc: '-18% Hồi Chiêu & +18% Tốc đánh.', synergy: { cdBonus: 0.18, rateBonus: 0.18 } },
-    { id: 'ao_bao', icon: '🧥', name: 'Áo Bào Tây Sơn', bonus: '+18% Công • +20% Máu', atkMult: 1.18, hpMult: 1.2, cdMult: 1, lore: 'Chiến bào sạm khói thuốc súng của Hoàng đế Quang Trung trong trận Ngọc Hồi – Đống Đa.', matchHeroes: ['quang_trung', 'dang_tien_dong', 'le_loi', 'ly_nam_de'], synergyName: 'Kỳ Tích Hoàng Bào', synergyDesc: '+24% Máu & +15% Công lực.', synergy: { hpBonus: 0.24, atkBonus: 0.15 } },
-    { id: 'trong_dong_ngoc_lu', icon: '🥁', name: 'Trống Đồng Ngọc Lũ', bonus: '+15% Công • +18% Máu • -14% Hồi Chiêu', atkMult: 1.15, hpMult: 1.18, cdMult: 0.86, lore: 'Bảo vật quốc gia thời Đông Sơn, tiếng trống đồng vang vọng hiệu triệu hồn thiêng sông núi.', matchHeroes: ['trung_trac', 'trung_nhi', 'le_chan', 'bat_nan', 'lac_long_quan'], synergyName: 'Kỳ Tích Hồng Bàng', synergyDesc: '+16% Công, +16% Tốc đánh & hồi 4% Máu mỗi đòn.', synergy: { atkBonus: 0.16, rateBonus: 0.16, lifesteal: 0.04 } },
-    { id: 'thiet_truong_phu_dong', icon: '🦯', name: 'Thiết Trượng Phù Đổng', bonus: '+28% Công • +15% Máu', atkMult: 1.28, hpMult: 1.15, cdMult: 1, lore: 'Roi sắt rèn lửa hồng của Thánh Gióng, gãy roi vẫn nhổ bụi tre ngà quét sạch giặc Ân.', matchHeroes: ['myth_giong', 'phung_hung', 'mai_hac_de'], synergyName: 'Kỳ Tích Phù Đổng', synergyDesc: '35% xác suất Choáng địch 0.8s & đánh lan 45% ST.', synergy: { stunChance: 0.35, splash: 0.45 } },
-    { id: 'thanh_kiem_ho_guom', icon: '🗡️', name: 'Thần Kiếm Hoàn Kiếm', bonus: '+24% Công • -12% Hồi Chiêu', atkMult: 1.24, hpMult: 1, cdMult: 0.88, lore: 'Lưỡi kiếm khắc hai chữ Thuận Thiên phát sáng giữa sóng nước Lục Thủy.', matchHeroes: ['le_loi', 'le_lai', 'nguyen_xi', 'trieu_quang_phuc'], synergyName: 'Kỳ Tích Hoàn Kiếm', synergyDesc: '+20% Công & hút 6% Máu mỗi đòn đánh.', synergy: { atkBonus: 0.20, lifesteal: 0.06 } },
-    { id: 'dai_dao_van_kiep', icon: '🔱', name: 'Đại Đao Vạn Kiếp', bonus: '+26% Công • +12% Máu', atkMult: 1.26, hpMult: 1.12, cdMult: 1, lore: 'Thanh đại đao trấn giữ cửa ải Vạn Kiếp, chém tan thủy binh quân xâm lược.', matchHeroes: ['tran_hung_dao', 'tran_quoc_toan', 'pham_ngu_lao', 'da_tuong'], synergyName: 'Kỳ Tích Vạn Kiếp', synergyDesc: '+35% Sát thương lên Boss & Phó Tướng.', synergy: { bossDmg: 0.35, atkBonus: 0.12 } },
-    { id: 'hoa_ho_tay_son', icon: '🔥', name: 'Hỏa Hổ Tây Sơn', bonus: '+30% Công • -8% Hồi Chiêu', atkMult: 1.30, hpMult: 1, cdMult: 0.92, lore: 'Hỏa khí phun lửa trứ danh của đội tượng binh và xung kích Tây Sơn.', matchHeroes: ['quang_trung', 'bui_thi_xuan', 'dang_tien_dong'], synergyName: 'Kỳ Tích Hỏa Hổ', synergyDesc: '+22% Công, +20% Tốc chạy & đánh lan 35% ST.', synergy: { atkBonus: 0.22, speedBonus: 0.20, splash: 0.35 } },
-    { id: 'moc_bai_bach_dang', icon: '🪵', name: 'Cọc Gỗ Bạch Đằng', bonus: '+10% Công • +32% Máu', atkMult: 1.10, hpMult: 1.32, cdMult: 1, lore: 'Cọc gỗ lim bịt sắt nhọn cắm ngầm dưới thủy triều Bạch Đằng Giang qua ba thời đại.', matchHeroes: ['ngo_quyen', 'le_hoan', 'yet_kieu', 'tran_hung_dao'], synergyName: 'Kỳ Tích Bạch Đằng', synergyDesc: '+25% Máu & 30% xác suất Choáng địch khi tấn công.', synergy: { hpBonus: 0.25, stunChance: 0.30 } },
-    { id: 'cung_ten_son_tinh', icon: '🎯', name: 'Thần Cung Tản Viên', bonus: '+20% Công • -16% Hồi Chiêu', atkMult: 1.20, hpMult: 1, cdMult: 0.84, lore: 'Cây cung thần của Đức Thánh Tản Viên, bách phát bách trúng giữa mây ngàn Ba Vì.', matchHeroes: ['myth_son_tinh', 'cao_lo', 'trung_nhi', 'ba_trieu'], synergyName: 'Kỳ Tích Tản Viên', synergyDesc: '+25% Tầm đánh, +20% Tốc đánh & bắn thêm tia phụ.', synergy: { rangeBonus: 0.25, rateBonus: 0.20, extraShot: true } },
-    { id: 'ngoc_an_van_lang', icon: '👑', name: 'Ngọc Ấn Văn Lang', bonus: '+22% Công • +22% Máu • -18% Hồi Chiêu', atkMult: 1.22, hpMult: 1.22, cdMult: 0.82, lore: 'Ấn ngọc truyền đời của các Vua Hùng, kết tinh linh khí 4.000 năm dựng nước giữ nước.', matchHeroes: ['lac_long_quan', 'au_co', 'an_duong_vuong', 'ly_thanh_tong', 'ly_nam_de'], synergyName: 'Kỳ Tích Quốc Tổ', synergyDesc: '+16% Công, +16% Máu & -12% Hồi Chiêu toàn diện.', synergy: { atkBonus: 0.16, hpBonus: 0.16, cdBonus: 0.12 } }
+    { id: 'trong_dong_ngoc_lu', unlockEra: 1, unlockStage: 1, gemCost: 0, icon: '🥁', name: 'Trống Đồng Ngọc Lũ', bonus: '+15% Công • +18% Máu • -14% Hồi Chiêu', atkMult: 1.15, hpMult: 1.18, cdMult: 0.86, lore: 'Bảo vật quốc gia thời Đông Sơn, tiếng trống đồng vang vọng hiệu triệu hồn thiêng sông núi.', matchHeroes: ['trung_trac', 'trung_nhi', 'le_chan', 'bat_nan', 'lac_long_quan'], synergyName: 'Kỳ Tích Hồng Bàng', synergyDesc: '+16% Công, +16% Tốc đánh & hồi 4% Máu mỗi đòn.', synergy: { atkBonus: 0.16, rateBonus: 0.16, lifesteal: 0.04 } },
+    { id: 'no_than', unlockEra: 1, unlockStage: 3, gemCost: 160, icon: '🏹', name: 'Nỏ Thần An Dương', bonus: '+18% Công • -10% Hồi Chiêu', atkMult: 1.18, hpMult: 1, cdMult: 0.9, lore: 'Linh Nỏ Liên Châu chế tác từ móng Rùa Vàng Kim Quy bảo vệ thành Cổ Loa.', matchHeroes: ['an_duong_vuong', 'cao_lo', 'ba_trieu'], synergyName: 'Kỳ Tích Cổ Loa', synergyDesc: '+22% Công, +25% Tầm đánh & bắn thêm tia phụ.', synergy: { atkBonus: 0.22, rangeBonus: 0.25, extraShot: true } },
+    { id: 'cung_ten_son_tinh', unlockEra: 2, unlockStage: 7, gemCost: 200, icon: '🎯', name: 'Thần Cung Tản Viên', bonus: '+20% Công • -16% Hồi Chiêu', atkMult: 1.20, hpMult: 1, cdMult: 0.84, lore: 'Cây cung thần của Đức Thánh Tản Viên, bách phát bách trúng giữa mây ngàn Ba Vì.', matchHeroes: ['myth_son_tinh', 'cao_lo', 'trung_nhi', 'ba_trieu'], synergyName: 'Kỳ Tích Tản Viên', synergyDesc: '+25% Tầm đánh, +20% Tốc đánh & bắn thêm tia phụ.', synergy: { rangeBonus: 0.25, rateBonus: 0.20, extraShot: true } },
+    { id: 'moc_bai_bach_dang', unlockEra: 3, unlockStage: 13, gemCost: 240, icon: '🪵', name: 'Cọc Gỗ Bạch Đằng', bonus: '+10% Công • +32% Máu', atkMult: 1.10, hpMult: 1.32, cdMult: 1, lore: 'Cọc gỗ lim bịt sắt nhọn cắm ngầm dưới thủy triều Bạch Đằng Giang qua ba thời đại.', matchHeroes: ['ngo_quyen', 'le_hoan', 'yet_kieu', 'tran_hung_dao'], synergyName: 'Kỳ Tích Bạch Đằng', synergyDesc: '+25% Máu & 30% xác suất Choáng địch khi tấn công.', synergy: { hpBonus: 0.25, stunChance: 0.30 } },
+    { id: 'co_lau', unlockEra: 3, unlockStage: 15, gemCost: 260, icon: '🌾', name: 'Cờ Lau Vạn Thắng', bonus: '+25% Máu Tướng', atkMult: 1, hpMult: 1.25, cdMult: 1, lore: 'Ngọn cờ bông lau Hoa Lư của Đinh Bộ Lĩnh, quy tụ hào kiệt dẹp loạn 12 sứ quân.', matchHeroes: ['dinh_bo_linh', 'le_hoan', 'duong_dinh_nghe'], synergyName: 'Kỳ Tích Hoa Lư', synergyDesc: '+20% Máu & -15% Hồi Chiêu kỹ năng.', synergy: { hpBonus: 0.20, cdBonus: 0.15 } },
+    { id: 'binh_thu', unlockEra: 4, unlockStage: 21, gemCost: 300, icon: '📖', name: 'Binh Thư Yếu Lược', bonus: '+15% Công • +10% Máu • -15% Hồi Chiêu', atkMult: 1.15, hpMult: 1.1, cdMult: 0.85, lore: 'Bộ binh pháp tinh hoa của Trần Quốc Tuấn truyền dạy tướng sĩ nhà Trần.', matchHeroes: ['ly_thuong_kiet', 'tran_hung_dao', 'nguyen_trai', 'ly_thanh_tong'], synergyName: 'Kỳ Tích Bày Binh', synergyDesc: '-18% Hồi Chiêu & +18% Tốc đánh.', synergy: { cdBonus: 0.18, rateBonus: 0.18 } },
+    { id: 'hich_tuong_si', unlockEra: 5, unlockStage: 26, gemCost: 340, icon: '📜', name: 'Hịch Tướng Sĩ', bonus: '+8% Công • -20% Hồi Chiêu', atkMult: 1.08, hpMult: 1, cdMult: 0.8, lore: 'Áng thiên cổ hùng văn của Hưng Đạo Đại Vương khích lệ ba quân quyết thắng giặc Nguyên.', matchHeroes: ['tran_hung_dao', 'tran_quang_khai', 'tran_nhat_duat', 'pham_ngu_lao', 'tran_binh_trong'], synergyName: 'Kỳ Tích Đông A', synergyDesc: '+18% Công & +25% ST đánh Boss/Phó Tướng.', synergy: { atkBonus: 0.18, bossDmg: 0.25 } },
+    { id: 'dai_dao_van_kiep', unlockEra: 5, unlockStage: 30, gemCost: 380, icon: '🔱', name: 'Đại Đao Vạn Kiếp', bonus: '+26% Công • +12% Máu', atkMult: 1.26, hpMult: 1.12, cdMult: 1, lore: 'Thanh đại đao trấn giữ cửa ải Vạn Kiếp, chém tan thủy binh quân xâm lược.', matchHeroes: ['tran_hung_dao', 'tran_quoc_toan', 'pham_ngu_lao', 'da_tuong'], synergyName: 'Kỳ Tích Vạn Kiếp', synergyDesc: '+35% Sát thương lên Boss & Phó Tướng.', synergy: { bossDmg: 0.35, atkBonus: 0.12 } },
+    { id: 'thuan_thien', unlockEra: 6, unlockStage: 33, gemCost: 420, icon: '⚔️', name: 'Thuận Thiên Kiếm', bonus: '+22% Công Tướng', atkMult: 1.22, hpMult: 1, cdMult: 1, lore: 'Thanh bảo kiếm linh thiêng gắn với truyền thuyết Lê Lợi trả gươm cho Rùa Vàng Hồ Gươm.', matchHeroes: ['le_loi', 'nguyen_trai', 'le_lai', 'nguyen_xi'], synergyName: 'Kỳ Tích Lam Sơn', synergyDesc: '+18% Công & đòn đánh lan 40% ST sang 3 địch gần bên.', synergy: { atkBonus: 0.18, splash: 0.40 } },
+    { id: 'thanh_kiem_ho_guom', unlockEra: 6, unlockStage: 36, gemCost: 450, icon: '🗡️', name: 'Thần Kiếm Hoàn Kiếm', bonus: '+24% Công • -12% Hồi Chiêu', atkMult: 1.24, hpMult: 1, cdMult: 0.88, lore: 'Lưỡi kiếm khắc hai chữ Thuận Thiên phát sáng giữa sóng nước Lục Thủy.', matchHeroes: ['le_loi', 'le_lai', 'nguyen_xi', 'trieu_quang_phuc'], synergyName: 'Kỳ Tích Hoàn Kiếm', synergyDesc: '+20% Công & hút 6% Máu mỗi đòn đánh.', synergy: { atkBonus: 0.20, lifesteal: 0.06 } },
+    { id: 'ao_bao', unlockEra: 7, unlockStage: 40, gemCost: 500, icon: '🧥', name: 'Áo Bào Tây Sơn', bonus: '+18% Công • +20% Máu', atkMult: 1.18, hpMult: 1.2, cdMult: 1, lore: 'Chiến bào sạm khói thuốc súng của Hoàng đế Quang Trung trong trận Ngọc Hồi – Đống Đa.', matchHeroes: ['quang_trung', 'dang_tien_dong', 'le_loi', 'ly_nam_de'], synergyName: 'Kỳ Tích Hoàng Bào', synergyDesc: '+24% Máu & +15% Công lực.', synergy: { hpBonus: 0.24, atkBonus: 0.15 } },
+    { id: 'hoa_ho_tay_son', unlockEra: 7, unlockStage: 43, gemCost: 540, icon: '🔥', name: 'Hỏa Hổ Tây Sơn', bonus: '+30% Công • -8% Hồi Chiêu', atkMult: 1.30, hpMult: 1, cdMult: 0.92, lore: 'Hỏa khí phun lửa trứ danh của đội tượng binh và xung kích Tây Sơn.', matchHeroes: ['quang_trung', 'bui_thi_xuan', 'dang_tien_dong'], synergyName: 'Kỳ Tích Hỏa Hổ', synergyDesc: '+22% Công, +20% Tốc chạy & đánh lan 35% ST.', synergy: { atkBonus: 0.22, speedBonus: 0.20, splash: 0.35 } },
+    { id: 'thiet_truong_phu_dong', unlockEra: 8, unlockStage: 46, gemCost: 620, icon: '🦯', name: 'Thiết Trượng Phù Đổng', bonus: '+28% Công • +15% Máu', atkMult: 1.28, hpMult: 1.15, cdMult: 1, lore: 'Roi sắt rèn lửa hồng của Thánh Gióng, gãy roi vẫn nhổ bụi tre ngà quét sạch giặc Ân.', matchHeroes: ['myth_giong', 'phung_hung', 'mai_hac_de'], synergyName: 'Kỳ Tích Phù Đổng', synergyDesc: '35% xác suất Choáng địch 0.8s & đánh lan 45% ST.', synergy: { stunChance: 0.35, splash: 0.45 } },
+    { id: 'ngoc_an_van_lang', unlockEra: 8, unlockStage: 49, gemCost: 700, icon: '👑', name: 'Ngọc Ấn Văn Lang', bonus: '+22% Công • +22% Máu • -18% Hồi Chiêu', atkMult: 1.22, hpMult: 1.22, cdMult: 0.82, lore: 'Ấn ngọc truyền đời của các Vua Hùng, kết tinh linh khí 4.000 năm dựng nước giữ nước.', matchHeroes: ['lac_long_quan', 'au_co', 'an_duong_vuong', 'ly_thanh_tong', 'ly_nam_de'], synergyName: 'Kỳ Tích Quốc Tổ', synergyDesc: '+16% Công, +16% Máu & -12% Hồi Chiêu toàn diện.', synergy: { atkBonus: 0.16, hpBonus: 0.16, cdBonus: 0.12 } }
   ];
   let activeSlot = 1;
   try { activeSlot = Number(localStorage.getItem('hao_khi_active_slot')) || 1; } catch (e) {}
@@ -9454,8 +9509,9 @@
     gems: 298, victories: 0, totalKills: 0, winStreak: 0, bestEndlessWave: 0,
     unlockedStage: 1, freePlayUnlocked: false, tutorialDone: false,
     heroSlot3Unlocked: false,
-    mapStars: {}, heroLevels: { tran_hung_dao: 1, ly_thuong_kiet: 1 },
-    heroStars: { tran_hung_dao: 5, ly_thuong_kiet: 5 },
+    mapStars: {}, heroLevels: { trung_nhi: 1, le_chan: 1 },
+    heroStars: { trung_nhi: 3, le_chan: 3 },
+    heroSystemV2Migrated: true,
     heroRelics: {}, relicLevels: {}, starChestsClaimed: {}, lang: 'vi',
     techs: { towerDmg: 0, towerRange: 0, towerRate: 0, critChance: 0, towerArmorPierce: 0, drumAuraBoost: 0, heroAtk: 0, heroCd: 0, heroEnergyGain: 0, troopHp: 0, troopRegen: 0, troopDiscount: 0, bossSlayer: 0, wallHp: 0, startGold: 0, bountyGold: 0, citadelDmg: 0, sellRefund: 0, trapPower: 0, towerBuildDiscount: 0 },
     dailyClaims: {}, eraMilestonesClaimed: {},
@@ -9464,7 +9520,7 @@
     shopInv: { gold_crate: 0, wall_kit: 0, hero_fury: 0, oil_pack: 0, tin_bai_an_dong: 0, trong_canh_thinh: 0, thap_dao_thinh: 0 },
     shopActive: { gold_crate: true, wall_kit: true, hero_fury: true, oil_pack: true, tin_bai_an_dong: true, trong_canh_thinh: true, thap_dao_thinh: true },
     shopPerms: { perm_gold_aura: false, perm_wall_aura: false, perm_sac_menh: false },
-    activeHeroes: ['tran_hung_dao', 'ly_thuong_kiet']
+    activeHeroes: ['trung_nhi', 'le_chan']
   });
   let saveData = defaultSave();
   function loadSlot(slotNum) {
@@ -9487,6 +9543,41 @@
           shopPerms: { ...defaultSave().shopPerms, ...(p.shopPerms || {}) },
           mapStars: { ...(p.mapStars || {}) }
         };
+        if (!p.heroSystemV2Migrated) {
+          let refund = 0;
+          HEROES_LIST.forEach(h => {
+            const lvl = (p.heroLevels && p.heroLevels[h.id]) || 1;
+            if (lvl > 1) {
+              const stepCost = h.isMythic ? 70 : 40;
+              for (let k = 1; k < lvl; k++) refund += k * stepCost;
+            }
+            const st = (p.heroStars && p.heroStars[h.id]) || 0;
+            const freeStart = (h.id === 'tran_hung_dao' || h.id === 'ly_thuong_kiet') ? 5 : 3;
+            if (st > freeStart) {
+              refund += (st - freeStart) * (h.isMythic ? 140 : 80);
+            }
+          });
+          const bonus = 300;
+          saveData.gems = (saveData.gems || 0) + refund + bonus;
+          const nextStars = {};
+          HEROES_LIST.forEach(h => { nextStars[h.id] = h.rarity || 3; });
+          saveData.heroStars = nextStars;
+          saveData.heroLevels = { ...(saveData.heroLevels || {}), trung_nhi: Math.max(1, saveData.heroLevels?.trung_nhi || 1), le_chan: Math.max(1, saveData.heroLevels?.le_chan || 1) };
+          const validActive = (saveData.activeHeroes || []).filter(hid => {
+            const hObj = HEROES_LIST.find(x => x.id === hid);
+            return hObj && isHeroUnlocked(hObj);
+          });
+          saveData.activeHeroes = validActive.length >= 2 ? validActive : ['trung_nhi', 'le_chan'];
+          saveData.heroSystemV2Migrated = true;
+          saveData._pendingMigrationToast = refund + bonus;
+          try { localStorage.setItem(getSaveKey(), JSON.stringify(saveData)); } catch (e) {}
+        }
+        if (saveData.heroRelics) {
+          Object.keys(saveData.heroRelics).forEach(hid => {
+            const rObj = RELICS.find(r => r.id === saveData.heroRelics[hid]);
+            if (rObj && !isRelicUnlocked(rObj)) delete saveData.heroRelics[hid];
+          });
+        }
       }
     } catch (e) {}
   }
@@ -9742,6 +9833,22 @@
     return { unlocked: saveData.unlockedStage >= reqStage, label: `Vượt ải ${reqStage}`, progress: `Ải ${saveData.unlockedStage}/${reqStage}` };
   }
   function isHeroUnlocked(h) { return getHeroUnlockInfo(h).unlocked; }
+  function getRelicUnlockInfo(r) {
+    if (!r) return { unlocked: false, label: 'Khóa', progress: '' };
+    if ((saveData.unlockedRelics && saveData.unlockedRelics.includes(r.id)) || (saveData.relicLevels && saveData.relicLevels[r.id] > 0)) {
+      return { unlocked: true, label: 'Đã mở khóa', progress: '' };
+    }
+    const reqStage = r.unlockStage || 1;
+    const eraNum = r.unlockEra || 1;
+    const eraObj = ERAS.find(e => e.num === eraNum);
+    const cur = saveData.unlockedStage || 1;
+    return {
+      unlocked: cur >= reqStage,
+      label: `GĐ ${eraNum}${eraObj ? ` (${eraObj.title})` : ''} • Ải ${reqStage}`,
+      progress: `Ải ${Math.min(cur, reqStage)}/${reqStage}`
+    };
+  }
+  function isRelicUnlocked(r) { return getRelicUnlockInfo(r).unlocked; }
 
   /* =========================================================
      5. CAMERA & CANVAS SETUP
@@ -9953,13 +10060,14 @@
   function initHeroesOnField() {
     state.heroes = [];
     const posList = currentMap().heroPos;
-    let ids = (Array.isArray(saveData.activeHeroes) && saveData.activeHeroes.length >= 2) ? saveData.activeHeroes.slice(0, 3) : ['tran_hung_dao', 'ly_thuong_kiet'];
+    let ids = (Array.isArray(saveData.activeHeroes) && saveData.activeHeroes.length >= 2) ? saveData.activeHeroes.slice(0, 3) : ['trung_nhi', 'le_chan'];
     if (state.mode === 'hardcore') ids = [ids[0]];
     ids.forEach((id, idx) => {
       const base = HEROES_LIST.find(h => h.id === id) || HEROES_LIST[idx];
       const lvl = saveData.heroLevels[base.id] || 1;
-      const starBonus = 1 + ((saveData.heroStars[base.id] || 3) - 3) * 0.14;
-      const relic = RELICS.find(r => r.id === saveData.heroRelics[base.id]);
+      const starBonus = 1 + ((base.rarity || 3) - 3) * 0.08;
+      const _rawRelic = RELICS.find(r => r.id === saveData.heroRelics[base.id]);
+      const relic = (_rawRelic && isRelicUnlocked(_rawRelic)) ? _rawRelic : null;
       const relicLvl = (relic && saveData.relicLevels) ? (saveData.relicLevels[relic.id] || 1) : 1;
       const rScale = 1 + (relicLvl - 1) * 0.15;
       const rAtk = relic ? 1 + (relic.atkMult - 1) * rScale : 1;
@@ -9997,10 +10105,10 @@
     const _pBtn = document.getElementById('btn-pause'); if (_pBtn) _pBtn.textContent = '⏸️';
     state.gameOver = false; state.victory = false;
     state.shopBattleBuffs = {};
-    state.maxHp = 20 + (saveData.techs.wallHp || 0) * 3 + (saveData.shopPerms?.perm_wall_aura ? 5 : 0);
+    state.maxHp = 25 + (saveData.techs.wallHp || 0) * 3 + (saveData.shopPerms?.perm_wall_aura ? 5 : 0);
     state.hp = state.maxHp;
     state.mode = document.getElementById('mode-select')?.value || 'campaign';
-    state.maxWaves = state.mode === 'endless' ? 999 : (state.mode === 'boss_rush' ? 10 : (state.mode === 'weekly' ? 12 : 20));
+    state.maxWaves = state.mode === 'endless' ? 999 : (state.mode === 'boss_rush' ? 10 : (state.mode === 'weekly' ? 12 : getCampaignMaxWaves(currentMap().num)));
     const modeGold = state.mode === 'boss_rush' ? 350 : (state.mode === 'weekly' ? 200 : 0);
     state.gold = 485 + modeGold + (saveData.techs.startGold || 0) * 55 + (state.buffGold ? 200 : 0) + (saveData.shopPerms?.perm_gold_aura ? 80 : 0) + (isTacticalRestStage(currentMap().num) ? 140 : 0);
     state.reviveUsed = false;
@@ -10055,14 +10163,20 @@
     state.spawnTimer = 0.2;
     state.waveActive = true;
     state.nextWaveTimer = 0;
-    SFX.play((state.wave === 5 || state.wave === 10 || state.wave === 15 || state.wave === 20) ? 'ult' : 'skill');
-    if (state.wave === 5) { showToast('⚠️ Đợt 5/20: Phó Tướng Địch xuất trận!'); triggerHeroDialogue('miniboss'); }
-    else if (state.wave === 10) { showToast('⚠️ Đợt 10/20: Trung Quân Tinh Nhuệ & Phó Tướng!'); triggerHeroDialogue('miniboss'); }
-    else if (state.wave === 15) { showToast('🚨 Đợt 15/20: Công Thành Tổng Lực!'); triggerHeroDialogue('miniboss'); }
-    else if (state.wave === 20) { showToast(`🔥 Đợt 20/20: ${STAGE_BOSSES[currentMap().num] || 'Đại Tướng Chủ Soái'} tiến công!`); triggerHeroDialogue('boss'); }
-    else {
+    const bossCnt = plan.list.filter(x => x.type === 'boss').length;
+    const miniCnt = plan.list.filter(x => x.type === 'miniboss').length;
+    SFX.play((bossCnt > 0 || miniCnt > 0) ? 'ult' : 'skill');
+    if (bossCnt >= 2) {
+      showToast(`🔥 Đợt ${state.wave}/${state.maxWaves}: Song Boss ${STAGE_BOSSES[currentMap().num] || 'Đại Tướng'} tổng công kích!`);
+      triggerHeroDialogue('boss');
+    } else if (bossCnt === 1) {
+      showToast(`🔥 Đợt ${state.wave}/${state.maxWaves}: ${STAGE_BOSSES[currentMap().num] || 'Đại Tướng Chủ Soái'} xuất trận!`);
+      triggerHeroDialogue('boss');
+    } else if (miniCnt > 0) {
+      showToast(`⚠️ Đợt ${state.wave}/${state.maxWaves}: Phó Tướng Địch dẫn quân đột kích!`);
+      triggerHeroDialogue('miniboss');
+    } else {
       showToast(`⚔️ Đợt ${state.wave}/${state.maxWaves} — ${currentMap().name}`);
-      if (state.mode === 'endless' && state.wave % 5 === 0) triggerHeroDialogue(state.wave % 10 === 0 ? 'boss' : 'miniboss');
     }
     updateHUD();
   }
@@ -11251,19 +11365,68 @@
       // 3. Main warm earthen trail
       ctx.strokeStyle = map.roadInner; ctx.lineWidth = 38;
       traceSmoothPath(lane, 0); ctx.stroke();
-      // 4. Subtle sunlit worn center & organic pebble flecks
+      // 4. Biome-specific road surface artwork (cached once on bgCanvas)
+      const roadBiome = (map.features.riverX > 0 || map.features.stakes || map.biome === 'river' || map.biome === 'swamp')
+        ? 'river'
+        : ((map.features.canyon || map.features.hills || map.biome === 'mountain')
+          ? 'mountain'
+          : ((map.features.village || map.features.citadel || map.biome === 'citadel') ? 'citadel' : 'delta'));
+
       ctx.strokeStyle = 'rgba(255, 240, 200, 0.14)'; ctx.lineWidth = 16;
       traceSmoothPath(lane, -1); ctx.stroke();
-      ctx.fillStyle = 'rgba(62, 42, 22, 0.32)';
+
+      if (roadBiome === 'delta') {
+        ctx.strokeStyle = 'rgba(72, 46, 22, 0.24)'; ctx.lineWidth = 3;
+        traceSmoothPath(lane, -8); ctx.stroke();
+        traceSmoothPath(lane, 8); ctx.stroke();
+      } else if (roadBiome === 'citadel') {
+        ctx.strokeStyle = 'rgba(235, 220, 185, 0.16)'; ctx.lineWidth = 28;
+        ctx.setLineDash([14, 6]);
+        traceSmoothPath(lane, 0); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       for (let i = 0; i < lane.length - 1; i++) {
         const a = lane[i], b = lane[i + 1];
         const segLen = Math.hypot(b.x - a.x, b.y - a.y);
-        const steps = Math.max(2, Math.floor(segLen / 52));
+        const ang = Math.atan2(b.y - a.y, b.x - a.x);
+        const nx = -Math.sin(ang), ny = Math.cos(ang);
+        const steps = Math.max(2, Math.floor(segLen / (roadBiome === 'river' ? 28 : 42)));
         for (let s = 1; s < steps; s++) {
           const t = s / steps;
-          const px = a.x + (b.x - a.x) * t + Math.sin(i * 7 + s * 3.1) * 9;
-          const py = a.y + (b.y - a.y) * t + Math.cos(i * 5 + s * 2.7) * 7;
-          ctx.beginPath(); ctx.ellipse(px, py, 3.2, 2.1, s * 0.7, 0, Math.PI * 2); ctx.fill();
+          const cx = a.x + (b.x - a.x) * t;
+          const cy = a.y + (b.y - a.y) * t;
+          if (roadBiome === 'river') {
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+            ctx.fillStyle = (s % 2 === 0) ? 'rgba(110, 68, 32, 0.55)' : 'rgba(88, 52, 24, 0.55)';
+            ctx.fillRect(-4, -17, 7, 34);
+            ctx.fillStyle = '#856534';
+            ctx.beginPath(); ctx.arc(0, -21, 2.4, 0, Math.PI * 2); ctx.arc(0, 21, 2.4, 0, Math.PI * 2); ctx.fill();
+            ctx.restore();
+          } else if (roadBiome === 'mountain') {
+            const side = (s % 2 === 0) ? 1 : -1;
+            ctx.fillStyle = 'rgba(68, 64, 60, 0.72)';
+            ctx.beginPath(); ctx.ellipse(cx + nx * 23 * side, cy + ny * 23 * side, 5.5, 3.8, ang + s * 0.4, 0, Math.PI * 2); ctx.fill();
+            ctx.strokeStyle = 'rgba(41, 37, 36, 0.35)'; ctx.lineWidth = 1.4;
+            ctx.beginPath(); ctx.moveTo(cx - 7, cy - 4); ctx.lineTo(cx + 2, cy + 1); ctx.lineTo(cx + 8, cy - 3); ctx.stroke();
+          } else if (roadBiome === 'citadel') {
+            ctx.save(); ctx.translate(cx, cy); ctx.rotate(ang);
+            ctx.strokeStyle = 'rgba(55, 45, 35, 0.32)'; ctx.lineWidth = 1.5;
+            ctx.strokeRect(-11, -14, 22, 13);
+            ctx.strokeRect(-7, 1, 20, 13);
+            ctx.restore();
+          } else {
+            const px = cx + Math.sin(i * 7 + s * 3.1) * 9;
+            const py = cy + Math.cos(i * 5 + s * 2.7) * 7;
+            ctx.fillStyle = 'rgba(62, 42, 22, 0.32)';
+            ctx.beginPath(); ctx.ellipse(px, py, 3.2, 2.1, s * 0.7, 0, Math.PI * 2); ctx.fill();
+            if (s % 3 === 0) {
+              const side = (s % 2 === 0) ? 1 : -1;
+              ctx.strokeStyle = 'rgba(74, 124, 52, 0.58)'; ctx.lineWidth = 1.6;
+              const gx = cx + nx * 24 * side, gy = cy + ny * 24 * side;
+              ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx - 3, gy - 5); ctx.moveTo(gx, gy); ctx.lineTo(gx + 3, gy - 6); ctx.stroke();
+            }
+          }
         }
       }
     });
@@ -12374,7 +12537,7 @@
     const isMythic = !!h.isMythic;
     const uInfo = getHeroUnlockInfo(h), unlocked = uInfo.unlocked;
     const lvl = saveData.heroLevels[h.id] || 1;
-    const starBonus = 1 + ((saveData.heroStars[h.id] || 3) - 3) * 0.14;
+    const starBonus = 1 + ((h.rarity || 3) - 3) * 0.08;
     const relic = RELICS.find(r => r.id === saveData.heroRelics[h.id]);
     const relicLvl = (relic && saveData.relicLevels) ? (saveData.relicLevels[relic.id] || 1) : 1;
     const rScale = 1 + (relicLvl - 1) * 0.15;
@@ -12404,7 +12567,10 @@
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex flex-wrap items-center justify-between gap-1">
               <div class="font-display font-bold text-base ${isMythic ? 'text-yellow-300' : 'text-amber-300'}">${h.name}</div>
-              <span class="px-2 py-0.5 rounded-lg font-bold text-[11px] ${unlocked ? 'bg-amber-950 text-amber-200 border border-amber-500/40' : 'bg-rose-950 text-rose-200 border border-rose-500/40'}">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span>
+              <div class="flex items-center gap-1">
+                <span class="px-1.5 py-0.5 rounded-lg font-bold text-[10px] border ${getHeroTierBadge(h).cls}">${getHeroTierBadge(h).txt}</span>
+                <span class="px-2 py-0.5 rounded-lg font-bold text-[11px] ${unlocked ? 'bg-amber-950 text-amber-200 border border-amber-500/40' : 'bg-rose-950 text-rose-200 border border-rose-500/40'}">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span>
+              </div>
             </div>
             <div class="text-amber-200/90 font-semibold">${h.title} • ${h.era}</div>
             <div class="text-stone-300 leading-relaxed">${h.bio}</div>
@@ -12502,37 +12668,45 @@ ${(() => {
     if (!h) return;
     const curId = saveData.heroRelics[h.id] || '';
     const sorted = [...RELICS].sort((a, b) => {
+      const au = isRelicUnlocked(a) ? 1 : 0, bu = isRelicUnlocked(b) ? 1 : 0;
+      if (au !== bu) return bu - au;
       const am = (a.matchHeroes && a.matchHeroes.includes(h.id)) ? 1 : 0;
       const bm = (b.matchHeroes && b.matchHeroes.includes(h.id)) ? 1 : 0;
-      return bm - am;
+      if (am !== bm) return bm - am;
+      return (a.unlockStage || 1) - (b.unlockStage || 1);
     });
     const listHtml = sorted.map(r => {
+      const rInfo = getRelicUnlockInfo(r), rUnlocked = rInfo.unlocked;
       const rl = (saveData.relicLevels && saveData.relicLevels[r.id]) || 1;
       const rc = rl * 55;
+      const gCost = r.gemCost || (140 + (r.unlockStage || 1) * 12);
       const isEq = curId === r.id;
       const isMatch = !!(r.matchHeroes && r.matchHeroes.includes(h.id));
       const matchNames = (r.matchHeroes || []).map(hid => HEROES_LIST.find(x => x.id === hid)?.name).filter(Boolean).join(', ');
       return `
-        <div class="p-2.5 rounded-xl border ${isEq ? 'border-emerald-400 bg-emerald-950/35' : (isMatch ? 'border-amber-400/70 bg-amber-950/30' : 'border-stone-700 bg-stone-900/90')} space-y-1.5">
+        <div class="p-2.5 rounded-xl border ${isEq ? 'border-emerald-400 bg-emerald-950/35' : (!rUnlocked ? 'border-stone-800 bg-stone-950/80 opacity-80' : (isMatch ? 'border-amber-400/70 bg-amber-950/30' : 'border-stone-700 bg-stone-900/90'))} space-y-1.5">
           <div class="flex items-start justify-between gap-2">
             <div class="flex items-center gap-2 min-w-0">
-              <span class="w-9 h-9 rounded-lg bg-stone-950 border ${isMatch ? 'border-amber-400/60' : 'border-stone-700'} flex items-center justify-center text-lg shrink-0">${r.icon}</span>
+              <span class="w-9 h-9 rounded-lg bg-stone-950 border ${isMatch ? 'border-amber-400/60' : 'border-stone-700'} flex items-center justify-center text-lg shrink-0 ${rUnlocked ? '' : 'grayscale'}">${r.icon}</span>
               <div class="min-w-0">
-                <div class="font-bold text-xs ${isMatch ? 'text-amber-300' : 'text-stone-100'} truncate">${r.name} <span class="text-indigo-300 font-normal">(Cấp ${rl}/5)</span></div>
+                <div class="font-bold text-xs ${isMatch ? 'text-amber-300' : 'text-stone-100'} truncate">${r.name} ${rUnlocked ? `<span class="text-indigo-300 font-normal">(Cấp ${rl}/5)</span>` : ''}</div>
                 <div class="text-[10px] text-sky-200">${r.bonus}</div>
               </div>
             </div>
-            ${isMatch ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[9px] font-bold text-amber-200 shrink-0">✨ Hợp Tướng</span>' : ''}
+            ${!rUnlocked ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/90 border border-rose-500/40 text-[9px] font-bold text-rose-200 shrink-0">🔒 ${rInfo.label}</span>` : (isMatch ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[9px] font-bold text-amber-200 shrink-0">✨ Hợp Tướng</span>' : '')}
           </div>
           <div class="text-[10px] text-stone-300 italic">${r.lore}</div>
           <div class="text-[10px] px-2 py-1 rounded-lg ${isMatch ? 'bg-amber-900/45 text-amber-200 border border-amber-500/40' : 'bg-stone-950/70 text-stone-400 border border-stone-800'}">
             <strong>✨ ${r.synergyName}:</strong> ${r.synergyDesc}
             ${!isMatch && matchNames ? `<div class="text-[9px] text-amber-300/75 mt-0.5">Hợp với: ${matchNames}</div>` : ''}
           </div>
-          <div class="flex flex-wrap gap-1.5 pt-0.5">
+          ${rUnlocked ? `<div class="flex flex-wrap gap-1.5 pt-0.5">
             <button data-equip-relic="${r.id}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${isEq ? 'bg-rose-950 border border-rose-400/60 text-rose-200' : 'btn-gold'}">${isEq ? '✖️ Tháo Ra' : '⚔️ Trang Bị'}</button>
             <button data-pick-upg-relic="${r.id}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-indigo-950 border border-indigo-400/60 text-indigo-200" ${rl >= 5 || saveData.gems < rc ? 'disabled' : ''}>${rl >= 5 ? '✨ Tối Đa C5' : `🔮 Nâng C${rl}→${rl+1} (${rc}💎)`}</button>
-          </div>
+          </div>` : `<div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+            <span class="text-[10px] text-amber-300/90 font-semibold">Tiến độ: ${rInfo.progress}</span>
+            <button data-unlock-relic="${r.id}" data-cost="${gCost}" class="btn-gold px-2.5 py-1 rounded-lg text-[10px]" ${saveData.gems < gCost ? 'disabled' : ''}>🔓 Mở Sớm (${gCost}💎)</button>
+          </div>`}
         </div>`;
     }).join('');
     openModal(`🗡️ Vật Phẩm Truyền Thuyết cho ${h.name} (💎 ${saveData.gems})`, `
@@ -12548,6 +12722,17 @@ ${(() => {
       else if (backTo === 'detail') showHeroDetailModal(h.id, 'heroes');
       else showHeroesModal();
     });
+    document.querySelectorAll('[data-unlock-relic]').forEach(b => b.addEventListener('click', () => {
+      const rid = b.dataset.unlockRelic, cost = Number(b.dataset.cost || 200);
+      if (saveData.gems < cost) return;
+      saveData.gems -= cost;
+      if (!Array.isArray(saveData.unlockedRelics)) saveData.unlockedRelics = [];
+      if (!saveData.unlockedRelics.includes(rid)) saveData.unlockedRelics.push(rid);
+      const rObj = RELICS.find(x => x.id === rid);
+      persistSave(); updateHUD();
+      showToast(`🔓 Đã mở khóa Bảo Vật: ${rObj ? rObj.name : rid}!`);
+      showRelicPickerModal(h.id, backTo);
+    }));
     document.querySelectorAll('[data-equip-relic]').forEach(b => b.addEventListener('click', () => {
       const rid = b.dataset.equipRelic;
       if (saveData.heroRelics[h.id] === rid) delete saveData.heroRelics[h.id];
@@ -12575,10 +12760,11 @@ ${(() => {
 
   function showHeroesModal() {
     const unlockedCount = HEROES_LIST.filter(isHeroUnlocked).length;
-    const cards = HEROES_LIST.map(h => {
+    const sortedHeroes = [...HEROES_LIST].sort((a, b) => (a.rarity || 3) - (b.rarity || 3) || (a.unlockStage || 1) - (b.unlockStage || 1));
+    const cards = sortedHeroes.map(h => {
       const isMythic = !!h.isMythic;
+      const tBadge = getHeroTierBadge(h);
       const lvl = saveData.heroLevels[h.id] || 1, cost = lvl * (isMythic ? 70 : 40), isActive = saveData.activeHeroes.includes(h.id);
-      const starCost = isMythic ? 140 : 80;
       const uInfo = getHeroUnlockInfo(h), unlocked = uInfo.unlocked;
       const gemUnlockCost = h.gemCost || (120 + (h.unlockStage || 1) * 42);
       const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
@@ -12596,7 +12782,7 @@ ${(() => {
             ${h.bossCounter ? `<div class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 truncate" title="${h.bossCounter.effectDesc}">⚔️ Khắc Chế ${h.bossCounter.bossLabel} (+${Math.round(h.bossCounter.dmgBonus*100)}% ST • ${h.bossCounter.effectDesc})</div>` : ''}
             ${unlocked ? `<div class="flex flex-wrap gap-1 pt-1">
               <button data-upg-hero="${h.id}" class="btn-gold px-2 py-1 rounded-lg text-[10px]" ${saveData.gems < cost ? 'disabled' : ''}>⬆️ Cấp (${cost}💎)</button>
-              <button data-star-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold bg-amber-950 border border-amber-400/60 text-amber-200">${(saveData.heroStars[h.id] || 3) >= 5 ? (isMythic ? '6★ Thần Thoại' : '5★ Tối Đa') : `⭐ Thăng Sao (${starCost}💎)`}</button>
+              <span class="px-2 py-1 rounded-lg text-[10px] font-bold border ${tBadge.cls}">${tBadge.txt}</span>
               <button data-pick-hero="${h.id}" class="px-2 py-1 rounded-lg text-[10px] font-bold border ${isActive ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200' : 'bg-stone-800 border-stone-600 text-stone-200'}">${isActive ? '✓ Xuất Trận' : 'Chọn Tướng'}</button>
             </div>
             ${(() => {
@@ -12650,11 +12836,7 @@ ${(() => {
       const cost = (saveData.heroLevels[id] || 1) * (h && h.isMythic ? 70 : 40);
       if (saveData.gems >= cost) { saveData.gems -= cost; saveData.heroLevels[id] = (saveData.heroLevels[id] || 1) + 1; persistSave(); try { if (CloudSync.isConfigured()) CloudSync.pushSave(true); } catch (e) {} initHeroesOnField(); renderHeroHUD(); updateHUD(); showHeroesModal(); }
     }));
-    document.querySelectorAll('[data-star-hero]').forEach(btn => btn.addEventListener('click', () => {
-      const id = btn.dataset.starHero, h = HEROES_LIST.find(x => x.id === id), st = saveData.heroStars[id] || 3;
-      const starCost = (h && h.isMythic) ? 140 : 80;
-      if (st < 5 && saveData.gems >= starCost) { saveData.gems -= starCost; saveData.heroStars[id] = st + 1; persistSave(); try { if (CloudSync.isConfigured()) CloudSync.pushSave(true); } catch (e) {} initHeroesOnField(); renderHeroHUD(); updateHUD(); showToast('⭐ Thăng Sao Danh Tướng thành công!'); showHeroesModal(); }
-    }));
+
     document.querySelectorAll('[data-relic-hero]').forEach(btn => btn.addEventListener('click', () => {
       showRelicPickerModal(btn.dataset.relicHero, 'heroes');
     }));
@@ -12693,7 +12875,7 @@ ${(() => {
     { id: 'trong_canh_thinh', cat: 'consumable', icon: '🥁', name: 'Hồi Trống Cảnh Thịnh', cost: 95, desc: 'Trống đồng Tây Sơn năm 1800: +20% tốc độ bắn toàn bộ Tháp suốt trận.' },
     { id: 'thap_dao_thinh', cat: 'consumable', icon: '🏺', name: 'Thạp Đồng Đào Thịnh', cost: 110, desc: 'Bảo vật Đông Sơn 2.500 năm tuổi: +30% Vàng thưởng khi tiêu diệt quân địch suốt trận.' },
     { id: 'relic_chest', cat: 'special', icon: '🎁', name: 'Rương Bảo Vật Sử Thi', cost: 150, desc: 'Mở khóa ngẫu nhiên 1 Bảo Vật Truyền Thuyết chưa có (hoặc +1 cấp bảo vật đang sở hữu).' },
-    { id: 'hero_star_pack', cat: 'special', icon: '⭐', name: 'Ấn Phong Tướng', cost: 180, desc: 'Tăng +1 Sao (tối đa 5⭐) hoặc +2 Cấp cho Tướng đội trưởng đang xuất trận.' },
+    { id: 'hero_star_pack', cat: 'special', icon: '🎖️', name: 'Ấn Phong Tướng', cost: 180, desc: 'Tăng ngay +2 Cấp cho Tướng đội trưởng đang xuất trận.' },
     { id: 'recruit_hero', cat: 'special', icon: '📜', name: 'Sớ Chiêu Hiền', cost: 240, desc: 'Chiêu mộ ngẫu nhiên 1 Danh Tướng mới chưa sở hữu (nếu đủ 36 tướng: +3 Cấp đội trưởng & hoàn 100 💎).' },
     { id: 'lao_ngoc_khanh', cat: 'special', icon: '🔱', name: 'Lao Ngọc Khánh', cost: 160, desc: 'Bạch khí tinh nhuệ Giảng Võ Trường thời Lê: tăng ngay +1 Cấp cho tất cả Tướng đang xuất trận.' },
     { id: 'mon_ha_sanh_an', cat: 'special', icon: '🏅', name: 'Ấn Môn Hạ Sảnh', cost: 210, desc: 'Ấn đồng triều Trần (1377): tặng ngay +1 bậc nâng cấp ngẫu nhiên cho 1 Công Nghệ chưa tối đa.' },
@@ -12833,27 +13015,23 @@ ${(() => {
         saveData.shopPerms[item.id] = true;
         showToast(`${item.icon} Đã kích hoạt vĩnh viễn ${item.name}!`);
       } else if (item.id === 'relic_chest') {
-        const unowned = RELICS.filter(r => !(saveData.relicLevels[r.id] > 0));
+        const avail = RELICS.filter(isRelicUnlocked);
+        const unowned = avail.filter(r => !(saveData.relicLevels[r.id] > 0));
         if (unowned.length) {
           const picked = unowned[Math.floor(Math.random() * unowned.length)];
           saveData.relicLevels[picked.id] = 1;
           showToast(`🎁 Nhận Bảo Vật mới: ${picked.icon} ${picked.name}!`);
         } else {
-          const picked = RELICS[Math.floor(Math.random() * RELICS.length)];
+          const pool = avail.length ? avail : [RELICS[0]];
+          const picked = pool[Math.floor(Math.random() * pool.length)];
           saveData.relicLevels[picked.id] = Math.min(5, (saveData.relicLevels[picked.id] || 1) + 1);
           showToast(`🎁 Nâng cấp Bảo Vật: ${picked.icon} ${picked.name} (Cấp ${saveData.relicLevels[picked.id]})!`);
         }
       } else if (item.id === 'hero_star_pack') {
-        const leadId = (saveData.activeHeroes && saveData.activeHeroes[0]) || 'tran_hung_dao';
+        const leadId = (saveData.activeHeroes && saveData.activeHeroes[0]) || 'trung_nhi';
         const leadHero = HEROES_LIST.find(h => h.id === leadId) || HEROES_LIST[0];
-        const curStar = saveData.heroStars[leadId] || 1;
-        if (curStar < 5) {
-          saveData.heroStars[leadId] = curStar + 1;
-          showToast(`⭐ ${leadHero.name} thăng lên ${curStar + 1} Sao!`);
-        } else {
-          saveData.heroLevels[leadId] = (saveData.heroLevels[leadId] || 1) + 2;
-          showToast(`⭐ ${leadHero.name} đã đạt 5⭐, thưởng +2 Cấp (Cấp ${saveData.heroLevels[leadId]})!`);
-        }
+        saveData.heroLevels[leadId] = (saveData.heroLevels[leadId] || 1) + 2;
+        showToast(`🎖️ Ấn Phong Tướng! ${leadHero.name} tăng +2 Cấp (Cấp ${saveData.heroLevels[leadId]})!`);
       } else if (item.id === 'lao_ngoc_khanh') {
         const active = (saveData.activeHeroes && saveData.activeHeroes.length) ? saveData.activeHeroes : ['tran_hung_dao', 'ly_thuong_kiet'];
         active.forEach(hid => { saveData.heroLevels[hid] = (saveData.heroLevels[hid] || 1) + 1; });
@@ -13064,12 +13242,18 @@ ${(() => {
         </div>`;
       }).join('')}</div>`;
         } else if (tab === 'relics') {
-      bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${RELICS.map(r => `
-        <div class="p-2.5 rounded-xl bg-stone-900/80 border border-indigo-500/35 text-xs space-y-1">
-          <div class="font-bold text-indigo-300">${r.icon || '🗡️'} ${r.name}</div>
+      bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${RELICS.map(r => {
+        const ri = getRelicUnlockInfo(r);
+        return `
+        <div class="p-2.5 rounded-xl bg-stone-900/80 border ${ri.unlocked ? 'border-indigo-500/35' : 'border-stone-800 opacity-80'} text-xs space-y-1">
+          <div class="flex items-center justify-between gap-1">
+            <div class="font-bold text-indigo-300 truncate">${r.icon || '🗡️'} ${r.name}</div>
+            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold shrink-0 ${ri.unlocked ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40' : 'bg-rose-950 text-rose-200 border border-rose-500/40'}">${ri.unlocked ? '✅ Đã mở' : `🔒 ${ri.label}`}</span>
+          </div>
           <div class="text-amber-300 font-semibold text-[11px]">${r.bonus}</div>
           <div class="text-stone-300 text-[11px]">${r.lore || ''}</div>
-        </div>`).join('')}</div>`;
+        </div>`;
+      }).join('')}</div>`;
     } else if (tab === 'towers') {
       bodyHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${towersList.map(tw => `
         <div class="p-2.5 rounded-xl bg-stone-900/80 border border-sky-500/30 text-xs space-y-1">
@@ -13548,6 +13732,7 @@ NOTIFY pgrst, 'reload schema';`;
       navigator.serviceWorker.register('/sw.js').catch(() => {});
     }
     resizeCanvas(); renderIntroMapsAndHeroes(); resetBattle(); state.paused = true; requestAnimationFrame(loop);
+    if (saveData._pendingMigrationToast) { const _mig = saveData._pendingMigrationToast; delete saveData._pendingMigrationToast; setTimeout(() => showToast(`💎 Hệ Tướng 3★–7★ mới! Hoàn ${_mig}💎 nâng cấp cũ + thưởng!`), 600); }
     document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.unlockSync(); SFX.play('skill'); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); applyShopBattleBuffs(); handleRotateOrResize(); });
     document.getElementById('btn-intro-pick-heroes').addEventListener('click', showHeroesModal);
     document.getElementById('btn-ios-pwa-guide')?.addEventListener('click', showPwaInstallModal);
