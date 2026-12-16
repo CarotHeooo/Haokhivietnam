@@ -20618,44 +20618,51 @@ NOTIFY pgrst, 'reload schema';`;
   }
 
   function triggerVictory() {
+    if (state.victory || state.gameOver) return;
     state.victory = true; state.paused = true;
+    const isCampaign = (state.mode || 'campaign') === 'campaign';
     const stars = state.hp >= Math.round(state.maxHp * 0.85) ? 3 : (state.hp >= Math.round(state.maxHp * 0.5) ? 2 : 1);
     saveData.victories++; trackDailyQuest('wins', 1); saveData.winStreak = (saveData.winStreak || 0) + 1; const perfectBonus = (state.hp >= state.maxHp) ? 30 : 0;
     const _diffMult = state.difficulty === 'legend' ? 1.35 : (state.difficulty === 'hard' ? 1.18 : 1.0);
     const _vReward = Math.round((state.mode === 'boss_rush' ? 180 : (state.mode === 'weekly' ? 160 : (state.mode === 'hardcore' ? 210 : 120))) * _diffMult);
     saveData.gems += _vReward + perfectBonus;
     const m = currentMap();
-    saveData.mapStars[m.id] = Math.max(saveData.mapStars[m.id] || 0, stars);
-    if (!saveData.mapDiffs) saveData.mapDiffs = {};
-    if (!saveData.mapDiffs[m.id]) saveData.mapDiffs[m.id] = { normal: false, hard: false, legend: false };
-    const _wasHardUnlocked = isDifficultyUnlocked(m.id, 'hard');
-    const _wasLegendUnlocked = isDifficultyUnlocked(m.id, 'legend');
-    saveData.mapDiffs[m.id][state.difficulty || 'normal'] = true;
-    const _justUnlockedDiff = (!_wasHardUnlocked && isDifficultyUnlocked(m.id, 'hard'))
-      ? 'Hào Kiệt (Khó)'
-      : ((!_wasLegendUnlocked && isDifficultyUnlocked(m.id, 'legend')) ? '👑 Huyền Thoại' : '');
-    const nextStage = STAGES.find(s => s.num === m.num + 1) || null;
+    let _justUnlockedDiff = '';
+    const nextStage = isCampaign ? (STAGES.find(s => s.num === m.num + 1) || null) : null;
     let justUnlockedNext = null;
-    if (m.num >= (saveData.unlockedStage || 1) && m.num < STAGES.length) { saveData.unlockedStage = m.num + 1; justUnlockedNext = nextStage; }
     let eraBonusInfo = null;
-    if (!saveData.eraMilestonesClaimed) saveData.eraMilestonesClaimed = {};
-    const eraStages = STAGES.filter(s => s.eraGroup === m.eraGroup);
-    const eraKey = 'era_' + m.eraGroup;
-    if (eraStages.length && eraStages.every(s => (saveData.mapStars[s.id] || 0) > 0) && !saveData.eraMilestonesClaimed[eraKey]) {
-      const eReward = 150 + m.eraGroup * 25;
-      saveData.eraMilestonesClaimed[eraKey] = true;
-      saveData.gems += eReward;
-      const eraObj = ERAS.find(e => e.num === m.eraGroup);
-      eraBonusInfo = { title: eraObj ? eraObj.title : ('Giai Đoạn ' + m.eraGroup), reward: eReward };
+    if (isCampaign) {
+      saveData.mapStars[m.id] = Math.max(saveData.mapStars[m.id] || 0, stars);
+      if (!saveData.mapDiffs) saveData.mapDiffs = {};
+      if (!saveData.mapDiffs[m.id]) saveData.mapDiffs[m.id] = { normal: false, hard: false, legend: false };
+      const _wasHardUnlocked = isDifficultyUnlocked(m.id, 'hard');
+      const _wasLegendUnlocked = isDifficultyUnlocked(m.id, 'legend');
+      saveData.mapDiffs[m.id][state.difficulty || 'normal'] = true;
+      _justUnlockedDiff = (!_wasHardUnlocked && isDifficultyUnlocked(m.id, 'hard'))
+        ? 'Hào Kiệt (Khó)'
+        : ((!_wasLegendUnlocked && isDifficultyUnlocked(m.id, 'legend')) ? '👑 Huyền Thoại' : '');
+      if (m.num >= (saveData.unlockedStage || 1) && m.num < STAGES.length) { saveData.unlockedStage = m.num + 1; justUnlockedNext = nextStage; }
+      if (!saveData.eraMilestonesClaimed) saveData.eraMilestonesClaimed = {};
+      const eraStages = STAGES.filter(s => s.eraGroup === m.eraGroup);
+      const eraKey = 'era_' + m.eraGroup;
+      if (eraStages.length && eraStages.every(s => (saveData.mapStars[s.id] || 0) > 0) && !saveData.eraMilestonesClaimed[eraKey]) {
+        const eReward = 150 + m.eraGroup * 25;
+        saveData.eraMilestonesClaimed[eraKey] = true;
+        saveData.gems += eReward;
+        const eraObj = ERAS.find(e => e.num === m.eraGroup);
+        eraBonusInfo = { title: eraObj ? eraObj.title : ('Chương ' + m.eraGroup), reward: eReward };
+      }
     }
+    const modeLabel = state.mode === 'boss_rush' ? 'Boss Rush (Đấu Boss)' : (state.mode === 'weekly' ? 'Đấu Trường Tuần' : 'Chiến Dịch');
     const nextDoc = nextStage ? getStageDoctrine(nextStage.num) : null;
     const nextCounters = nextStage ? HEROES_LIST.filter(h => h.bossCounter && h.bossCounter.stageNum === nextStage.num).map(h => `${h.name} (${h.bossCounter.effectDesc})`).join(' • ') : '';
     persistSave(); try { if (CloudSync.isConfigured()) CloudSync.pushSave(true); } catch (e) {} SFX.play('victory'); triggerHaptic([40, 30, 75]);
-    openModal('🏆 ĐẠI THẮNG NON SÔNG!', `
+    openModal(isCampaign ? '🏆 ĐẠI THẮNG NON SÔNG!' : `🏆 HOÀN THÀNH ${modeLabel.toUpperCase()}!`, `
       <div class="text-center space-y-2.5">
         <div class="text-3xl">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
         <p class="text-sm text-amber-200 font-semibold">Đã bảo vệ vững chắc ${m.name} (${m.era})!</p>
-        ${eraBonusInfo ? `<p class="text-xs text-yellow-300 font-bold bg-amber-950/70 border border-amber-400/50 rounded-xl py-1.5 px-2">🏆 Hoàn Thành Giai Đoạn ${eraBonusInfo.title}: +${eraBonusInfo.reward} 💎!</p>` : ''}
+        ${!isCampaign ? `<p class="text-xs text-sky-300 font-semibold bg-sky-950/60 border border-sky-400/40 rounded-xl py-1.5 px-2">🛡️ Chế độ ${modeLabel}: Chỉ nhận thưởng Ngọc, không mở khóa màn/độ khó Chiến Dịch.</p>` : ''}
+        ${eraBonusInfo ? `<p class="text-xs text-yellow-300 font-bold bg-amber-950/70 border border-amber-400/50 rounded-xl py-1.5 px-2">🏆 Hoàn Thành ${eraBonusInfo.title}: +${eraBonusInfo.reward} 💎!</p>` : ''}
         ${justUnlockedNext ? `<p class="text-xs text-emerald-300 font-bold">🔓 Đã mở khóa Màn ${justUnlockedNext.num}: ${justUnlockedNext.name}!</p>` : ''}
         ${_justUnlockedDiff ? `<p class="text-xs text-amber-300 font-bold">🔓 Đã mở khóa độ khó ${_justUnlockedDiff} cho ${m.name}!</p>` : ''}
         <p class="text-xs text-stone-300">Thưởng: <strong>+${_vReward} 💎</strong>${perfectBonus ? ` <span class="text-emerald-300 font-bold">(+${perfectBonus}💎 Hoàn Hảo 100% Máu!)</span>` : ''} • Chuỗi thắng: ${saveData.winStreak}🔥!</p>
@@ -20666,7 +20673,7 @@ NOTIFY pgrst, 'reload schema';`;
           <div class="text-stone-300">${nextStage.brief}</div>
           <div class="text-rose-300">⚔️ Lối đánh địch: ${nextDoc.title} — ${nextDoc.hint}</div>
           <div class="text-emerald-300">🎯 Nhiệm vụ: ${nextStage.mission}${nextCounters ? ` • <span class="text-sky-300">Khắc chế Boss: ${nextCounters}</span>` : ''}</div>
-        </div>` : '<p class="text-xs text-yellow-300 font-bold">🎉 Bạn đã chinh phục toàn bộ 50 Chiến Trường Lịch Sử Đại Việt!</p>'}
+        </div>` : (isCampaign ? `<p class="text-xs text-yellow-300 font-bold">🎉 Bạn đã chinh phục toàn bộ ${STAGES.length} Chiến Trường Lịch Sử Đại Việt!</p>` : '')}
         <div class="flex flex-wrap gap-2 justify-center pt-1">
           ${nextStage ? `<button id="btn-next-stage" class="btn-gold px-5 py-2 rounded-xl text-sm font-bold shadow-lg">➡️ Màn Tiếp Theo (Màn ${nextStage.num})</button>` : ''}
           <button id="btn-replay" class="px-4 py-2 rounded-xl bg-stone-800 border border-amber-500/40 text-amber-200 text-sm font-bold">🔄 Chơi Lại</button>
@@ -20675,15 +20682,23 @@ NOTIFY pgrst, 'reload schema';`;
       </div>`);
     document.getElementById('btn-next-stage')?.addEventListener('click', () => {
       if (!nextStage) return;
+      const enteredNewChapter = nextStage.eraGroup !== m.eraGroup;
       state.mapId = nextStage.id;
-      document.getElementById('intro-screen')?.classList.add('hidden');
-      state.started = true;
-      closeModal();
-      resetBattle();
-      handleRotateOrResize();
-      try { SFX.init(); } catch (e) {}
-      startNextWave();
-      showToast(`⚔️ Bắt đầu Màn ${nextStage.num}: ${nextStage.name}!`);
+      const goNext = () => {
+        document.getElementById('intro-screen')?.classList.add('hidden');
+        state.started = true;
+        closeModal();
+        resetBattle();
+        handleRotateOrResize();
+        try { SFX.init(); } catch (e) {}
+        startNextWave();
+        showToast(`⚔️ Bắt đầu Màn ${nextStage.num}: ${nextStage.name}!`);
+      };
+      if (enteredNewChapter) {
+        showChapterIntroModal(nextStage, goNext, false);
+      } else {
+        goNext();
+      }
     });
     document.getElementById('btn-replay').addEventListener('click', () => { closeModal(); resetBattle(); });
     document.getElementById('btn-vic-home').addEventListener('click', () => { closeModal(); returnToHome(); });
