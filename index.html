@@ -288,7 +288,7 @@
       <!-- Đội Hình, Ô Vật Phẩm Truyền Thuyết & Tiến Độ -->
       <div class="flex flex-wrap items-center justify-center gap-1.5 text-[11px] sm:text-xs pt-0.5">
         <span class="text-amber-200 font-bold">⚔️ Đội hình:</span>
-        <span id="intro-heroes-label" class="px-2.5 py-1 rounded-lg bg-stone-900 border border-amber-500/40 text-amber-300 font-semibold">Trần Hưng Đạo & Lý Thường Kiệt</span>
+        <button id="intro-heroes-label" type="button" class="px-2.5 py-1 rounded-lg bg-stone-900 hover:bg-stone-800 border border-amber-500/50 text-amber-300 font-semibold cursor-pointer transition active:scale-[0.98]" title="Chạm để xem thông tin Đội Hình, Trang Bị, Cấp & Bảo Vật">Trưng Nhị & Lê Chân ▾</button>
         <span id="intro-lock-note" class="px-2.5 py-1 rounded-lg bg-stone-900/90 border border-stone-700 text-stone-300 font-semibold">🔒 Vượt ải trước để mở ải sau</span>
       </div>
       <div id="intro-relic-slots" class="flex flex-wrap items-center justify-center gap-1.5 text-[10px] sm:text-[11px]"></div>
@@ -9501,6 +9501,18 @@
     { id: 'thiet_truong_phu_dong', unlockEra: 8, unlockStage: 46, gemCost: 620, icon: '🦯', name: 'Thiết Trượng Phù Đổng', bonus: '+28% Công • +15% Máu', atkMult: 1.28, hpMult: 1.15, cdMult: 1, lore: 'Roi sắt rèn lửa hồng của Thánh Gióng, gãy roi vẫn nhổ bụi tre ngà quét sạch giặc Ân.', matchHeroes: ['myth_giong', 'phung_hung', 'mai_hac_de'], synergyName: 'Kỳ Tích Phù Đổng', synergyDesc: '35% xác suất Choáng địch 0.8s & đánh lan 45% ST.', synergy: { stunChance: 0.35, splash: 0.45 } },
     { id: 'ngoc_an_van_lang', unlockEra: 8, unlockStage: 49, gemCost: 700, icon: '👑', name: 'Ngọc Ấn Văn Lang', bonus: '+22% Công • +22% Máu • -18% Hồi Chiêu', atkMult: 1.22, hpMult: 1.22, cdMult: 0.82, lore: 'Ấn ngọc truyền đời của các Vua Hùng, kết tinh linh khí 4.000 năm dựng nước giữ nước.', matchHeroes: ['lac_long_quan', 'au_co', 'an_duong_vuong', 'ly_thanh_tong', 'ly_nam_de'], synergyName: 'Kỳ Tích Quốc Tổ', synergyDesc: '+16% Công, +16% Máu & -12% Hồi Chiêu toàn diện.', synergy: { atkBonus: 0.16, hpBonus: 0.16, cdBonus: 0.12 } }
   ];
+  const EQUIPMENTS = [
+    { id: 'giao_dong_son', unlockEra: 1, unlockStage: 1, gemCost: 0, icon: '🔱', name: 'Giáo Đồng Đông Sơn', bonus: '+12% Công • +10% Tốc Đánh', atkMult: 1.12, hpMult: 1, cdMult: 1, rateBonus: 0.10, rangeBonus: 0, speedBonus: 0, lore: 'Mũi giáo đồng thau họng tra cán cổ đại thời Hùng Vương, sắc bén và cơ động.' },
+    { id: 'giap_phien_dong', unlockEra: 1, unlockStage: 2, gemCost: 120, icon: '🛡️', name: 'Giáp Phiến Đồng', bonus: '+18% Máu • +6% Công', atkMult: 1.06, hpMult: 1.18, cdMult: 1, rateBonus: 0, rangeBonus: 0, speedBonus: 0, lore: 'Bộ giáp gồm 16 phiến đồng khắc hoa văn rùa hộ mệnh của thủ lĩnh Đông Sơn – Tây Âu.' },
+    { id: 'no_lien_chau_eq', unlockEra: 1, unlockStage: 4, gemCost: 150, icon: '🏹', name: 'Nỏ Liên Châu Cổ Loa', bonus: '+16% Công • +20% Tầm Đánh', atkMult: 1.16, hpMult: 1, cdMult: 1, rateBonus: 0, rangeBonus: 0.20, speedBonus: 0, lore: 'Kim Quang Linh Trảo Thần Nỏ do tướng Cao Lỗ chế tác, bắn liên tiếp nhiều mũi tên đồng.' },
+    { id: 'mu_tru_tien_le', unlockEra: 3, unlockStage: 14, gemCost: 210, icon: '🪖', name: 'Mũ Trụ Lục Quân', bonus: '+22% Máu • -8% Hồi Chiêu', atkMult: 1, hpMult: 1.22, cdMult: 0.92, rateBonus: 0, rangeBonus: 0, speedBonus: 0, lore: 'Mũ trụ chiến trận vua Lê Đại Hành xuống chiếu chế tạo năm 1002 cho sáu quân.' },
+    { id: 'cau_liem_ly_tran', unlockEra: 4, unlockStage: 20, gemCost: 260, icon: '🪝', name: 'Câu Liêm Lý – Trần', bonus: '+20% Công • +12% Tốc Đánh', atkMult: 1.20, hpMult: 1, cdMult: 1, rateBonus: 0.12, rangeBonus: 0, speedBonus: 0, lore: 'Binh khí cán dài vừa đâm vừa bổ và móc ngã kỵ binh địch phổ biến thời Lý – Trần.' },
+    { id: 'thuy_y_giap_sat', unlockEra: 5, unlockStage: 26, gemCost: 310, icon: '🥋', name: 'Thủy Y & Giáp Sắt', bonus: '+26% Máu • +10% Công', atkMult: 1.10, hpMult: 1.26, cdMult: 1, rateBonus: 0, rangeBonus: 0, speedBonus: 0, lore: 'Áo lụa thủy y lót trong giáp sắt dày, bảo vệ tướng lĩnh Đại Việt khi giáp lá cà.' },
+    { id: 'sung_than_co', unlockEra: 5, unlockStage: 30, gemCost: 360, icon: '💥', name: 'Súng Thần Cơ', bonus: '+24% Công • +25% Tầm Đánh', atkMult: 1.24, hpMult: 1, cdMult: 1, rateBonus: 0, rangeBonus: 0.25, speedBonus: 0, lore: 'Hỏa khí bắn xa do Hồ Nguyên Trừng phát minh, uy lực chấn động chiến trường.' },
+    { id: 'dinh_nam_dao', unlockEra: 6, unlockStage: 35, gemCost: 420, icon: '⚔️', name: 'Định Nam Đao', bonus: '+28% Công • +14% Máu', atkMult: 1.28, hpMult: 1.14, cdMult: 1, rateBonus: 0, rangeBonus: 0, speedBonus: 0, lore: 'Thanh đại đao dài 2,55m nặng hơn 25kg thời Lê – Mạc, chém phá giáp trụ địch.' },
+    { id: 'o_long_dao', unlockEra: 7, unlockStage: 40, gemCost: 480, icon: '🐉', name: 'Ô Long Đao', bonus: '+32% Công • +12% Tốc Chạy', atkMult: 1.32, hpMult: 1, cdMult: 1, rateBonus: 0, rangeBonus: 0, speedBonus: 0.12, lore: 'Đại đao thép đen lừng danh theo vua Quang Trung đại phá quân Xiêm và Mãn Thanh.' },
+    { id: 'song_than_con', unlockEra: 8, unlockStage: 46, gemCost: 560, icon: '🥢', name: 'Song Thần Côn', bonus: '+28% Công • +22% Tốc Đánh • -10% Hồi Chiêu', atkMult: 1.28, hpMult: 1, cdMult: 0.90, rateBonus: 0.22, rangeBonus: 0, speedBonus: 0, lore: 'Ngân côn và Thiết côn của hai danh tướng Tây Sơn Võ Đình Tú – Đặng Xuân Phong.' }
+  ];
   let activeSlot = 1;
   try { activeSlot = Number(localStorage.getItem('hao_khi_active_slot')) || 1; } catch (e) {}
   const getSaveKey = () => `hao_khi_dai_viet_slot_${activeSlot}`;
@@ -9512,7 +9524,7 @@
     mapStars: {}, heroLevels: { trung_nhi: 1, le_chan: 1 },
     heroStars: { trung_nhi: 3, le_chan: 3 },
     heroSystemV2Migrated: true,
-    heroRelics: {}, relicLevels: {}, starChestsClaimed: {}, lang: 'vi',
+    heroRelics: {}, relicLevels: {}, heroEquips: {}, equipLevels: {}, unlockedEquips: [], starChestsClaimed: {}, lang: 'vi',
     techs: { towerDmg: 0, towerRange: 0, towerRate: 0, critChance: 0, towerArmorPierce: 0, drumAuraBoost: 0, heroAtk: 0, heroCd: 0, heroEnergyGain: 0, troopHp: 0, troopRegen: 0, troopDiscount: 0, bossSlayer: 0, wallHp: 0, startGold: 0, bountyGold: 0, citadelDmg: 0, sellRefund: 0, trapPower: 0, towerBuildDiscount: 0 },
     dailyClaims: {}, eraMilestonesClaimed: {},
     streakDay: 0, lastStreakDate: '',
@@ -9535,7 +9547,7 @@
           ...defaultSave(), ...p,
           heroLevels: { ...defaultSave().heroLevels, ...(p.heroLevels || {}) },
           heroStars: { ...defaultSave().heroStars, ...(p.heroStars || {}) },
-          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
+          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, heroEquips: { ...(p.heroEquips || {}) }, equipLevels: { ...(p.equipLevels || {}) }, unlockedEquips: Array.isArray(p.unlockedEquips) ? [...p.unlockedEquips] : [], starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
           shopInv: { ...defaultSave().shopInv, ...(p.shopInv || {}) },
@@ -9576,6 +9588,12 @@
           Object.keys(saveData.heroRelics).forEach(hid => {
             const rObj = RELICS.find(r => r.id === saveData.heroRelics[hid]);
             if (rObj && !isRelicUnlocked(rObj)) delete saveData.heroRelics[hid];
+          });
+        }
+        if (saveData.heroEquips) {
+          Object.keys(saveData.heroEquips).forEach(hid => {
+            const eObj = EQUIPMENTS.find(e => e.id === saveData.heroEquips[hid]);
+            if (eObj && !isEquipUnlocked(eObj)) delete saveData.heroEquips[hid];
           });
         }
       }
@@ -9708,7 +9726,7 @@
           ...defaultSave(), ...p,
           heroLevels: { ...defaultSave().heroLevels, ...(p.heroLevels || {}) },
           heroStars: { ...defaultSave().heroStars, ...(p.heroStars || {}) },
-          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, starChestsClaimed: { ...(p.starChestsClaimed || {}) },
+          heroRelics: { ...(p.heroRelics || {}) }, relicLevels: { ...(p.relicLevels || {}) }, heroEquips: { ...(p.heroEquips || {}) }, equipLevels: { ...(p.equipLevels || {}) }, unlockedEquips: Array.isArray(p.unlockedEquips) ? [...p.unlockedEquips] : [], starChestsClaimed: { ...(p.starChestsClaimed || {}) },
           techs: { ...defaultSave().techs, ...(p.techs || {}) },
           dailyClaims: { ...(p.dailyClaims || {}) },
           shopInv: { ...defaultSave().shopInv, ...(p.shopInv || {}) },
@@ -9849,6 +9867,22 @@
     };
   }
   function isRelicUnlocked(r) { return getRelicUnlockInfo(r).unlocked; }
+  function getEquipUnlockInfo(eq) {
+    if (!eq) return { unlocked: false, label: 'Khóa', progress: '' };
+    if ((saveData.unlockedEquips && saveData.unlockedEquips.includes(eq.id)) || (saveData.equipLevels && saveData.equipLevels[eq.id] > 0)) {
+      return { unlocked: true, label: 'Đã mở khóa', progress: '' };
+    }
+    const reqStage = eq.unlockStage || 1;
+    const eraNum = eq.unlockEra || 1;
+    const eraObj = ERAS.find(e => e.num === eraNum);
+    const cur = saveData.unlockedStage || 1;
+    return {
+      unlocked: cur >= reqStage,
+      label: `GĐ ${eraNum}${eraObj ? ` (${eraObj.title})` : ''} • Ải ${reqStage}`,
+      progress: `Ải ${Math.min(cur, reqStage)}/${reqStage}`
+    };
+  }
+  function isEquipUnlocked(eq) { return getEquipUnlockInfo(eq).unlocked; }
 
   /* =========================================================
      5. CAMERA & CANVAS SETUP
@@ -10042,17 +10076,92 @@
     { ids: ['quang_trung', 'bui_thi_xuan'], name: 'Thần Tốc Tây Sơn', desc: '+20% Công & +16% Tốc Đánh', atkMult: 1.20, spdMult: 1.16 },
     { ids: ['quang_trung', 'dang_tien_dong'], name: 'Đại Phá Đống Đa', desc: '+18% Công & +15% Tốc Đánh', atkMult: 1.18, spdMult: 1.15 }
   ];
+  const DYNASTY_SYNERGIES = {
+    hong_bang: {
+      key: 'hong_bang', dynastyName: 'Hồng Bàng – Âu Lạc', shortName: 'Hồng Bàng',
+      t2: { name: 'Huyết Mạch Lạc Việt', desc: '+14% Công & +14% Máu', atkMult: 1.14, hpMult: 1.14 },
+      t3: { name: 'Hào Khí Văn Lang – Âu Lạc', desc: '+24% Công, +22% Máu & +12% Tầm Đánh', atkMult: 1.24, hpMult: 1.22, rangeMult: 1.12 }
+    },
+    than_thoai: {
+      key: 'than_thoai', dynastyName: 'Thần Thoại – Tứ Bất Tử', shortName: 'Thần Thoại',
+      t2: { name: 'Linh Khí Tứ Bất Tử', desc: '+20% Công & +18% Máu', atkMult: 1.20, hpMult: 1.18 },
+      t3: { name: 'Thần Uy Đại Việt', desc: '+28% Công, +24% Máu & +20% Hồi Nộ', atkMult: 1.28, hpMult: 1.24, energyMult: 1.20 }
+    },
+    bac_thuoc: {
+      key: 'bac_thuoc', dynastyName: 'Bắc Thuộc – Khởi Nghĩa', shortName: 'Tự Chủ',
+      t2: { name: 'Khí Phách Mê Linh', desc: '+15% Công & +12% Tốc Đánh', atkMult: 1.15, spdMult: 1.12 },
+      t3: { name: 'Hào Khí Khởi Nghĩa', desc: '+25% Công, +20% Máu & +18% Tốc Đánh', atkMult: 1.25, hpMult: 1.20, spdMult: 1.18 }
+    },
+    ngo_dinh_le: {
+      key: 'ngo_dinh_le', dynastyName: 'Ngô – Đinh – Tiền Lê', shortName: 'Ngô-Đinh-Lê',
+      t2: { name: 'Cờ Lau Tự Chủ', desc: '+14% Công & +15% Máu', atkMult: 1.14, hpMult: 1.15 },
+      t3: { name: 'Bạch Đằng – Hoa Lư', desc: '+22% Công, +24% Máu & +15% Hồi Nộ', atkMult: 1.22, hpMult: 1.24, energyMult: 1.15 }
+    },
+    nha_ly: {
+      key: 'nha_ly', dynastyName: 'Nhà Lý', shortName: 'Nhà Lý',
+      t2: { name: 'Nam Quốc Sơn Hà', desc: '+18% Công & +15% Tốc Đánh', atkMult: 1.18, spdMult: 1.15 },
+      t3: { name: 'Thiên Đô Thăng Long', desc: '+26% Công, +20% Tốc Đánh & -10% Hồi Chiêu', atkMult: 1.26, spdMult: 1.20, cdMult: 0.90 }
+    },
+    nha_tran: {
+      key: 'nha_tran', dynastyName: 'Nhà Trần', shortName: 'Nhà Trần',
+      t2: { name: 'Hào Khí Đông A', desc: '+16% Công & +14% Máu', atkMult: 1.16, hpMult: 1.14 },
+      t3: { name: 'Hào Khí Đông A (Tam Kiệt)', desc: '+26% Công, +22% Máu & -12% Hồi Chiêu', atkMult: 1.26, hpMult: 1.22, cdMult: 0.88 }
+    },
+    lam_son: {
+      key: 'lam_son', dynastyName: 'Nghĩa Quân Lam Sơn', shortName: 'Lam Sơn',
+      t2: { name: 'Nghĩa Quân Lam Sơn', desc: '+15% Công & +18% Máu', atkMult: 1.15, hpMult: 1.18 },
+      t3: { name: 'Bình Ngô Đại Cáo', desc: '+25% Công, +28% Máu & -10% Hồi Chiêu', atkMult: 1.25, hpMult: 1.28, cdMult: 0.90 }
+    },
+    tay_son: {
+      key: 'tay_son', dynastyName: 'Nhà Tây Sơn', shortName: 'Tây Sơn',
+      t2: { name: 'Thần Tốc Tây Sơn', desc: '+18% Công & +12% Tốc Đánh', atkMult: 1.18, spdMult: 1.12 },
+      t3: { name: 'Tây Sơn Tam Kiệt', desc: '+28% Công, +22% Tốc Đánh & -12% Hồi Chiêu', atkMult: 1.28, spdMult: 1.22, cdMult: 0.88 }
+    }
+  };
+
+  function getHeroDynastyKey(h) {
+    if (!h) return null;
+    if (h.isMythic || h.id === 'myth_giong' || h.id === 'myth_son_tinh') return 'than_thoai';
+    const era = h.era || '';
+    if (era.includes('Hồng Bàng') || era.includes('Âu Lạc')) return 'hong_bang';
+    if (era.includes('Hai Bà Trưng') || era.includes('Khởi Nghĩa') || era.includes('Tiền Lý')) return 'bac_thuoc';
+    if (era.includes('Nam Hán') || era.includes('Nhà Ngô') || era.includes('Nhà Đinh') || era.includes('Tiền Lê')) return 'ngo_dinh_le';
+    if (era.includes('Nhà Lý')) return 'nha_ly';
+    if (era.includes('Nhà Trần')) return 'nha_tran';
+    if (era.includes('Hậu Lê')) return 'lam_son';
+    if (era.includes('Tây Sơn')) return 'tay_son';
+    return null;
+  }
+
   function getActiveSynergy(heroIds) {
     if (!Array.isArray(heroIds) || heroIds.length < 2) return null;
-    const [a, b] = heroIds;
-    const exact = HERO_SYNERGIES.find(s => (s.ids[0] === a && s.ids[1] === b) || (s.ids[0] === b && s.ids[1] === a));
-    if (exact) return exact;
-    const hA = HEROES_LIST.find(h => h.id === a), hB = HEROES_LIST.find(h => h.id === b);
-    if (hA && hB) {
-      const eA = (hA.era || '').split('(')[0].trim(), eB = (hB.era || '').split('(')[0].trim();
-      if (eA && eB && (eA.includes(eB) || eB.includes(eA) || (hA.isMythic && hB.isMythic))) {
-        return { name: `Hiệp Lực ${eA}`, desc: '+12% Công & +12% Máu', atkMult: 1.12, hpMult: 1.12 };
+    const counts = {};
+    heroIds.forEach(id => {
+      const h = HEROES_LIST.find(x => x.id === id);
+      const dk = getHeroDynastyKey(h);
+      if (dk) counts[dk] = (counts[dk] || 0) + 1;
+    });
+    const bestDyn3 = Object.entries(counts).find(([, c]) => c >= 3);
+    if (bestDyn3) {
+      const d = DYNASTY_SYNERGIES[bestDyn3[0]];
+      if (d) return { ...d.t3, tier: 3, count: 3, isDynasty: true, dynastyKey: d.key, dynastyName: d.dynastyName };
+    }
+    for (let i = 0; i < heroIds.length; i++) {
+      for (let j = i + 1; j < heroIds.length; j++) {
+        const a = heroIds[i], b = heroIds[j];
+        const exact = HERO_SYNERGIES.find(s => (s.ids[0] === a && s.ids[1] === b) || (s.ids[0] === b && s.ids[1] === a));
+        if (exact) {
+          const hA = HEROES_LIST.find(x => x.id === a), hB = HEROES_LIST.find(x => x.id === b);
+          const dkA = getHeroDynastyKey(hA), dkB = getHeroDynastyKey(hB);
+          const sameDyn = (dkA && dkA === dkB) ? DYNASTY_SYNERGIES[dkA] : null;
+          return { ...exact, tier: 2, count: 2, isPair: true, dynastyKey: sameDyn?.key || null, dynastyName: sameDyn?.dynastyName || null };
+        }
       }
+    }
+    const bestDyn2 = Object.entries(counts).find(([, c]) => c >= 2);
+    if (bestDyn2) {
+      const d = DYNASTY_SYNERGIES[bestDyn2[0]];
+      if (d) return { ...d.t2, tier: 2, count: 2, isDynasty: true, dynastyKey: d.key, dynastyName: d.dynastyName };
     }
     return null;
   }
@@ -10062,6 +10171,7 @@
     const posList = currentMap().heroPos;
     let ids = (Array.isArray(saveData.activeHeroes) && saveData.activeHeroes.length >= 2) ? saveData.activeHeroes.slice(0, 3) : ['trung_nhi', 'le_chan'];
     if (state.mode === 'hardcore') ids = [ids[0]];
+    const teamSyn = getActiveSynergy(ids);
     ids.forEach((id, idx) => {
       const base = HEROES_LIST.find(h => h.id === id) || HEROES_LIST[idx];
       const lvl = saveData.heroLevels[base.id] || 1;
@@ -10073,22 +10183,30 @@
       const rAtk = relic ? 1 + (relic.atkMult - 1) * rScale : 1;
       const rHp = relic ? 1 + (relic.hpMult - 1) * rScale : 1;
       const rCd = relic ? Math.max(0.55, 1 - (1 - relic.cdMult) * rScale) : 1;
+      const _rawEq = EQUIPMENTS.find(e => e.id === (saveData.heroEquips && saveData.heroEquips[base.id]));
+      const eq = (_rawEq && isEquipUnlocked(_rawEq)) ? _rawEq : null;
+      const eqLvl = (eq && saveData.equipLevels) ? (saveData.equipLevels[eq.id] || 1) : 1;
+      const eScale = 1 + (eqLvl - 1) * 0.15;
+      const eAtk = eq ? 1 + (eq.atkMult - 1) * eScale : 1;
+      const eHp = eq ? 1 + (eq.hpMult - 1) * eScale : 1;
+      const eCd = eq ? Math.max(0.65, 1 - (1 - eq.cdMult) * eScale) : 1;
       const syn = (relic && Array.isArray(relic.matchHeroes) && relic.matchHeroes.includes(base.id)) ? relic.synergy : null;
       const mult = (1 + (lvl - 1) * 0.16) * starBonus;
       const tHero = saveData.techs.heroAtk || 0;
       const furyAtk = state.shopBattleBuffs?.heroFury ? 1.25 : 1;
       const furyCd = state.shopBattleBuffs?.heroFury ? 0.80 : 1;
-      const atkMult = mult * rAtk * (1 + tHero * 0.12) * (1 + (syn?.atkBonus || 0)) * furyAtk;
-      const hpMult = mult * rHp * (1 + tHero * 0.10) * (1 + (syn?.hpBonus || 0));
-      const finalCd = Math.max(0.45, rCd * (1 - (syn?.cdBonus || 0)) * furyCd);
+      const atkMult = mult * rAtk * eAtk * (1 + tHero * 0.12) * (1 + (syn?.atkBonus || 0)) * furyAtk * (teamSyn?.atkMult || 1);
+      const hpMult = mult * rHp * eHp * (1 + tHero * 0.10) * (1 + (syn?.hpBonus || 0)) * (teamSyn?.hpMult || 1);
+      const finalCd = Math.max(0.45, rCd * eCd * (1 - (syn?.cdBonus || 0)) * furyCd * (teamSyn?.cdMult || 1));
       const pos = posList[idx] || { x: Math.round((posList[0].x + posList[1].x) / 2), y: Math.round((posList[0].y + posList[1].y) / 2) };
       state.heroes.push({
         ...base, level: lvl, battleLevel: 1, xp: 0, nextXp: 100,
         x: pos.x, y: pos.y, targetX: null, targetY: null,
         hp: Math.round(base.maxHp * hpMult), maxHp: Math.round(base.maxHp * hpMult),
-        range: Math.round(base.range * (1 + (syn?.rangeBonus || 0))),
-        speed: Math.round(base.speed * (1 + (syn?.speedBonus || 0))),
-        atkSpeed: +(base.atkSpeed * (1 + (syn?.rateBonus || 0))).toFixed(2),
+        range: Math.round(base.range * (1 + (syn?.rangeBonus || 0) + (eq ? eq.rangeBonus * eScale : 0)) * (teamSyn?.rangeMult || 1)),
+        speed: Math.round(base.speed * (1 + (syn?.speedBonus || 0) + (eq ? eq.speedBonus * eScale : 0))),
+        atkSpeed: +(base.atkSpeed * (1 + (syn?.rateBonus || 0) + (eq ? eq.rateBonus * eScale : 0)) * (teamSyn?.spdMult || 1)).toFixed(2),
+        energyMult: teamSyn?.energyMult || 1,
         energy: base.maxEnergy, atk: Math.round(base.atk * atkMult), cdMult: finalCd,
         synergy: syn, synergyName: syn ? relic.synergyName : '', relicId: relic ? relic.id : '',
         cd1: 0, cdUlt: 0, atkTimer: 0, facing: -1,
@@ -10358,16 +10476,17 @@
     state.comboCd = 24;
     const cx = (h1.x + h2.x) / 2, cy = (h1.y + h2.y) / 2;
     const syn = getActiveSynergy(alive.map(h => h.id));
-    const isPairClose = !!syn && dist(h1, h2) <= 240;
-    const dmg = isPairClose ? 360 : 260;
-    const stun = isPairClose ? 3.2 : 2.5;
-    const rad = isPairClose ? 225 : 185;
-    const title = isPairClose ? `⚡ ${syn.name.toUpperCase()}!` : '🔥 HỢP KÍCH ĐẠI VIỆT!';
-    spawnSlash(cx, cy, -1, isPairClose ? 155 : 125, isPairClose ? '#facc15' : '#f97316', '#fef08a', false);
+    const isTier3 = !!(syn && syn.tier === 3 && alive.length >= 3);
+    const isPairClose = !!syn && (isTier3 || dist(h1, h2) <= 240);
+    const dmg = isTier3 ? 430 : (isPairClose ? 360 : 260);
+    const stun = isTier3 ? 3.6 : (isPairClose ? 3.2 : 2.5);
+    const rad = isTier3 ? 250 : (isPairClose ? 225 : 185);
+    const title = isTier3 ? `👑 ${syn.name.toUpperCase()}!` : (isPairClose ? `⚡ ${syn.name.toUpperCase()}!` : '🔥 HỢP KÍCH ĐẠI VIỆT!');
+    spawnSlash(cx, cy, -1, isTier3 ? 175 : (isPairClose ? 155 : 125), isPairClose ? '#facc15' : '#f97316', '#fef08a', false);
     state.effects.push({ type: 'shockwave', x: cx, y: cy, r: 15, maxR: rad, color: '#fde047', life: 0.65 });
     if (isPairClose) state.effects.push({ type: 'ring', x: cx, y: cy, r: 25, maxR: rad + 20, color: '#fb923c', life: 0.55 });
     state.enemies.forEach(e => { if (dist(e, { x: cx, y: cy }) <= rad) { damageEnemy(e, dmg, true, true, 'heroes'); e.stunTimer = Math.max(e.stunTimer || 0, stun); } });
-    alive.forEach(h => { h.hp = Math.min(h.maxHp, h.hp + h.maxHp * (isPairClose ? 0.35 : 0.25)); });
+    alive.forEach(h => { h.hp = Math.min(h.maxHp, h.hp + h.maxHp * (isTier3 ? 0.40 : (isPairClose ? 0.35 : 0.25))); });
     addFloatText(cx, cy - 55, title, '#fde047');
     SFX.play('ult'); state.shakeTimer = isPairClose ? 0.42 : 0.3;
   }
@@ -10822,7 +10941,7 @@
         if (h.deadTimer <= 0) { h.hp = h.maxHp; h.energy = h.maxEnergy * 0.6; addFloatText(h.x, h.y - 30, 'Hồi Sinh!', '#4ade80'); }
         return;
       }
-      h.energy = Math.min(h.maxEnergy, h.energy + 7.5 * (1 + (saveData.techs.heroEnergyGain || 0) * 0.12) * dt);
+      h.energy = Math.min(h.maxEnergy, h.energy + 7.5 * (1 + (saveData.techs.heroEnergyGain || 0) * 0.12) * (h.energyMult || 1) * dt);
       if (h.cd1 > 0) h.cd1 = Math.max(0, h.cd1 - dt);
       if (h.cdUlt > 0) h.cdUlt = Math.max(0, h.cdUlt - dt);
       if (h.atkTimer > 0) h.atkTimer -= dt;
@@ -12509,7 +12628,7 @@
     const quoteTxt = getStageQuote(m);
     document.getElementById('intro-stage-brief').innerHTML = `<strong class="text-amber-300">${m.name} (${m.era}):</strong> ${m.brief} <span class="text-rose-300">[Lối đánh địch: ${doc.title} — ${doc.hint}]</span> <span class="text-emerald-300">[Nhiệm vụ: ${m.mission}]</span>${restTag}${counters ? ` <span class="text-sky-300">[⚔️ Khắc chế ${STAGE_BOSSES[m.num] || 'Boss'}: ${counters}]</span>` : ''} <span class="block italic text-amber-200/80 mt-0.5">“${quoteTxt}”</span>`;
     const _syn = getActiveSynergy(saveData.activeHeroes);
-    document.getElementById('intro-heroes-label').innerHTML = saveData.activeHeroes.map(id => HEROES_LIST.find(h => h.id === id)?.name).join(' & ') + (_syn ? ` <span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-900/80 border border-emerald-400/50 text-[10px] text-emerald-200">✨ ${_syn.name} (${_syn.desc})</span>` : '');
+    document.getElementById('intro-heroes-label').innerHTML = saveData.activeHeroes.map(id => HEROES_LIST.find(h => h.id === id)?.name).join(' & ') + (_syn ? ` <span class="ml-1 px-1.5 py-0.5 rounded ${_syn.tier === 3 ? 'bg-amber-900/85 border-amber-400/70 text-amber-200' : 'bg-emerald-900/80 border-emerald-400/50 text-emerald-200'} border text-[10px]">${_syn.tier === 3 ? '👑' : '✨'} ${_syn.name} (${_syn.desc})</span>` : '');
     const _totStars = Object.values(saveData.mapStars || {}).reduce((a, b) => a + (Number(b) || 0), 0); const lockNote = document.getElementById('intro-lock-note'); if (lockNote) lockNote.textContent = `🔓 Mở ${Math.min(saveData.unlockedStage || 1, STAGES.length)}/${STAGES.length} ải • ⭐ ${_totStars}/${STAGES.length * 3}`;
     const rSlotsEl = document.getElementById('intro-relic-slots');
     if (rSlotsEl) {
@@ -12538,19 +12657,30 @@
     const uInfo = getHeroUnlockInfo(h), unlocked = uInfo.unlocked;
     const lvl = saveData.heroLevels[h.id] || 1;
     const starBonus = 1 + ((h.rarity || 3) - 3) * 0.08;
-    const relic = RELICS.find(r => r.id === saveData.heroRelics[h.id]);
+    const _rawRel = RELICS.find(r => r.id === saveData.heroRelics[h.id]);
+    const relic = (_rawRel && isRelicUnlocked(_rawRel)) ? _rawRel : null;
     const relicLvl = (relic && saveData.relicLevels) ? (saveData.relicLevels[relic.id] || 1) : 1;
     const rScale = 1 + (relicLvl - 1) * 0.15;
     const rAtk = relic ? 1 + (relic.atkMult - 1) * rScale : 1;
     const rHp = relic ? 1 + (relic.hpMult - 1) * rScale : 1;
     const rCd = relic ? Math.max(0.55, 1 - (1 - relic.cdMult) * rScale) : 1;
+    const _rawEq = EQUIPMENTS.find(e => e.id === (saveData.heroEquips && saveData.heroEquips[h.id]));
+    const eq = (_rawEq && isEquipUnlocked(_rawEq)) ? _rawEq : null;
+    const eqLvl = (eq && saveData.equipLevels) ? (saveData.equipLevels[eq.id] || 1) : 1;
+    const eScale = 1 + (eqLvl - 1) * 0.15;
+    const eAtk = eq ? 1 + (eq.atkMult - 1) * eScale : 1;
+    const eHp = eq ? 1 + (eq.hpMult - 1) * eScale : 1;
+    const eCd = eq ? Math.max(0.65, 1 - (1 - eq.cdMult) * eScale) : 1;
     const tHero = saveData.techs.heroAtk || 0;
     const tCd = Math.max(0.55, 1 - (saveData.techs.heroCd || 0) * 0.07);
+    const isActiveTeam = (saveData.activeHeroes || []).includes(h.id);
+    const teamSyn = isActiveTeam ? getActiveSynergy(saveData.activeHeroes || []) : null;
     const mult = (1 + (lvl - 1) * 0.16) * starBonus;
-    const curHp = Math.round(h.maxHp * mult * rHp * (1 + tHero * 0.10));
-    const curAtk = Math.round(h.atk * mult * rAtk * (1 + tHero * 0.12));
-    const cd1 = +(h.skill1.cd * rCd * tCd).toFixed(1);
-    const cdUlt = +(h.ultimate.cd * rCd * tCd).toFixed(1);
+    const curHp = Math.round(h.maxHp * mult * rHp * eHp * (1 + tHero * 0.10) * (teamSyn?.hpMult || 1));
+    const curAtk = Math.round(h.atk * mult * rAtk * eAtk * (1 + tHero * 0.12) * (teamSyn?.atkMult || 1));
+    const cd1 = +(h.skill1.cd * rCd * eCd * tCd * (teamSyn?.cdMult || 1)).toFixed(1);
+    const cdUlt = +(h.ultimate.cd * rCd * eCd * tCd * (teamSyn?.cdMult || 1)).toFixed(1);
+    const lvlCost = lvl * (isMythic ? 70 : 40);
     const weaponNames = { dualsword: 'Song Kiếm', spear: 'Trường Thương', bow: 'Cung / Nỏ', sword: 'Bảo Kiếm', banner_spear: 'Cờ Lệnh & Thương', mace: 'Chùy Đồng', fan: 'Quạt Lông' };
     const mountTxt = h.mount === 'elephant' ? '🐘 Chiến Tượng' : (['tran_hung_dao', 'quang_trung', 'le_loi', 'ngo_quyen', 'ly_thanh_tong', 'tran_quang_khai', 'pham_ngu_lao'].includes(h.id) ? '🐎 Chiến Mã' : '🥾 Bộ Chiến');
     const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.tran_hung_dao;
@@ -12603,6 +12733,25 @@ ${(() => {
                   ${matched ? `<strong>✨ Đã Kích Hoạt ${relic.synergyName}:</strong> ${relic.synergyDesc}` : `<strong>💤 ${relic.synergyName}:</strong> ${relic.synergyDesc}<div class="text-[10px] text-amber-300/80 mt-0.5">Hợp với: ${synHeroNames}</div>`}
                 </div>
               ` : `<div class="text-stone-400">Chưa trang bị vật phẩm truyền thuyết.${sugRelics ? ` <span class="text-amber-300">Gợi ý hợp tướng: ${sugRelics}</span>` : ''}</div>`}
+            </div>
+            <div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/40 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <div class="font-bold text-emerald-300">🛡️ Ô Trang Bị Lịch Sử</div>
+                <div class="flex gap-1.5">
+                  ${eq && eqLvl < 5 ? `<button id="btn-detail-upg-equip" class="px-2 py-0.5 rounded-lg bg-emerald-900/80 hover:bg-emerald-800 border border-emerald-400/60 text-[10px] font-bold text-emerald-100" ${saveData.gems < eqLvl * 45 ? 'disabled' : ''}>🔨 Rèn C${eqLvl}→${eqLvl+1} (${eqLvl*45}💎)</button>` : ''}
+                  <button id="btn-detail-pick-equip" class="px-2.5 py-0.5 rounded-lg bg-amber-900/80 hover:bg-amber-800 border border-amber-400/60 text-[10px] font-bold text-amber-100">${eq ? '🔄 Đổi Trang Bị' : '➕ Trang Bị'}</button>
+                </div>
+              </div>
+              ${eq ? `
+                <div class="flex items-center gap-2">
+                  <span class="w-9 h-9 rounded-lg bg-stone-950/90 border border-emerald-500/40 flex items-center justify-center text-lg shrink-0">${eq.icon}</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="font-bold text-stone-100">${eq.name} <span class="text-emerald-300">(Cấp ${eqLvl}/5)</span></div>
+                    <div class="text-[11px] text-emerald-200">${eq.bonus} • Hệ số C${eqLvl}: x${eScale.toFixed(2)}</div>
+                  </div>
+                </div>
+                <div class="text-[11px] text-stone-300 italic">${eq.lore}</div>
+              ` : `<div class="text-stone-400">Chưa mang trang bị (Giáo Đông Sơn, Giáp Phiến Đồng, Ô Long Đao...).</div>`}
             </div>`;
           })()}
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -12632,11 +12781,35 @@ ${(() => {
 
         <div class="flex flex-wrap gap-2 justify-between pt-1">
           <button id="btn-hero-detail-back" class="px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 text-xs font-bold">⬅️ Quay Lại</button>
-          ${unlocked ? `<button id="btn-hero-detail-pick" class="px-4 py-2 rounded-xl text-xs font-bold border ${isActive ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200' : 'btn-gold'}">${isActive ? '✓ Đang Xuất Trận' : '⚔️ Chọn Xuất Trận'}</button>` : ''}
+          <div class="flex flex-wrap gap-1.5">
+            ${unlocked ? `<button id="btn-hero-detail-lvl" class="btn-gold px-3 py-2 rounded-xl text-xs font-bold" ${saveData.gems < lvlCost ? 'disabled' : ''}>⬆️ Lên Cấp ${lvl+1} (${lvlCost}💎)</button>` : ''}
+            ${unlocked ? `<button id="btn-hero-detail-pick" class="px-3 py-2 rounded-xl text-xs font-bold border ${isActive ? 'bg-emerald-900/70 border-emerald-400 text-emerald-200' : 'bg-stone-800 border-stone-600 text-stone-200'}">${isActive ? '✓ Xuất Trận' : '⚔️ Chọn Xuất Trận'}</button>` : ''}
+          </div>
         </div>
       </div>`);
 
     document.getElementById('btn-detail-pick-relic')?.addEventListener('click', () => showRelicPickerModal(h.id, backTo));
+    document.getElementById('btn-detail-pick-equip')?.addEventListener('click', () => showEquipPickerModal(h.id, backTo));
+    document.getElementById('btn-detail-upg-equip')?.addEventListener('click', () => {
+      if (!eq) return;
+      if (!saveData.equipLevels) saveData.equipLevels = {};
+      const el = saveData.equipLevels[eq.id] || 1, ec = el * 45;
+      if (el < 5 && saveData.gems >= ec) {
+        saveData.gems -= ec; saveData.equipLevels[eq.id] = el + 1;
+        persistSave(); initHeroesOnField(); updateHUD();
+        showToast(`🔨 Đã rèn ${eq.name} lên Cấp ${el + 1}!`);
+        showHeroDetailModal(h.id, backTo);
+      }
+    });
+    document.getElementById('btn-hero-detail-lvl')?.addEventListener('click', () => {
+      if (saveData.gems >= lvlCost) {
+        saveData.gems -= lvlCost;
+        saveData.heroLevels[h.id] = (saveData.heroLevels[h.id] || 1) + 1;
+        persistSave(); initHeroesOnField(); renderHeroHUD(); renderIntroMapsAndHeroes(); updateHUD();
+        showToast(`⬆️ ${h.name} đạt Cấp ${saveData.heroLevels[h.id]}!`);
+        showHeroDetailModal(h.id, backTo);
+      }
+    });
     document.getElementById('btn-detail-upg-relic')?.addEventListener('click', () => {
       if (!relic) return;
       if (!saveData.relicLevels) saveData.relicLevels = {};
@@ -12647,7 +12820,8 @@ ${(() => {
       }
     });
     document.getElementById('btn-hero-detail-back')?.addEventListener('click', () => {
-      if (backTo.startsWith('lore:')) showLoreModal(backTo.split(':')[1] || 'history');
+      if (backTo === 'team') showTeamModal();
+      else if (backTo.startsWith('lore:')) showLoreModal(backTo.split(':')[1] || 'history');
       else showHeroesModal();
     });
     document.getElementById('btn-hero-detail-pick')?.addEventListener('click', () => {
@@ -12661,6 +12835,152 @@ ${(() => {
       }
       persistSave(); initHeroesOnField(); renderHeroHUD(); renderIntroMapsAndHeroes(); showHeroDetailModal(h.id, backTo);
     });
+  }
+
+  function showEquipPickerModal(heroId, backTo = 'detail') {
+    const h = HEROES_LIST.find(x => x.id === heroId);
+    if (!h) return;
+    if (!saveData.heroEquips) saveData.heroEquips = {};
+    const curId = saveData.heroEquips[h.id] || '';
+    const sorted = [...EQUIPMENTS].sort((a, b) => {
+      const au = isEquipUnlocked(a) ? 1 : 0, bu = isEquipUnlocked(b) ? 1 : 0;
+      if (au !== bu) return bu - au;
+      return (a.unlockStage || 1) - (b.unlockStage || 1);
+    });
+    const listHtml = sorted.map(eq => {
+      const eInfo = getEquipUnlockInfo(eq), eUnlocked = eInfo.unlocked;
+      const el = (saveData.equipLevels && saveData.equipLevels[eq.id]) || 1;
+      const ec = el * 45;
+      const gCost = eq.gemCost || (120 + (eq.unlockStage || 1) * 10);
+      const isEq = curId === eq.id;
+      return `
+        <div class="p-2.5 rounded-xl border ${isEq ? 'border-emerald-400 bg-emerald-950/35' : (!eUnlocked ? 'border-stone-800 bg-stone-950/80 opacity-80' : 'border-stone-700 bg-stone-900/90')} space-y-1.5">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-9 h-9 rounded-lg bg-stone-950 border border-stone-700 flex items-center justify-center text-lg shrink-0 ${eUnlocked ? '' : 'grayscale'}">${eq.icon}</span>
+              <div class="min-w-0">
+                <div class="font-bold text-xs text-stone-100 truncate">${eq.name} ${eUnlocked ? `<span class="text-emerald-300 font-normal">(Cấp ${el}/5)</span>` : ''}</div>
+                <div class="text-[10px] text-emerald-200">${eq.bonus}</div>
+              </div>
+            </div>
+            ${!eUnlocked ? `<span class="px-1.5 py-0.5 rounded bg-rose-950/90 border border-rose-500/40 text-[9px] font-bold text-rose-200 shrink-0">🔒 ${eInfo.label}</span>` : ''}
+          </div>
+          <div class="text-[10px] text-stone-300 italic">${eq.lore}</div>
+          ${eUnlocked ? `<div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button data-equip-gear="${eq.id}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold ${isEq ? 'bg-rose-950 border border-rose-400/60 text-rose-200' : 'btn-gold'}">${isEq ? '✖️ Tháo Ra' : '🛡️ Trang Bị'}</button>
+            <button data-upg-gear="${eq.id}" class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-950 border border-emerald-400/60 text-emerald-200" ${el >= 5 || saveData.gems < ec ? 'disabled' : ''}>${el >= 5 ? '✨ Tối Đa C5' : `🔨 Rèn C${el}→${el+1} (${ec}💎)`}</button>
+          </div>` : `<div class="flex flex-wrap items-center justify-between gap-1.5 pt-0.5">
+            <span class="text-[10px] text-amber-300/90 font-semibold">Tiến độ: ${eInfo.progress}</span>
+            <button data-unlock-gear="${eq.id}" data-cost="${gCost}" class="btn-gold px-2.5 py-1 rounded-lg text-[10px]" ${saveData.gems < gCost ? 'disabled' : ''}>🔓 Mở Sớm (${gCost}💎)</button>
+          </div>`}
+        </div>`;
+    }).join('');
+    openModal(`🛡️ Trang Bị Lịch Sử cho ${h.name} (💎 ${saveData.gems})`, `
+      <div class="space-y-2">
+        <div class="flex items-center justify-between gap-2 text-xs text-emerald-200">
+          <span>Chọn binh khí hoặc giáp trụ cổ truyền Đại Việt cho Tướng.</span>
+          <button id="btn-ep-back" class="px-3 py-1 rounded-lg bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 text-xs font-bold shrink-0">⬅️ Quay Lại</button>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${listHtml}</div>
+      </div>`);
+    document.getElementById('btn-ep-back')?.addEventListener('click', () => showHeroDetailModal(h.id, backTo));
+    document.querySelectorAll('[data-unlock-gear]').forEach(b => b.addEventListener('click', () => {
+      const eid = b.dataset.unlockGear, cost = Number(b.dataset.cost || 150);
+      if (saveData.gems < cost) return;
+      saveData.gems -= cost;
+      if (!Array.isArray(saveData.unlockedEquips)) saveData.unlockedEquips = [];
+      if (!saveData.unlockedEquips.includes(eid)) saveData.unlockedEquips.push(eid);
+      const eqObj = EQUIPMENTS.find(x => x.id === eid);
+      persistSave(); updateHUD();
+      showToast(`🔓 Đã mở khóa Trang Bị: ${eqObj ? eqObj.name : eid}!`);
+      showEquipPickerModal(h.id, backTo);
+    }));
+    document.querySelectorAll('[data-equip-gear]').forEach(b => b.addEventListener('click', () => {
+      const eid = b.dataset.equipGear;
+      if (saveData.heroEquips[h.id] === eid) delete saveData.heroEquips[h.id];
+      else saveData.heroEquips[h.id] = eid;
+      persistSave(); initHeroesOnField();
+      const eqObj = EQUIPMENTS.find(x => x.id === eid);
+      showToast(saveData.heroEquips[h.id] ? `🛡️ Đã trang bị ${eqObj ? eqObj.name : eid}!` : 'Đã tháo trang bị');
+      showHeroDetailModal(h.id, backTo);
+    }));
+    document.querySelectorAll('[data-upg-gear]').forEach(b => b.addEventListener('click', () => {
+      const eid = b.dataset.upgGear;
+      if (!saveData.equipLevels) saveData.equipLevels = {};
+      const el = saveData.equipLevels[eid] || 1, ec = el * 45;
+      if (el < 5 && saveData.gems >= ec) {
+        saveData.gems -= ec; saveData.equipLevels[eid] = el + 1;
+        persistSave(); initHeroesOnField(); updateHUD();
+        showToast(`🔨 Đã rèn trang bị lên Cấp ${el + 1}!`);
+        showEquipPickerModal(h.id, backTo);
+      }
+    }));
+  }
+
+  function showTeamModal() {
+    const activeIds = (Array.isArray(saveData.activeHeroes) && saveData.activeHeroes.length) ? saveData.activeHeroes : ['trung_nhi', 'le_chan'];
+    const syn = getActiveSynergy(activeIds);
+    const cards = activeIds.map(hid => {
+      const h = HEROES_LIST.find(x => x.id === hid);
+      if (!h) return '';
+      const tBadge = getHeroTierBadge(h);
+      const lvl = saveData.heroLevels[h.id] || 1;
+      const starBonus = 1 + ((h.rarity || 3) - 3) * 0.08;
+      const _rawRel = RELICS.find(r => r.id === saveData.heroRelics[h.id]);
+      const relic = (_rawRel && isRelicUnlocked(_rawRel)) ? _rawRel : null;
+      const relLvl = (relic && saveData.relicLevels) ? (saveData.relicLevels[relic.id] || 1) : 1;
+      const rScale = 1 + (relLvl - 1) * 0.15;
+      const _rawEq = EQUIPMENTS.find(e => e.id === (saveData.heroEquips && saveData.heroEquips[h.id]));
+      const eq = (_rawEq && isEquipUnlocked(_rawEq)) ? _rawEq : null;
+      const eqLvl = (eq && saveData.equipLevels) ? (saveData.equipLevels[eq.id] || 1) : 1;
+      const eScale = 1 + (eqLvl - 1) * 0.15;
+      const mult = (1 + (lvl - 1) * 0.16) * starBonus;
+      const curHp = Math.round(h.maxHp * mult * (relic ? 1 + (relic.hpMult - 1) * rScale : 1) * (eq ? 1 + (eq.hpMult - 1) * eScale : 1) * (1 + (saveData.techs.heroAtk || 0) * 0.10) * (syn?.hpMult || 1));
+      const curAtk = Math.round(h.atk * mult * (relic ? 1 + (relic.atkMult - 1) * rScale : 1) * (eq ? 1 + (eq.atkMult - 1) * eScale : 1) * (1 + (saveData.techs.heroAtk || 0) * 0.12) * (syn?.atkMult || 1));
+      const curRange = Math.round(h.range * (1 + (eq ? eq.rangeBonus * eScale : 0)) * (syn?.rangeMult || 1));
+      const dKey = getHeroDynastyKey(h);
+      const dShort = dKey && DYNASTY_SYNERGIES[dKey] ? DYNASTY_SYNERGIES[dKey].shortName : '';
+      const pSrc = ART_DATA.heroes[h.id] || ART_DATA.heroes.trung_nhi;
+      return `
+        <div class="p-3 rounded-xl bg-stone-900/95 border border-amber-500/45 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+          <div class="flex gap-2.5 items-center min-w-0 flex-1">
+            <img src="${pSrc}" alt="${h.name}" class="w-14 h-16 rounded-xl object-cover portrait-frame shrink-0" />
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="font-display font-bold text-sm text-amber-300">${h.icon} ${h.name}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold border ${tBadge.cls}">${tBadge.txt}</span>
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-950 text-amber-200 border border-amber-500/40">Cấp ${lvl}</span>
+                ${dShort ? `<span class="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-stone-800 text-amber-200/90 border border-amber-500/30">${dShort}</span>` : ''}
+              </div>
+              <div class="text-[11px] text-stone-300">❤️ <strong>${curHp}</strong> • ⚔️ <strong>${curAtk}</strong> • 🎯 Tầm ${curRange}</div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-950/70 border border-emerald-500/40 text-emerald-200">🛡️ ${eq ? `${eq.name} (C${eqLvl})` : 'Chưa có Trang Bị'}</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-950/70 border border-indigo-500/40 text-indigo-200">🗡️ ${relic ? `${relic.name} (C${relLvl})` : 'Chưa có Bảo Vật'}</span>
+              </div>
+            </div>
+          </div>
+          <button data-team-detail="${h.id}" class="btn-gold px-3 py-2 rounded-xl text-xs font-bold shrink-0 w-full sm:w-auto">🔍 Xem & Tùy Chỉnh</button>
+        </div>`;
+    }).join('');
+    const synBanner = syn
+      ? `<div class="p-2.5 rounded-xl ${syn.tier === 3 ? 'bg-amber-950/60 border-amber-400/70 text-amber-200' : 'bg-emerald-950/50 border-emerald-400/50 text-emerald-200'} border text-xs text-center space-y-0.5">
+          <div>${syn.tier === 3 ? '👑' : '✨'} <strong>${syn.tier === 3 ? 'Hào Khí Triều Đại (3/3)' : 'Hiệp Lực'} — ${syn.name}:</strong> ${syn.desc}</div>
+          ${syn.tier === 2 && syn.dynastyName ? `<div class="text-[10px] text-amber-300/90">Mẹo: Xuất trận 3 tướng ${syn.dynastyName} để kích hoạt Hào Khí cấp 3 mạnh hơn!</div>` : ''}
+        </div>`
+      : `<div class="p-2 rounded-xl bg-stone-900/80 border border-stone-700 text-[11px] text-stone-300 text-center">💡 Xếp 2–3 tướng cùng triều đại (Nhà Trần, Lam Sơn, Tây Sơn, Tự Chủ...) để kích hoạt <strong class="text-amber-300">Hào Khí Triều Đại</strong>!</div>`;
+    openModal(`⚔️ Đội Hình Xuất Trận (${activeIds.length} Tướng • 💎 ${saveData.gems})`, `
+      <div class="space-y-2.5">
+        ${synBanner}
+        <div class="space-y-2">${cards}</div>
+        <div class="flex justify-between items-center pt-1">
+          <span class="text-[11px] text-stone-400">Chạm “Xem & Tùy Chỉnh” để nâng Cấp, đổi Trang Bị hoặc Bảo Vật.</span>
+          <button id="btn-team-swap" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-amber-500/40 text-amber-200 text-xs font-bold shrink-0">👑 Đổi Tướng</button>
+        </div>
+      </div>`);
+    document.querySelectorAll('[data-team-detail]').forEach(b => b.addEventListener('click', () => {
+      showHeroDetailModal(b.dataset.teamDetail, 'team');
+    }));
+    document.getElementById('btn-team-swap')?.addEventListener('click', showHeroesModal);
   }
 
   function showRelicPickerModal(heroId, backTo = 'heroes') {
@@ -12776,7 +13096,7 @@ ${(() => {
           </div>
           <div class="flex-1 min-w-0 space-y-1">
             <div class="flex justify-between items-center gap-1"><div class="font-display font-bold text-xs sm:text-sm ${isMythic ? 'text-yellow-300' : 'text-amber-300'} truncate">${h.icon} ${h.name} ${isMythic ? '<span class="ml-1 px-1 py-0.5 rounded bg-amber-500/20 border border-amber-400/60 text-[9px] text-amber-200">THẦN TƯỚNG</span>' : ''}</div><span class="px-1.5 py-0.5 rounded ${unlocked ? 'bg-amber-950 text-amber-300' : 'bg-rose-950/90 text-rose-200 border border-rose-500/40'} text-[10px] font-bold shrink-0">${unlocked ? `Cấp ${lvl}` : `🔒 ${uInfo.label}`}</span></div>
-            <div class="text-[10px] text-amber-200/80">${h.era} • ${h.title}</div>
+            <div class="text-[10px] text-amber-200/80">${h.era} • ${h.title}${(() => { const dk = getHeroDynastyKey(h); return dk && DYNASTY_SYNERGIES[dk] ? ` <span class="px-1 py-0.2 rounded bg-stone-800 border border-amber-500/30 text-[9px] text-amber-300">${DYNASTY_SYNERGIES[dk].shortName}</span>` : ''; })()}</div>
             <div class="text-[10px] text-stone-400 line-clamp-2">${h.bio}</div>
             <div class="text-[10px] text-stone-300 truncate">⚡ ${h.skill1.name} • 🔥 ${h.ultimate.name}</div>
             ${h.bossCounter ? `<div class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 truncate" title="${h.bossCounter.effectDesc}">⚔️ Khắc Chế ${h.bossCounter.bossLabel} (+${Math.round(h.bossCounter.dmgBonus*100)}% ST • ${h.bossCounter.effectDesc})</div>` : ''}
@@ -12808,9 +13128,13 @@ ${(() => {
         </div>`;
     }).join('');
     const slot3Open = !!(saveData.heroSlot3Unlocked || (saveData.unlockedStage || 1) >= 15);
-    const slotBanner = `<div class="p-2.5 mb-2 rounded-xl bg-amber-950/50 border border-amber-400/40 flex flex-wrap items-center justify-between gap-2 text-xs">
-      <span>⚔️ Đội hình hiện tại: <strong class="text-amber-200">${saveData.activeHeroes.length}/${slot3Open ? 3 : 2} Tướng</strong></span>
-      ${slot3Open ? '<span class="text-emerald-300 font-bold">✅ Đã mở Ô Tướng Thứ 3</span>' : `<button id="btn-unlock-slot3" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] font-bold" ${saveData.gems < 300 ? 'disabled' : ''}>🔓 Mở Ô Tướng 3 (300💎 hoặc qua Ải 15)</button>`}
+    const curTeamSyn = getActiveSynergy(saveData.activeHeroes || []);
+    const slotBanner = `<div class="p-2.5 mb-2 rounded-xl bg-amber-950/50 border border-amber-400/40 space-y-1.5 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span>⚔️ Đội hình hiện tại: <strong class="text-amber-200">${saveData.activeHeroes.length}/${slot3Open ? 3 : 2} Tướng</strong></span>
+        ${slot3Open ? '<span class="text-emerald-300 font-bold">✅ Đã mở Ô Tướng Thứ 3</span>' : `<button id="btn-unlock-slot3" class="btn-gold px-2.5 py-1 rounded-lg text-[11px] font-bold" ${saveData.gems < 300 ? 'disabled' : ''}>🔓 Mở Ô Tướng 3 (300💎 hoặc qua Ải 15)</button>`}
+      </div>
+      <div class="text-[11px] ${curTeamSyn ? (curTeamSyn.tier === 3 ? 'text-amber-200' : 'text-emerald-200') : 'text-stone-300'}">${curTeamSyn ? `${curTeamSyn.tier === 3 ? '👑' : '✨'} <strong>${curTeamSyn.name}:</strong> ${curTeamSyn.desc}` : '💡 Chọn 2–3 tướng cùng triều đại (Nhà Trần, Lam Sơn, Tây Sơn...) để kích hoạt Hào Khí Triều Đại.'}</div>
     </div>`;
     openModal(`${HEROES_LIST.length} Danh Tướng & Thần Tướng (${unlockedCount}/${HEROES_LIST.length} Mở • 💎 ${saveData.gems})`, `${slotBanner}<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${cards}</div>`);
     document.querySelectorAll('[data-hero-detail]').forEach(card => card.addEventListener('click', e => {
@@ -13735,6 +14059,7 @@ NOTIFY pgrst, 'reload schema';`;
     if (saveData._pendingMigrationToast) { const _mig = saveData._pendingMigrationToast; delete saveData._pendingMigrationToast; setTimeout(() => showToast(`💎 Hệ Tướng 3★–7★ mới! Hoàn ${_mig}💎 nâng cấp cũ + thưởng!`), 600); }
     document.getElementById('btn-start-game').addEventListener('click', () => { if (!isStageUnlocked(currentMap())) { showToast('🔒 Cần vượt màn trước để mở khóa chiến trường này!'); return; } try { SFX.unlockSync(); SFX.play('skill'); } catch (e) {} if (autoFullscreenPref) enterFullscreenIfSupported(); document.getElementById('intro-screen').classList.add('hidden'); state.started = true; resetBattle(); applyShopBattleBuffs(); handleRotateOrResize(); });
     document.getElementById('btn-intro-pick-heroes').addEventListener('click', showHeroesModal);
+    document.getElementById('intro-heroes-label')?.addEventListener('click', showTeamModal);
     document.getElementById('btn-ios-pwa-guide')?.addEventListener('click', showPwaInstallModal);
     document.getElementById('btn-intro-settings')?.addEventListener('click', () => { try { SFX.unlockSync(); } catch (e) {} showHelpModal(); });
     

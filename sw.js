@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hkdv-offline-v29';
+const CACHE_NAME = 'hkdv-offline-v31';
 const CORE_URLS = ['/', '/index.html', '/manifest.json', '/icon-512.png', '/og-cover.jpg'];
 
 self.addEventListener('install', e => {
